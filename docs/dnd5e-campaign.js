@@ -243,7 +243,9 @@
   }
   function runRoll() {
     const character=currentCharacter();if(!character){document.getElementById("dnd-roll-result").textContent="Create or load a character first.";return;}
-    const ability=document.getElementById("dnd-ability").value, type=document.getElementById("dnd-roll-type").value, edge=document.getElementById("dnd-edge").value, dc=Number(document.getElementById("dnd-dc").value)||10;
+    const ability=document.getElementById("dnd-ability").value, type=document.getElementById("dnd-roll-type").value, edge=document.getElementById("dnd-edge").value;
+    const rawDc=Number(document.getElementById("dnd-dc").value);
+    const dc=Math.max(1,Math.min(40,Math.round(Number.isFinite(rawDc)?rawDc:12)));
     const stats=character.stats||{}, level=Number(character.level)||1, modifier=abilityMod(stats[ability])+((type==="check"||type==="save")?0:proficiencyBonus(level));
     const result=d20({modifier,dc,advantage:edge==="advantage",disadvantage:edge==="disadvantage"});
     const status=result.success?"SUCCESS":"FAILURE";
@@ -268,8 +270,21 @@
     document.getElementById("dnd-monster-search").addEventListener("input",renderBestiary);
     document.getElementById("dnd-act-list").addEventListener("click",event=>{
       const track=event.target.closest("[data-act-track]"), complete=event.target.closest("[data-act-complete]");
-      if(track){campaign.active=Number(track.dataset.actTrack);persistCampaign();renderCampaign();}
-      if(complete){const id=Number(complete.dataset.actComplete);if(!campaign.completed.includes(id))campaign.completed.push(id);campaign.active=Math.min(12,id+1);persistCampaign();renderCampaign();}
+      const character=currentCharacter(), level=character?Number(character.level||1):1;
+      if(track){
+        const id=Number(track.dataset.actTrack), act=acts.find(a=>a.id===id);
+        if(!act||level<act.min)return;
+        campaign.active=id;persistCampaign();renderCampaign();
+      }
+      if(complete){
+        const id=Number(complete.dataset.actComplete), act=acts.find(a=>a.id===id);
+        if(!act||level<act.min||campaign.completed.includes(id))return;
+        campaign.completed.push(id);
+        const nextAct=acts.find(a=>a.id===id+1);
+        campaign.active=nextAct&&level>=nextAct.min?nextAct.id:id;
+        window.AutoBattleBridge?.addReward?.({xp:100*id,gold:50*id,note:"Completed 5E Campaign Act "+id+": "+act.name});
+        persistCampaign();renderCampaign();
+      }
     });
     window.addEventListener("autobattle:state",()=>{renderCampaign();});
     window.addEventListener("storage",event=>{if(event.key===storageKey){try{campaign={...campaign,...JSON.parse(event.newValue||"{}")};renderCampaign();}catch(_){}}});

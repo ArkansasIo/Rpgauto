@@ -10,6 +10,10 @@ const __dirname = path.dirname(__filename);
 const API_VERSION = '1.0';
 const PORT = 3000;
 const HOST = '0.0.0.0';
+const MAX_LEVEL = 720;
+const PVE_CRIT_CAP = 0.7;
+const PVE_DODGE_CAP = 0.5;
+const PVE_BLOCK_CAP = 0.75;
 
 type RaceId = 'human' | 'elf' | 'dwarf' | 'orc' | 'halfling' | 'undead' | 'draconic';
 type ClassId = 'warrior' | 'paladin' | 'rogue' | 'ranger' | 'mage' | 'cleric' | 'warlock' | 'bard';
@@ -444,10 +448,10 @@ function computeCombatStats(character: CharacterRecord): CombatStats {
     spell_power: a.intelligence * 2 + a.wisdom,
     armor: a.constitution * 2 + a.vitality,
     magic_resist: a.wisdom + a.spirit,
-    crit_chance: Math.min(0.75, 0.02 + a.dexterity / 500),
+    crit_chance: Math.min(PVE_CRIT_CAP, Math.max(0, 0.02 + a.dexterity / 500)),
     crit_multiplier: 1.5,
-    dodge_chance: Math.min(0.5, 0.01 + a.dexterity / 400),
-    block_chance: 0,
+    dodge_chance: Math.min(PVE_DODGE_CAP, Math.max(0, 0.01 + a.dexterity / 400)),
+    block_chance: Math.min(PVE_BLOCK_CAP, 0),
   };
 }
 
@@ -599,13 +603,19 @@ app.get('/v1/characters/:id', (req: Request, res: Response) => {
     xp: character.xp,
     race: character.race,
     class: character.class_id,
+    max_level: MAX_LEVEL,
     stats: character.attributes,
     combat: {
       max_hp: stats.max_hp,
       max_mp: stats.max_mp,
       attack: stats.attack,
+      spell_power: stats.spell_power,
       armor: stats.armor,
+      magic_resist: stats.magic_resist,
       crit_chance: stats.crit_chance,
+      crit_multiplier: stats.crit_multiplier,
+      dodge_chance: stats.dodge_chance,
+      block_chance: stats.block_chance,
     },
   });
 });
@@ -616,19 +626,30 @@ app.post('/v1/characters/:id/grant-xp', (req: Request, res: Response) => {
     res.status(404).json({ code: 'not_found', message: 'character not found' });
     return;
   }
-  const amount = Number.parseInt(String(req.body?.amount ?? 0), 10) || 0;
+  const rawAmount = Number(req.body?.amount ?? 0);
+  if (!Number.isFinite(rawAmount) || rawAmount < 0) {
+    res.status(400).json({ code: 'bad_request', message: 'amount must be a non-negative number' });
+    return;
+  }
+  const amount = Math.floor(rawAmount);
   let levelsGained = 0;
-  if (amount > 0) {
+  if (amount > 0 && character.level < MAX_LEVEL) {
     character.xp += amount;
-    while (character.level < 100 && character.xp >= xpForLevel(character.level + 1)) {
+    while (character.level < MAX_LEVEL && character.xp >= xpForLevel(character.level + 1)) {
       character.level += 1;
       levelsGained += 1;
     }
+  }
+  if (character.level >= MAX_LEVEL) {
+    character.level = MAX_LEVEL;
+    character.xp = Math.min(character.xp, xpForLevel(MAX_LEVEL));
   }
   res.json({
     id: character.id,
     xp: character.xp,
     level: character.level,
+    max_level: MAX_LEVEL,
+    xp_to_next: character.level >= MAX_LEVEL ? 0 : xpForLevel(character.level + 1),
     levels_gained: levelsGained,
   });
 });
@@ -686,6 +707,7 @@ app.post('/v1/characters/:id/combat', (req: Request, res: Response) => {
     victory: playerHp > 0 && enemyHp === 0,
     rounds,
     player_hp: playerHp,
+    player_max_hp: playerStats.max_hp,
     enemy_alive: enemyHp > 0,
     log,
   });

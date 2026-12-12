@@ -430,7 +430,7 @@ function metrics(id){
  if(id==="attributes")return [["Available points",data.stats.points],["Attributes",10],["Total rating",Object.entries(data.stats).filter(([k])=>k!=="points").reduce((a,[,v])=>a+Number(v||0),0)]];
  if(id==="inventory"||id==="bags")return [["Unique items",rows.length],["Item stacks",rows.reduce((n,x)=>n+Number(x.quantity||1),0)],["Hero Gold",data.runtime?data.runtime.gold:0]];
  if(id==="equipment")return [["Equipped slots",rows.length],["Gear power",rows.reduce((n,x)=>n+Number(x.power||0),0)],["Inventory gear",data.inventory.filter(x=>x.slot).length]];
- if(id==="skills"||id==="spellbook"||id==="abilities"||id==="weaponarts")return [["Total known",rows.length],["Equipped",rows.filter(x=>x.status==="Equipped").length],["Loadout slots",8]];
+ if(id==="skills"||id==="spellbook"||id==="abilities"||id==="weaponarts"||id==="talents")return [["Mana Pool",data.runtime?Math.floor(data.runtime.mp||0)+" / "+(data.runtime.maxMp||150):"—"],["Skill Points",data.runtime?.talentPoints??0],["Equipped Bar",(data.runtime?.equippedSkills?.length??rows.filter(x=>x.status==="Equipped").length)+" / 4"]];
  if(id==="tower"||id==="fortress")return [["Cleared",rows.filter(x=>x.status==="Cleared").length],["Highest unlocked",rows.filter(x=>x.status!=="Locked").length],["Total floors",rows.length]];
  if(id==="worldtiers")return [["Active tier",rows.find(x=>x.status==="Active")?.name||"Adventurer"],["Unlocked",rows.filter(x=>x.status!=="Locked").length],["Total tiers",9]];
  if(id==="elden")return [["Curated items",rows.length],["Library size",eldenDbCache?.count||447],["Hero pack",data.inventory.length]];
@@ -487,18 +487,63 @@ function interactiveConsoleHtml(id){
   return '<section class="ab-card ab-wide ab-interactive"><div class="ab-card-head"><div><small>'+(id==="enhance"?"FORGE TEMPERING":"RUNE SOCKET BENCH")+'</small><h3>Interactive Gear Upgrade</h3></div></div><div class="ab-mini-list">'+rows.slice(0,5).map(r=>'<div class="ab-mini-row rarity-'+esc(String(r.rarity||"uncommon").toLowerCase())+'"><div><b>'+esc(r.name)+'</b><small>Lv '+esc(r.level||1)+(r.rank!==undefined?' · Rank +'+esc(r.rank):'')+(r.affix?' · '+esc(r.affix):'')+(r.effect?' · '+esc(r.effect):'')+'</small></div><button type="button" data-ab-op="'+(id==="enhance"?"enhance-up":"toggle-socket")+'" data-id="'+esc(r.id)+'" class="ab-btn-primary">'+(id==="enhance"?"Enhance +1":(r.status==="Socketed"?"Unsocket":"Socket"))+'</button></div>').join("")+'</div></section>';
  }
  if(["talents","skills","spellbook","abilities","weaponarts","effects"].includes(id)){
-  return '<section class="ab-card ab-wide ab-interactive"><div class="ab-card-head"><div><small>COMBAT SYSTEM WORKBENCH</small><h3>Active Loadout & Practice Simulation</h3></div><button type="button" data-ab-op="practice-cast" class="ab-btn-primary">Test Rotation</button></div><div class="ab-mini-list">'+rows.slice(0,6).map(r=>'<div class="ab-mini-row"><div><b>'+esc(r.name)+'</b><small>'+esc([r.school||r.tree||r.type||r.weapon,r.form||r.effect||r.cost,r.status||("Rank "+(r.rank||r.mastery||1))].filter(Boolean).join(" · "))+'</small></div><div class="ab-actions"><button type="button" data-ab-op="toggle-equip-rec" data-id="'+esc(r.id)+'">'+(/equipped|selected/i.test(r.status||"")?"Equipped":"Activate")+'</button><button type="button" data-ab-op="practice-cast" data-id="'+esc(r.id)+'">Use</button></div></div>').join("")+'</div></section>';
+  const mp=Math.floor(data.runtime?.mp??150),maxMp=Math.max(1,Number(data.runtime?.maxMp??150)),regen=Number(data.runtime?.mpRegen??8),pts=Number(data.runtime?.talentPoints??0);
+  const mpPct=Math.min(100,Math.max(0,Math.round(mp/maxMp*100)));
+  return '<section class="ab-card ab-wide ab-interactive"><div class="ab-card-head"><div><small>SKILLS, PERKS &amp; MANA WORKBENCH</small><h3>Mana Pool: '+mp+' / '+maxMp+' MP (+'+regen+'/turn) · '+pts+' Skill Pts</h3></div><div class="ab-actions"><button type="button" data-ab-op="meditate-mana" class="ab-btn-primary">Meditate (+25% MP)</button><button type="button" data-ab-op="open-skills-page">Open Skills &amp; Perks</button></div></div><div class="bar" style="margin:6px 0 10px"><div class="fill fill-mana" style="width:'+mpPct+'%"></div></div><div class="ab-mini-list">'+rows.slice(0,6).map(r=>'<div class="ab-mini-row"><div><b>'+esc(r.name)+'</b><small>'+esc([r.school||r.tree||r.type||r.weapon,r.form||r.effect||r.cost,r.status||("Rank "+(r.rank||r.mastery||1))].filter(Boolean).join(" · "))+'</small></div><div class="ab-actions"><button type="button" data-ab-op="toggle-equip-rec" data-id="'+esc(r.id)+'">'+(/equipped|selected/i.test(r.status||"")?"Equipped":"Activate")+'</button><button type="button" data-ab-op="practice-cast" data-id="'+esc(r.id)+'">Use</button></div></div>').join("")+'</div></section>';
  }
  if(["map","biomes","events","fortresses","gathering"].includes(id)){
+  const hero=window.AutoBattleBridge?.getState?.();
+  if((id==="map"||id==="biomes")&&hero){
+   const zoneDefs=[
+    {name:"The Greenway",region:"Heartlands",biome:"Grassland",climate:"Mild breeze",need:0,res:"herb"},
+    {name:"Mosswood Forest",region:"Heartlands",biome:"Ancient Forest",climate:"Damp mist",need:4,res:"herb"},
+    {name:"Forgotten Ruins",region:"Outer Reaches",biome:"Sunken Ruins",climate:"Dry dust",need:10,res:"iron"},
+    {name:"Whispering Caverns",region:"The Deepdelve",biome:"Subterranean",climate:"Cold cavern wind",need:18,res:"crystal"},
+    {name:"Ashen Highlands",region:"The Redwaste",biome:"Volcanic Ridge",climate:"Scorching ash",need:30,res:"iron"},
+    {name:"Dragon's Reach",region:"Dragonspine",biome:"Highland Crags",climate:"Mountain gale",need:45,res:"iron"}
+   ];
+   const charges=Number(hero.exploreCharges??data.runtime?.exploreCharges??3);
+   const lmSet=new Set(hero.exploredLandmarks||data.runtime?.exploredLandmarks||[]);
+   return '<section class="ab-card ab-wide ab-interactive"><div class="ab-card-head"><div><small>WORLD EXPLORATION CONSOLE · SUPPLIES '+charges+' / 10</small><h3>Connected Frontier Regions</h3></div><button type="button" data-ab-op="open-world-page" class="ab-btn-primary">Open Full World Atlas</button></div><div class="ab-mini-list">'+zoneDefs.map((rz,zi)=>{
+    const open=(hero.kills||0)>=rz.need,isCur=Number(hero.zone||0)===zi;
+    const lmDone=[0,1,2].filter(li=>lmSet.has(zi+":"+li)).length;
+    return '<div class="ab-mini-row"><div><b>'+esc(rz.name)+'</b><small>'+esc(rz.region)+' · '+esc(rz.biome)+' · '+(open?(lmDone+'/3 Landmarks · '+(isCur?'Active':'Unlocked')):('Locked ('+(hero.kills||0)+'/'+rz.need+' wins)'))+'</small></div><div class="ab-actions">'+(open?'<button type="button" data-ab-op="explore-zone" data-val="'+zi+'" '+(lmDone>=3||charges<1?'disabled':'')+'>'+(lmDone>=3?'Surveyed':'Scout')+'</button><button type="button" data-ab-op="travel-zone" data-val="'+zi+'" class="'+(isCur?'':'ab-btn-primary')+'" '+(isCur?'disabled':'')+'>'+(isCur?'Current':'Travel')+'</button>':'<span class="small">Locked</span>')+'</div></div>';
+   }).join("")+'</div></section>';
+  }
   const op=id==="gathering"?"harvest-node":id==="events"?"join-event":id==="fortresses"?"reinforce-hold":"travel-zone";
-  const btnTxt=id==="gathering"?"Harvest (+Mat)":id==="events"?"Join Event":id==="fortresses"?"Reinforce":"Explore / Travel";
-  return '<section class="ab-card ab-wide ab-interactive"><div class="ab-card-head"><div><small>WORLD EXPLORATION CONSOLE</small><h3>Interact with Local Regions & Nodes</h3></div></div><div class="ab-mini-list">'+rows.slice(0,6).map((r,idx)=>'<div class="ab-mini-row"><div><b>'+esc(r.name)+'</b><small>'+esc([r.region||r.profession,r.climate||r.eventType||r.resource,r.status].filter(Boolean).join(" · "))+'</small></div><button type="button" data-ab-op="'+op+'" data-id="'+esc(r.id)+'" data-val="'+idx+'" class="ab-btn-primary">'+btnTxt+'</button></div>').join("")+'</div></section>';
+  const btnTxt=id==="gathering"?"Harvest (+Mat)":id==="events"?"Join Event":id==="fortresses"?"Reinforce Hold":"Explore / Travel";
+  return '<section class="ab-card ab-wide ab-interactive"><div class="ab-card-head"><div><small>WORLD EXPLORATION CONSOLE</small><h3>Interact with Local Regions &amp; Nodes</h3></div><button type="button" data-ab-op="open-world-page">Open World Atlas</button></div><div class="ab-mini-list">'+rows.slice(0,6).map((r,idx)=>'<div class="ab-mini-row"><div><b>'+esc(r.name)+'</b><small>'+esc([r.region||r.profession,r.climate||r.eventType||r.resource,r.defenses!==undefined?"Defenses "+r.defenses:"",r.level?"Rec Lv "+r.level:"",r.status].filter(Boolean).join(" · "))+'</small></div><button type="button" data-ab-op="'+op+'" data-id="'+esc(r.id)+'" data-val="'+idx+'" class="ab-btn-primary" '+((id==="events"&&r.status==="Completed")?'disabled':'')+'>'+(id==="events"&&r.status==="Completed"?"Completed":btnTxt)+'</button></div>').join("")+'</div></section>';
  }
  if(["dungeons","raids","fortressraids","fortressevents","trials","bosses","groups"].includes(id)){
   return '<section class="ab-card ab-wide ab-interactive"><div class="ab-card-head"><div><small>ENCOUNTER & ACTIVITY RUNNER</small><h3>Solo Practice Simulation & Ready Status</h3></div></div><div class="ab-mini-list">'+rows.slice(0,5).map(r=>'<div class="ab-mini-row"><div><b>'+esc(r.name)+'</b><small>'+esc([r.theme||r.region||r.activity,r.level?"Lv "+r.level:"",r.status].filter(Boolean).join(" · "))+'</small></div><button type="button" data-ab-op="run-encounter" data-id="'+esc(r.id)+'" class="ab-btn-primary">'+(r.status==="Locked"?"Unlock / Enter":"Run Encounter")+'</button></div>').join("")+'</div></section>';
  }
  if(["journal","campaign","bounties","achievements"].includes(id)){
-  return '<section class="ab-card ab-wide ab-interactive"><div class="ab-card-head"><div><small>QUESTS & MILESTONES</small><h3>Progress & Claim Rewards</h3></div>'+(id==="achievements"?'<button type="button" data-ab-op="eval-ach" class="ab-btn-primary">Check Hero Milestones</button>':'')+'</div><div class="ab-mini-list">'+rows.slice(0,5).map(r=>'<div class="ab-mini-row"><div><b>'+esc(r.name)+'</b><small>'+esc([r.progress||r.criteria||r.choice,r.reward,r.status].filter(Boolean).join(" · "))+'</small></div><button type="button" data-ab-op="quest-step" data-id="'+esc(r.id)+'" class="ab-btn-primary">'+(r.status==="Claimed"?"Claimed":/completed/i.test(r.status||"")?"Claim Reward":"Complete / Claim")+'</button></div>').join("")+'</div></section>';
+  const hero=window.AutoBattleBridge?.getState?.();
+  if(id==="bounties"&&hero&&Array.isArray(hero.bounties)){
+   const activeCnt=hero.bounties.filter(b=>b.status==="active").length;
+   return '<section class="ab-card ab-wide ab-interactive"><div class="ab-card-head"><div><small>FRONTIER BOUNTY BOARD · '+activeCnt+'/3 ACTIVE</small><h3>Live Hero Contracts &amp; Rewards</h3></div><div class="ab-actions"><button type="button" data-ab-op="hero-bounty-refresh">Refresh Board</button><button type="button" data-ab-op="open-quests-page" class="ab-btn-primary">Full Quests View</button></div></div><div class="ab-mini-list">'+hero.bounties.map(b=>{
+    const prog=Math.min(b.progress||0,b.target||1)+" / "+(b.target||1);
+    const rew="+"+b.rewardXp+" XP · +"+b.rewardGold+"g";
+    const actBtn=b.status==="available"
+     ?'<button type="button" data-ab-op="hero-bounty-accept" data-id="'+esc(b.id)+'" class="ab-btn-primary">Accept</button>'
+     :b.status==="active"
+     ?'<button type="button" data-ab-op="hero-bounty-abandon" data-id="'+esc(b.id)+'">Abandon</button>'
+     :b.status==="completed"
+     ?'<button type="button" data-ab-op="hero-bounty-claim" data-id="'+esc(b.id)+'" class="ab-btn-primary">Claim Reward</button>'
+     :'<span class="small">Claimed</span>';
+    return '<div class="ab-mini-row"><div><b>'+esc(b.title)+'</b><small>'+esc(b.issuer)+' · '+esc(b.region)+' · '+prog+' · '+rew+' · '+esc(b.status)+'</small></div>'+actBtn+'</div>';
+   }).join("")+'</div></section>';
+  }
+  const headAct=id==="achievements"
+   ?'<button type="button" data-ab-op="eval-ach" class="ab-btn-primary">Check Hero Milestones</button>'
+   :id==="bounties"
+   ?'<button type="button" data-ab-op="bounty-refresh">Refresh Contracts</button>'
+   :'<button type="button" data-ab-op="open-quests-page">Open Quests &amp; Bounties</button>';
+  return '<section class="ab-card ab-wide ab-interactive"><div class="ab-card-head"><div><small>QUESTS &amp; MILESTONES</small><h3>Progress &amp; Claim Rewards</h3></div>'+headAct+'</div><div class="ab-mini-list">'+rows.slice(0,6).map(r=>{
+   const st=String(r.status||"Available");
+   const lbl=st==="Claimed"?"Claimed":/completed/i.test(st)?"Claim Reward":/accepted|active|progress/i.test(st)?"Complete Objective":"Accept Quest";
+   return '<div class="ab-mini-row"><div><b>'+esc(r.name)+'</b><small>'+esc([r.region||r.issuer,r.progress||r.target||r.criteria||r.choice,r.reward,st].filter(Boolean).join(" · "))+'</small></div><button type="button" data-ab-op="quest-step" data-id="'+esc(r.id)+'" class="'+(st!=="Claimed"?'ab-btn-primary':'')+'" '+(st==="Claimed"?'disabled':'')+'>'+lbl+'</button></div>';
+  }).join("")+'</div></section>';
  }
  if(["book","crafting","refining","economy"].includes(id)){
   const op=id==="economy"?"buy-listing":id==="refining"?"refine-batch":id==="book"?"train-prof":"craft-recipe";
@@ -599,6 +644,14 @@ function showSelected(id){
 function recordById(id,key){return recordList(id).find(x=>x.id===key)}
 function setStatus(r){const states=["Available","Active","In progress","Completed","Claimed"];let i=states.indexOf(r.status);r.status=states[(i+1+states.length)%states.length]}
 
+function normalizeGearSlot(slot){
+ if(window.PQMMO?.normalizeSlot)return PQMMO.normalizeSlot(slot);
+ const raw=String(slot||"").trim().toLowerCase();
+ if(!raw)return "accessory";
+ const map={main_hand:"weapon","main hand":"weapon",mainhand:"weapon",off_hand:"offhand","off hand":"offhand",shield:"offhand",focus:"offhand",tome:"offhand",helm:"head",helmet:"head",hood:"head",armor:"chest",armour:"chest",cuirass:"chest",robe:"chest",jerkin:"chest",gloves:"hands",gauntlets:"hands",greaves:"legs",trousers:"legs",boots:"feet",foot:"feet",ring:"accessory","ring 1":"accessory","ring 2":"accessory",amulet:"accessory",neck:"accessory",trinket:"accessory","trinket 1":"accessory","trinket 2":"accessory",talisman:"accessory",waist:"accessory",belt:"accessory",back:"accessory",cloak:"accessory",shoulders:"accessory"};
+ return map[raw]||raw;
+}
+
 function advanceRecord(id,r,rows){
  if(id==="tower"||id==="fortress"){
   const floor=Number(r.level||r.floor||1);
@@ -616,12 +669,15 @@ function advanceRecord(id,r,rows){
  }
  if(id==="worldtiers"){
   const tier=Number(r.tier)||1;
+  const minLvl=Number(r.minLevel||1);
+  const heroLvl=Number(window.AutoBattleBridge?.getState?.()?.level||data.profile.level||1);
   if(r.status==="Locked"){
    const previous=rows.find(x=>Number(x.tier)===tier-1);
    if(!previous||!/active|completed|available/i.test(previous.status||"")){notify("Unlock the previous world tier first.");return false}
-   r.status="Available";return true;
+   if(heroLvl<minLvl){notify("Requires Hero Level "+minLvl+" to unlock "+r.name+" (current: Level "+heroLvl+").");return false}
+   r.status="Available";addHistory("Unlocked World Tier "+tier+" ("+r.name+").");return true;
   }
-  if(r.status==="Available"){rows.forEach(x=>{if(x.status==="Active")x.status="Completed"});r.status="Active";addHistory("Activated World Tier "+tier+" ("+r.name+").");return true}
+  if(r.status==="Available"||r.status==="Completed"){rows.forEach(x=>{if(x.status==="Active")x.status="Completed"});r.status="Active";addHistory("Activated World Tier "+tier+" ("+r.name+").");return true}
   return true;
  }
  setStatus(r);return true;
@@ -632,10 +688,15 @@ function runInteractiveOp(op,id,val){
  const rows=recordList(pid);
  const rec=id?rows.find(x=>x.id===id):null;
  if(op==="grant-stat-pt"){data.stats.points++;addHistory("Added 1 practice attribute point.");persist();render();return}
- if(op==="inc-stat"&&val&&val in data.stats){
+ if(op==="inc-stat"&&val&&val in data.stats&&val!=="points"){
+  const heroState=window.AutoBattleBridge?.getState?.();
+  if(heroState){
+   if(!window.AutoBattleBridge.allocateStat?.(val,1)){notify("No unspent attribute points.");return}
+   addHistory("Allocated +1 "+val+" on active hero.");
+   persist();render();notify(val+" raised by +1.");return;
+  }
   if(data.stats.points<1){notify("No unspent attribute points.");return}
-  data.stats[val]++;data.stats.points--;
-  window.AutoBattleBridge?.updateStats?.({[val]:data.stats[val]});
+  data.stats[val]=Math.min(9999,Number(data.stats[val]||10)+1);data.stats.points--;
   addHistory("Allocated +1 "+val+" (now "+data.stats[val]+").");
   persist();render();notify(val+" raised to "+data.stats[val]+".");return;
  }
@@ -648,25 +709,42 @@ function runInteractiveOp(op,id,val){
   persist();render();notify("Hero identity updated.");return;
  }
  if(op==="sim-xp"){
-  const add=Number(val)||250;
-  window.AutoBattleBridge?.addReward?.({xp:add,note:"Simulated +"+add+" XP gain."});
-  if(data.profile.level<720&&add>=500){data.profile.level=Math.min(720,data.profile.level+1);data.stats.points+=5}
+  const add=Math.max(1,Math.floor(Number(val)||250));
+  const heroState=window.AutoBattleBridge?.getState?.();
+  if(heroState){
+   if(heroState.level>=720){notify("Hero has already reached Level Cap (720).");return}
+   window.AutoBattleBridge.addReward({xp:add,note:"Simulated +"+add+" XP gain."});
+   addHistory("Applied +"+add+" XP to active hero.");
+   persist();render();notify("+"+add+" XP applied.");return;
+  }
+  if(data.profile.level>=720){notify("Progression simulator is already at Level 720 cap.");return}
+  const gained=add>=1500?1:0;
+  data.profile.level=Math.min(720,Number(data.profile.level||1)+gained);
+  if(gained>0)data.stats.points+=5*gained;
   addHistory("Applied +"+add+" XP to progression tracker.");
   persist();render();notify("+"+add+" XP applied.");return;
  }
  if(op==="climb-step"&&rec){advanceRecord(pid,rec,rows);persist();render();notify("Floor state updated.");return}
  if(op==="unlock-next-tier"){
   const nxt=rows.find(x=>x.status==="Locked");
-  if(nxt){nxt.status="Available";addHistory("Unlocked World Tier "+nxt.tier+": "+nxt.name+".");persist();render();notify("Unlocked "+nxt.name+"!");}
+  if(nxt){
+   const minLvl=Number(nxt.minLevel||1);
+   const heroLvl=Number(window.AutoBattleBridge?.getState?.()?.level||data.profile.level||1);
+   if(heroLvl<minLvl){notify("Requires Hero Level "+minLvl+" to unlock "+nxt.name+" (current: Level "+heroLvl+").");return}
+   nxt.status="Available";addHistory("Unlocked World Tier "+nxt.tier+": "+nxt.name+".");persist();render();notify("Unlocked "+nxt.name+"!");
+  }
   else notify("All nine world tiers are already unlocked.");return;
  }
  if(op==="activate-tier"&&rec){
+  if(rec.status==="Locked"){notify("Unlock "+rec.name+" first (requires Level "+Number(rec.minLevel||1)+").");return}
   rows.forEach(x=>{if(x.status==="Active")x.status="Completed"});
   rec.status="Active";addHistory("Switched World Tier to "+rec.name+".");
   persist();render();notify("World Tier set to "+rec.name+".");return;
  }
  if(op==="use-tonic"){
-  const tonic=data.inventory.find(x=>/tonic/i.test(x.name)&&Number(x.quantity||1)>0);
+  const heroState=window.AutoBattleBridge?.getState?.();
+  if(heroState&&data.runtime&&heroState.hp>=data.runtime.maxHp){notify("Hero Health is already full.");return}
+  const tonic=data.inventory.find(x=>(/tonic|elixir/i.test(x.name||"")||x.slot==="consumable")&&Number(x.quantity||1)>0);
   if(tonic){tonic.quantity=Math.max(0,(tonic.quantity||1)-1);if(tonic.quantity===0)data.inventory.splice(data.inventory.indexOf(tonic),1)}
   window.AutoBattleBridge?.heal?.(25);
   addHistory("Drank restorative tonic (+25 HP).");persist();render();notify("Restored 25 HP.");return;
@@ -692,52 +770,163 @@ function runInteractiveOp(op,id,val){
   rec.status=rec.status==="Socketed"?"Owned":"Socketed";
   addHistory((rec.status==="Socketed"?"Socketed ":"Unsocketed ")+rec.name+".");persist();render();notify(rec.name+": "+rec.status);return;
  }
+ if(op==="meditate-mana"){
+  const gain=Math.max(12,Math.round(Number(data.runtime?.maxMp||150)*0.25));
+  window.AutoBattleBridge?.restoreMana?.(gain);
+  addHistory("Channeled meditation for +"+gain+" MP.");persist();render();notify("Restored +"+gain+" Mana.");return;
+ }
+ if(op==="open-skills-page"){
+  if(typeof window.goPage==="function")window.goPage("skills");
+  else document.querySelector('#nav button[data-page="skills"]')?.click();
+  return;
+ }
  if(op==="practice-cast"){
   const target=rec||rows[0];if(!target)return;
-  addHistory("Executed "+target.name+" ("+(target.cost||target.cooldown||"ready")+").");
-  notify("Cast "+target.name+"!");render();return;
+  if(window.AutoBattleBridge?.spendMana){
+   const ok=window.AutoBattleBridge.spendMana(10);
+   if(!ok){notify("Not enough Mana (need 10 MP). Meditate first.");return}
+  }
+  addHistory("Executed "+target.name+" (-10 MP · "+(target.cost||target.cooldown||"ready")+").");
+  notify("Cast "+target.name+" (-10 MP)!");render();return;
  }
  if(op==="toggle-equip-rec"&&rec){
   const activeWord=pid==="talents"?"Selected":pid==="wardrobe"?"Applied":"Equipped";
-  if(pid==="mounts"||pid==="pets"||pid==="companions"){rows.forEach(x=>{if(x.status==="Active")x.status="Owned"});rec.status="Active";if("bond" in rec)rec.bond=Number(rec.bond||1)+1}
-  else rec.status=rec.status===activeWord?"Available":activeWord;
-  if(pid==="talents"&&rec.status==="Selected")rec.rank=Number(rec.rank||0)+1;
+  if(pid==="mounts"||pid==="pets"||pid==="companions"){
+   if(rec.status==="Locked"){notify(rec.name+" is currently locked.");return}
+   rows.forEach(x=>{if(x.status==="Active")x.status="Owned"});rec.status="Active";if("bond" in rec)rec.bond=Number(rec.bond||1)+1;
+  }else if(pid==="talents"){
+   const tier=Number(rec.tier||1);
+   const hasPrereq=tier<=1||rows.some(x=>Number(x.tier||1)<tier&&Number(x.rank||0)>0);
+   if(rec.status==="Locked"&&!hasPrereq){notify("Unlock a Tier "+(tier-1)+" talent first.");return}
+   const maxRank=Number(rec.maxRank||5);
+   if(Number(rec.rank||0)>=maxRank){notify(rec.name+" is already at max rank ("+maxRank+").");return}
+   rec.status="Selected";
+   rec.rank=Math.min(maxRank,Number(rec.rank||0)+1);
+  }else{
+   rec.status=rec.status===activeWord?"Available":activeWord;
+  }
   addHistory("Updated "+rec.name+" -> "+rec.status+".");persist();render();notify(rec.name+": "+rec.status);return;
+ }
+ function parseRewardString(text){
+  const str=String(text||"");
+  const xpMatch=str.match(/(\d+)\s*xp/i);
+  const goldMatch=str.match(/(\d+)\s*gold/i);
+  return {xp:xpMatch?Number(xpMatch[1]):50,gold:goldMatch?Number(goldMatch[1]):25};
+ }
+ if(op==="open-world-page"){
+  if(typeof window.goPage==="function")window.goPage("world");
+  else document.querySelector('#nav button[data-page="world"]')?.click();
+  return;
+ }
+ if(op==="open-quests-page"){
+  if(typeof window.goPage==="function")window.goPage("quests");
+  else document.querySelector('#nav button[data-page="quests"]')?.click();
+  return;
+ }
+ if(op==="hero-bounty-accept"&&id){
+  if(window.AutoBattleBridge?.acceptBounty?.(id)){addHistory("Accepted frontier bounty contract.");persist();render();notify("Bounty contract accepted.")}
+  else notify("Could not accept bounty (limit 3 active contracts).");
+  return;
+ }
+ if(op==="hero-bounty-abandon"&&id){
+  if(window.AutoBattleBridge?.abandonBounty?.(id)){addHistory("Abandoned bounty contract.");persist();render();notify("Contract returned to board.")}
+  return;
+ }
+ if(op==="hero-bounty-claim"&&id){
+  if(window.AutoBattleBridge?.claimBounty?.(id)){addHistory("Claimed bounty contract reward.");persist();render();notify("Bounty reward claimed!")}
+  return;
+ }
+ if(op==="hero-bounty-refresh"){
+  if(window.AutoBattleBridge?.refreshBounties?.()){addHistory("Refreshed Bounty Board.");persist();render();notify("Bounty Board refreshed.")}
+  return;
+ }
+ if(op==="explore-zone"&&val!==undefined){
+  const hero=window.AutoBattleBridge?.getState?.();
+  if(hero&&window.AutoBattleBridge?.exploreLandmark){
+   const zi=Number(val),done=new Set(hero.exploredLandmarks||[]);
+   const nextLm=[0,1,2].find(li=>!done.has(zi+":"+li));
+   if(nextLm===undefined){notify("All landmarks in this region are already scouted.");return}
+   if(window.AutoBattleBridge.exploreLandmark(zi,nextLm)){addHistory("Scouted regional landmark.");persist();render();notify("Landmark charted!")}
+   else notify("Unable to scout (check region unlock & Exploration Supplies).");
+  }
+  return;
  }
  if(op==="harvest-node"&&rec){
   const res=rec.resource||"iron",qty=Number(rec.yield||1);
-  window.AutoBattleBridge?.addReward?.({materials:{[res]:qty},xp:15,note:"Harvested "+qty+" "+res+" from "+rec.name});
+  if(window.AutoBattleBridge?.getState?.()){
+   window.AutoBattleBridge.addReward?.({materials:{[res]:qty},xp:15,note:"Harvested "+qty+" "+res+" from "+rec.name});
+   window.AutoBattleBridge.trackExternalProgress?.({kind:"gather",amount:1});
+  }
   rec.status="Tracked";addHistory("Harvested "+qty+" "+res+" at "+rec.name+".");
   persist();render();notify("Harvested +"+qty+" "+res+".");return;
  }
- if(op==="travel-zone"&&rec){
-  rec.status="Visited";
-  if(val!==undefined)window.AutoBattleBridge?.setZone?.(Number(val));
-  addHistory("Travelled to "+rec.name+".");persist();render();notify("Visited "+rec.name+".");return;
+ if(op==="travel-zone"){
+  const hero=window.AutoBattleBridge?.getState?.();
+  if(hero&&val!==undefined&&window.AutoBattleBridge?.setZone){
+   const ok=window.AutoBattleBridge.setZone(Number(val));
+   if(!ok){notify("Defeat more monsters to unlock this region.");return}
+   if(rec)rec.status="Visited";
+   addHistory("Travelled to region #"+(Number(val)+1)+".");persist();render();notify("Travelled to region.");return;
+  }
+  if(rec){rec.status="Visited";addHistory("Travelled to "+rec.name+".");persist();render();notify("Visited "+rec.name+".");return}
+  return;
  }
  if(op==="join-event"&&rec){
-  rec.status="Completed";window.AutoBattleBridge?.addReward?.({xp:40,gold:25,note:"Participated in "+rec.name});
-  addHistory("Completed world event: "+rec.name+".");persist();render();notify("Event complete: +40 XP, +25 gold.");return;
+  if(rec.status==="Completed"){notify(rec.name+" is already completed.");return}
+  const lv=Math.max(1,Number(rec.level||1));
+  const xpGain=30+lv*10,goldGain=15+lv*6;
+  rec.status="Completed";
+  window.AutoBattleBridge?.addReward?.({xp:xpGain,gold:goldGain,note:"Completed event: "+rec.name});
+  window.AutoBattleBridge?.trackExternalProgress?.({kind:"explore",amount:1});
+  addHistory("Completed world event: "+rec.name+" (+"+xpGain+" XP, +"+goldGain+" gold).");
+  persist();render();notify("Event complete: +"+xpGain+" XP, +"+goldGain+" gold.");return;
  }
  if(op==="reinforce-hold"&&rec){
-  rec.defenses=Number(rec.defenses||100)+10;rec.status="Allied";
+  rec.defenses=Number(rec.defenses||100)+15;rec.status="Allied";
+  window.AutoBattleBridge?.addReward?.({xp:25,note:"Reinforced "+rec.name+" garrison"});
   addHistory("Reinforced "+rec.name+" defenses ("+rec.defenses+").");persist();render();notify(rec.name+" reinforced!");return;
  }
  if(op==="run-encounter"&&rec){
   if(rec.status==="Locked"){rec.status="Available";addHistory("Unlocked "+rec.name+".");persist();render();notify(rec.name+" unlocked!");return}
   rec.status=/boss/i.test(pid)?"Defeated":"Completed";
   window.AutoBattleBridge?.addReward?.({xp:65,gold:40,materials:{crystal:1},note:"Cleared "+rec.name});
+  window.AutoBattleBridge?.trackExternalProgress?.({kind:"dungeon",amount:1});
   addHistory("Cleared encounter "+rec.name+" (+65 XP, +40 gold).");persist();render();notify("Victory: "+rec.name+"!");return;
+ }
+ if(op==="bounty-refresh"){
+  rows.forEach(r=>{if(r.status==="Claimed"){r.status="Available"}});
+  addHistory("Refreshed local bounty contracts.");persist();render();notify("Bounties refreshed.");return;
  }
  if(op==="quest-step"&&rec){
   if(rec.status==="Claimed"){notify("Reward already claimed.");return}
+  if(rec.status==="Available"){
+   rec.status=pid==="bounties"?"Accepted":"Active";
+   addHistory("Accepted "+rec.name+".");persist();render();notify("Accepted: "+rec.name);return;
+  }
+  if(!/completed/i.test(rec.status||"")){
+   rec.status="Completed";
+   addHistory("Completed objective: "+rec.name+".");persist();render();notify("Objective complete — ready to claim!");return;
+  }
   rec.status="Claimed";
-  window.AutoBattleBridge?.addReward?.({xp:80,gold:35,note:"Claimed quest: "+rec.name});
-  addHistory("Claimed "+rec.name+" (+80 XP, +35 gold).");persist();render();notify("Claimed "+rec.name+"!");return;
+  const parsed=parseRewardString(rec.reward);
+  window.AutoBattleBridge?.addReward?.({xp:parsed.xp,gold:parsed.gold,note:"Claimed "+rec.name});
+  addHistory("Claimed "+rec.name+" (+"+parsed.xp+" XP, +"+parsed.gold+" gold).");persist();render();notify("Claimed +"+parsed.xp+" XP, +"+parsed.gold+" gold!");return;
  }
  if(op==="eval-ach"){
-  const kills=data.runtime?.kills||0,lvl=data.profile.level||1;let unlocked=0;
-  rows.forEach(a=>{if(a.status!=="Completed"&&(/1 monster/i.test(a.criteria)&&kills>=1||/5\+/i.test(a.criteria)&&data.inventory.length>=3||/Level 5/i.test(a.criteria)&&lvl>=5)){a.status="Completed";unlocked++}});
+  const hero=window.AutoBattleBridge?.getState?.();
+  const kills=Number(hero?.kills??data.runtime?.kills??0),lvl=Number(hero?.level??data.profile.level??1);
+  const itemCount=(hero?.items||data.inventory||[]).length;
+  const landmarks=(hero?.exploredLandmarks||[]).length;
+  const bountiesDone=Number(hero?.bountiesCompleted||0);
+  const crafted=(hero?.completed||[]).includes("craft")||(hero?.craftCount||0)>0||(data.records.craftQueue||[]).some(x=>x.status==="Completed");
+  let unlocked=0;
+  rows.forEach(a=>{
+   if(a.status==="Completed"||a.status==="Claimed")return;
+   const c=String(a.criteria||"");
+   if((/1 monster/i.test(c)&&kills>=1)||(/5\+/i.test(c)&&itemCount>=5)||(/craft/i.test(c)&&crafted)||(/Level 5/i.test(c)&&lvl>=5)||(/landmark/i.test(c)&&landmarks>=3)||(/bount/i.test(c)&&bountiesDone>=1)){
+    a.status="Completed";unlocked++;
+   }
+  });
   addHistory("Evaluated milestones ("+unlocked+" newly completed).");persist();render();notify("Checked achievements: "+unlocked+" unlocked.");return;
  }
  if(op==="craft-recipe"&&rec){
@@ -757,8 +946,11 @@ function runInteractiveOp(op,id,val){
   rec.status="Sold";addHistory("Bought "+rec.name+" for "+cost+" gold.");persist();render();notify("Purchased "+rec.name+".");return;
  }
  if(op==="train-prof"&&rec){
-  rec.skill=Number(rec.skill||1)+1;rec.status="Active";
-  addHistory("Trained "+rec.name+" to Skill "+rec.skill+".");persist();render();notify(rec.name+" -> Skill "+rec.skill);return;
+  const cap=Number(rec.cap||100);
+  if(Number(rec.skill||1)>=cap){rec.skill=cap;rec.status="Mastered";persist();render();notify(rec.name+" is already at cap ("+cap+").");return}
+  rec.skill=Math.min(cap,Number(rec.skill||1)+1);
+  rec.status=rec.skill>=cap?"Mastered":"Active";
+  addHistory("Trained "+rec.name+" to Skill "+rec.skill+" / "+cap+".");persist();render();notify(rec.name+" -> Skill "+rec.skill+"/"+cap);return;
  }
  if(op==="send-chat"){
   const ch=$("abChatChan")?.value||"Party",msg=$("abChatText")?.value.trim();
@@ -815,8 +1007,19 @@ function runAction(action,id){
  if(action==="clear-history"){data.history=[];persist();render();notify("Activity history cleared.");return}
  if(action==="save"){persist();notify("Character workspace saved.");return}
  if(action==="edit-profile"){currentTab="manage";render();return}
- if(action==="allocate"){if(data.stats.points>0){data.stats.strength++;data.stats.points--;addHistory("Allocated one attribute point to Strength.");render();notify("Attribute point allocated.")}else notify("No unspent attribute points.");return}
- if(action==="reset-stats"){data.stats=JSON.parse(JSON.stringify(seed.stats));addHistory("Reset attributes to starting values.");render();return}
+ if(action==="allocate"){
+  if(window.AutoBattleBridge?.getState?.()){
+   if(!window.AutoBattleBridge.allocateStat?.("strength",1)){notify("No unspent attribute points.");return}
+   addHistory("Allocated +1 Strength on active hero.");render();notify("Attribute point allocated.");return;
+  }
+  if(data.stats.points>0){data.stats.strength++;data.stats.points--;addHistory("Allocated one attribute point to Strength.");render();notify("Attribute point allocated.")}else notify("No unspent attribute points.");return;
+ }
+ if(action==="reset-stats"){
+  if(window.AutoBattleBridge?.resetStats?.()){
+   addHistory("Reset hero attributes to base values.");render();notify("Attributes reset.");return;
+  }
+  data.stats=JSON.parse(JSON.stringify(seed.stats));addHistory("Reset attributes to starting values.");persist();render();notify("Attributes reset.");return;
+ }
  if(action==="sort"){data.inventory.sort((a,b)=>String(a.rarity).localeCompare(String(b.rarity)));addHistory("Sorted inventory by rarity.");render();return}
  if(action==="equip-best"){const best=[...data.gear].sort((a,b)=>Number(b.power||0)-Number(a.power||0))[0];if(best){data.profile.activeWeapon=best.name;addHistory("Equipped highest-power gear: "+best.name);persist();render();notify(best.name+" selected.")}else notify("No gear available.");return}
  if(action==="queue"||action==="discover"){let target=(pid==="tower"||pid==="fortress"||pid==="worldtiers")?rows.find(x=>x.status==="Available"||x.status==="Unlocked"||x.status==="In progress")||rows.find(x=>x.status==="Locked"):rows[0];if(target){advanceRecord(pid,target,rows);persist();render();notify("Local progression state updated.")}else notify("No available activity records.");return}
@@ -826,7 +1029,9 @@ function runAction(action,id){
  if(action==="equip"){
   if(pid==="inventory"||pid==="bags"||pid==="equipment"){
    if(pid==="inventory"||pid==="bags"){
-    data.gear.push({...r,id:"gear-"+Date.now(),slot:r.slot||"accessory",power:Number(r.power||r.level||1)});
+    const normSlot=normalizeGearSlot(r.slot||"accessory");
+    data.gear=data.gear.filter(g=>normalizeGearSlot(g.slot)!==normSlot);
+    data.gear.push({...r,id:r.id||("gear-"+Date.now()),slot:normSlot,power:Number(r.power||r.level||1)});
     if(window.AutoBattleBridge)window.AutoBattleBridge.equipItem(r.id);
    }else data.profile.activeWeapon=r.name;
    addHistory("Equipped / activated "+r.name);persist();render();notify("Equipment updated.");
@@ -899,12 +1104,18 @@ document.addEventListener("DOMContentLoaded",()=>{
  };
  const setDrawer=(open,persistDesktop=true)=>{
   if(!nav)return;
+  const menuQuickBtn=mobileBar?.querySelector("[data-quick-menu]");
   if(isMobile()){
    nav.classList.toggle("drawer-open",open);
    if(backdrop)backdrop.hidden=!open;
    document.body.classList.toggle("nav-drawer-open",open);
+   if(menuQuickBtn)menuQuickBtn.classList.toggle("is-open",open);
    if(collapseBtn)collapseBtn.setAttribute("aria-expanded",String(open));
   }else if(layout){
+   nav.classList.remove("drawer-open");
+   if(backdrop)backdrop.hidden=true;
+   document.body.classList.remove("nav-drawer-open");
+   if(menuQuickBtn)menuQuickBtn.classList.remove("is-open");
    layout.classList.toggle("nav-collapsed",!open);
    if(collapseBtn)collapseBtn.setAttribute("aria-expanded",String(open));
    if(persistDesktop){
@@ -912,6 +1123,12 @@ document.addEventListener("DOMContentLoaded",()=>{
    }
   }
  };
+ window.addEventListener("resize",()=>{
+  if(!isMobile()&&nav?.classList.contains("drawer-open")){
+   const desktopOpen=localStorage.getItem(NAV_COLLAPSE_KEY)!=="1";
+   setDrawer(desktopOpen,false);
+  }
+ });
  if(!isMobile()){
   try{
    if(localStorage.getItem(NAV_COLLAPSE_KEY)==="1")setDrawer(false,false);
@@ -1015,12 +1232,12 @@ window.addEventListener("autobattle:state",e=>{
  data.profile={...data.profile,name:g.name||data.profile.name,race:g.race||data.profile.race,className:g.klass||data.profile.className,subclass:g.subclass||data.profile.subclass,level:Number(g.level||data.profile.level)};
  data.stats={...data.stats,...(g.stats||{})};
  if(typeof g.statPoints==="number")data.stats.points=g.statPoints;
- data.runtime={hp:g.hp,maxHp:g.maxHp||g.hp,xp:g.xp||0,gold:g.gold||0,kills:g.kills||0};
+ data.runtime={hp:g.hp,maxHp:g.maxHp||g.hp,mp:g.mp??150,maxMp:g.maxMp||150,mpRegen:g.mpRegen||8,talentPoints:g.talentPoints??0,skills:g.skills||{},equippedSkills:g.equippedSkills||[],passives:g.passives||{},xp:g.xp||0,gold:g.gold||0,kills:g.kills||0,zone:g.zone||0,exploreCharges:g.exploreCharges??3,exploredLandmarks:g.exploredLandmarks||[],surveyedZones:g.surveyedZones||[],bounties:g.bounties||[],bountiesCompleted:g.bountiesCompleted||0};
  if(Array.isArray(g.items))data.inventory=g.items.map((x,i)=>({...x,id:x.id||"runtime-item-"+i,type:x.type||"Gear",rarity:x.rarity||"Common",quantity:Number(x.quantity||1),level:Number(x.level||g.level||1),slot:x.slot||"",power:Number(x.power||x.defense||0)}));
  if(g.equipmentSlots&&typeof g.equipmentSlots==="object"){data.gear=Object.entries(g.equipmentSlots).map(([slot,itemId])=>{const item=(g.items||[]).find(x=>x.id===itemId);return item?{...item,slot,power:Number(item.power||item.defense||0)}:{id:String(itemId),name:String(itemId),slot,rarity:"Unknown",level:g.level||1,power:0}})}
- persist();const p=active().p?.id;if(["profile","attributes","inventory","equipment","bags"].includes(p))requestAnimationFrame(render);
+ persist();const p=active().p?.id;if(["profile","attributes","inventory","equipment","bags","skills","talents","abilities","spellbook","map","biomes","worldtiers","events","fortresses","gathering","journal","quests","bounties","campaign","achievements"].includes(p))requestAnimationFrame(render);
 });
 
-window.AutoBattleUI={version:"3.0",get data(){return JSON.parse(JSON.stringify(data))},save:()=>{persist();return true},navigate:(moduleId,pageId)=>window.PQGUI.navigate(moduleId,pageId),addRecord:(pageId,record)=>{const arr=targetArray(pageId);arr.push({id:"api-"+Date.now(),...record});persist();addHistory("API added record to "+pageId);return true},seedRecords:(pageId,records)=>{if(!Array.isArray(records)||!records.length)return 0;const arr=targetArray(pageId);const seen=new Set(arr.map(x=>x.id));let added=0;for(const rec of records){if(!rec?.id||seen.has(rec.id))continue;seen.add(rec.id);arr.push(rec);added++}if(added>0){persist();const cur=active().p?.id;if(cur===pageId||(pageId==="quests"&&cur==="journal")||(pageId==="professions"&&cur==="book"))requestAnimationFrame(render)}return added},getRecords:pageId=>JSON.parse(JSON.stringify(recordList(pageId)))};
+window.AutoBattleUI={version:"3.0",get data(){return JSON.parse(JSON.stringify(data))},save:()=>{persist();return true},navigate:(moduleId,pageId)=>window.PQGUI.navigate(moduleId,pageId),addRecord:(pageId,record)=>{const arr=targetArray(pageId);arr.push({id:"api-"+Date.now(),...record});persist();addHistory("API added record to "+pageId);return true},seedRecords:(pageId,records)=>{if(!Array.isArray(records)||!records.length)return 0;const arr=targetArray(pageId);const seen=new Set(arr.map(x=>x.id));let added=0;for(const rec of records){if(!rec?.id||seen.has(rec.id))continue;seen.add(rec.id);arr.push(rec);added++}if(added>0){persist();const cur=active().p?.id;if(cur===pageId||(pageId==="quests"&&cur==="journal")||(pageId==="professions"&&cur==="book"))requestAnimationFrame(render)}return added},getRecords:pageId=>JSON.parse(JSON.stringify(recordList(pageId))),getActiveWorldTier:()=>{const activeTier=(data.records?.worldtiers||[]).find(x=>x.status==="Active");return activeTier?JSON.parse(JSON.stringify(activeTier)):{id:"world-tier-1",name:"Adventurer",tier:1,minLevel:1,enemyScale:100,xpBonus:100,lootBonus:100,status:"Active"}}};
 persist();
 })();

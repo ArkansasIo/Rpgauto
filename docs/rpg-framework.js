@@ -102,50 +102,108 @@
     pvp:{rating:1000,wins:0,losses:0,season:"season-1"},mounts:{owned:[],active:null},
     market:{listings:[],orders:[]},mail:[],settings:{autoBattle:true,battleSpeed:3000,priority:"balanced"},statistics:{kills:0,deaths:0,crafted:0,zonesVisited:1}
   });
+  const LEVEL_CAP = 720;
+  const ATTRIBUTE_POINTS_PER_LEVEL = 5;
+  const HARD_CAPS = { critChance: 0.70, cdr: 0.60, dodgeChance: 0.50, blockChance: 0.75, lifeSteal: 0.35 };
+  const SLOT_ALIASES = {
+    weapon: "weapon", main_hand: "weapon", "main hand": "weapon", mainhand: "weapon",
+    offhand: "offhand", off_hand: "offhand", "off hand": "offhand", shield: "offhand", focus: "offhand", tome: "offhand",
+    head: "head", helm: "head", helmet: "head", hood: "head",
+    chest: "chest", armor: "chest", armour: "chest", cuirass: "chest", robe: "chest", jerkin: "chest",
+    hands: "hands", gloves: "hands", gauntlets: "hands",
+    legs: "legs", greaves: "legs", trousers: "legs",
+    feet: "feet", boots: "feet", foot: "feet",
+    accessory: "accessory", amulet: "accessory", neck: "accessory", ring: "accessory", "ring 1": "accessory", "ring 2": "accessory", trinket: "accessory", "trinket 1": "accessory", "trinket 2": "accessory", talisman: "accessory", waist: "accessory", belt: "accessory", back: "accessory", cloak: "accessory", shoulders: "accessory"
+  };
+  function normalizeSlot(slot) {
+    const raw = String(slot || "").trim().toLowerCase();
+    if (!raw) return "";
+    if (raw === "consumable" || raw === "material") return raw;
+    return SLOT_ALIASES[raw] || raw;
+  }
+  function xpForLevel(level) {
+    const lv = Math.max(1, Math.min(LEVEL_CAP, Math.floor(Number(level) || 1)));
+    return Math.floor(100 * Math.pow(lv, 1.55));
+  }
   function derive(attributes, bonuses) {
     const a={...Object.fromEntries(ATTRIBUTES.map(k=>[k,10])),...(attributes||{})}, b=bonuses||{};
+    const armorBonus = (b.armor || 0) + (b.defense || 0);
     return {
       maxHp:Math.max(1,a.vitality*15+a.constitution*10+(b.maxHp||0)),
       maxMp:Math.max(0,a.spirit*5+a.intelligence*10+(b.maxMp||0)),
       attack:Math.max(1,a.strength*2+a.dexterity+(b.attack||0)),
       spellPower:Math.max(0,a.intelligence*2+a.wisdom+(b.spellPower||0)),
-      armor:Math.max(0,a.constitution*2+a.vitality+(b.armor||0)),
+      armor:Math.max(0,a.constitution*2+a.vitality+armorBonus),
       magicResist:Math.max(0,a.wisdom+a.spirit+(b.magicResist||0)),
-      critChance:Math.min(.75,.02+a.dexterity/500+(b.critChance||0)),
-      critMultiplier:1.5+(b.critMultiplier||0),
-      dodgeChance:Math.min(.5,.01+a.dexterity/400+(b.dodgeChance||0)),
-      blockChance:Math.min(.75,(b.blockChance||0)),
-      haste:Math.max(0,b.haste||0),moveSpeed:1+(b.moveSpeed||0),
-      lifeSteal:Math.max(0,b.lifeSteal||0),threat:Math.max(.1,b.threat||1)
+      critChance:Math.min(HARD_CAPS.critChance,Math.max(0,.02+a.dexterity/500+(b.critChance||0))),
+      critMultiplier:Math.max(1.5,1.5+(b.critMultiplier||0)),
+      dodgeChance:Math.min(HARD_CAPS.dodgeChance,Math.max(0,.01+a.dexterity/400+(b.dodgeChance||0))),
+      blockChance:Math.min(HARD_CAPS.blockChance,Math.max(0,b.blockChance||0)),
+      cdr:Math.min(HARD_CAPS.cdr,Math.max(0,b.cdr||0)),
+      haste:Math.max(0,b.haste||0),moveSpeed:Math.max(0.5,1+(b.moveSpeed||0)),
+      lifeSteal:Math.min(HARD_CAPS.lifeSteal,Math.max(0,b.lifeSteal||0)),threat:Math.max(.1,b.threat||1)
     };
   }
   function equipmentBonuses(state) {
     const result={};
-    for(const item of Object.values(state.equipment||{})) if(item&&item.stats)
-      for(const [k,v] of Object.entries(item.stats)) result[k]=(result[k]||0)+v;
+    for(const item of Object.values(state.equipment||{})) if(item) {
+      if(item.stats) for(const [k,v] of Object.entries(item.stats)) result[k]=(result[k]||0)+Number(v||0);
+      else {
+        if(item.power) result.attack=(result.attack||0)+Number(item.power||0);
+        if(item.defense) result.armor=(result.armor||0)+Number(item.defense||0);
+      }
+    }
     return result;
   }
   function rollDamage(attacker, defender, type) {
-    const physical=type==="physical";
+    const physical=type==="physical"||!type;
     const base=physical?attacker.attack:attacker.spellPower;
     const mitigation=physical?defender.armor:defender.magicResist;
-    const crit=Math.random()<attacker.critChance;
-    const raw=Math.max(1,base*(crit?attacker.critMultiplier:1));
-    const dodge=Math.random()<defender.dodgeChance;
-    const block=!dodge&&Math.random()<defender.blockChance;
+    const critChance=Math.min(HARD_CAPS.critChance,Math.max(0,attacker.critChance||0));
+    const dodgeChance=Math.min(HARD_CAPS.dodgeChance,Math.max(0,defender.dodgeChance||0));
+    const blockChance=Math.min(HARD_CAPS.blockChance,Math.max(0,defender.blockChance||0));
+    const crit=Math.random()<critChance;
+    const raw=Math.max(1,base*(crit?(attacker.critMultiplier||1.5):1));
+    const dodge=Math.random()<dodgeChance;
+    const block=!dodge&&Math.random()<blockChance;
     return {damage:dodge?0:Math.max(1,Math.round(raw*(100/(100+Math.max(0,mitigation)))*(block?.5:1))),critical:crit,dodged:dodge,blocked:block,type:type||"physical"};
   }
   function makeItem(id,name,slot,rarity,power,stats) {
-    return {id,name,slot,rarity:RARITIES.includes(rarity)?rarity:"common",itemLevel:1+Math.floor(power),power,stats:stats||{},stackable:false,quantity:1,bound:false};
+    return {id,name,slot:normalizeSlot(slot)||"weapon",rarity:RARITIES.includes(rarity)?rarity:"common",itemLevel:1+Math.max(0,Math.floor(power||0)),power:Math.max(0,Math.floor(power||0)),stats:stats||{},stackable:false,quantity:1,bound:false};
   }
   function validateSave(state) {
     if(!state||typeof state!=="object"||!state.attributes||!state.resources||!state.equipment) throw new Error("Invalid RPG save structure");
     for(const k of ATTRIBUTES) if(!Number.isFinite(Number(state.attributes[k]))) throw new Error("Invalid attribute: "+k);
-    return {...defaults(),...state,attributes:{...defaults().attributes,...state.attributes},resources:{...defaults().resources,...state.resources}};
+    const merged={...defaults(),...state,attributes:{...defaults().attributes,...state.attributes},resources:{...defaults().resources,...state.resources}};
+    merged.level=Math.max(1,Math.min(LEVEL_CAP,Math.floor(Number(merged.level)||1)));
+    merged.xp=merged.level>=LEVEL_CAP?0:Math.max(0,Math.floor(Number(merged.xp)||0));
+    merged.xpToNext=merged.level>=LEVEL_CAP?0:xpForLevel(merged.level);
+    return merged;
   }
   function grantXp(state, amount) {
-    state.xp+=Math.max(0,Math.floor(amount));let levels=0;
-    while(state.xp>=Math.floor(100*Math.pow(state.level,1.55))){state.xp-=Math.floor(100*Math.pow(state.level,1.55));state.level++;state.talents.points++;levels++;const growth=CLASSES[state.classId]?.growth||{strength:1};for(const [k,v] of Object.entries(growth))state.attributes[k]+=v;}
+    const add=Math.max(0,Math.floor(Number(amount)||0));
+    state.level=Math.max(1,Math.min(LEVEL_CAP,Math.floor(Number(state.level)||1)));
+    state.xp=Math.max(0,Math.floor(Number(state.xp)||0));
+    if(state.level>=LEVEL_CAP){state.level=LEVEL_CAP;state.xp=0;state.xpToNext=0;return 0;}
+    state.xp+=add;
+    let levels=0;
+    while(state.level<LEVEL_CAP && state.xp>=xpForLevel(state.level)){
+      state.xp-=xpForLevel(state.level);
+      state.level++;
+      if(!state.talents)state.talents={points:0,ranks:{}};
+      state.talents.points=(state.talents.points||0)+1;
+      state.statPoints=(state.statPoints||0)+ATTRIBUTE_POINTS_PER_LEVEL;
+      levels++;
+      const growth=CLASSES[state.classId]?.growth||{strength:1};
+      for(const [k,v] of Object.entries(growth)) state.attributes[k]=(state.attributes[k]||10)+v;
+    }
+    if(state.level>=LEVEL_CAP){state.level=LEVEL_CAP;state.xp=0;}
+    state.xpToNext=state.level>=LEVEL_CAP?0:xpForLevel(state.level);
+    if(levels>0 && state.resources){
+      const d=derive(state.attributes,equipmentBonuses(state));
+      state.resources.hp=d.maxHp;
+      state.resources.mp=d.maxMp;
+    }
     return levels;
   }
   function unlockZones(state){for(const z of ZONES)if(state.world.kills>=z.requiredKills&&!state.world.unlockedZones.includes(z.id))state.world.unlockedZones.push(z.id);return state.world.unlockedZones;}
@@ -154,13 +212,19 @@
     const r=RECIPES.find(x=>x.id===recipeId);if(!r)throw new Error("Unknown recipe");
     for(const [k,v] of Object.entries(r.ingredients))if((state.materials[k]||0)<v)throw new Error("Not enough "+k);
     for(const [k,v] of Object.entries(r.ingredients))state.materials[k]-=v;
-    state.professions[r.profession].xp+=10;state.statistics.crafted++;
+    if(!state.professions)state.professions={};
+    if(!state.professions[r.profession])state.professions[r.profession]={level:1,xp:0};
+    const prof=state.professions[r.profession];
+    prof.xp=(prof.xp||0)+10;
+    while(prof.level<100 && prof.xp>=prof.level*25){prof.xp-=prof.level*25;prof.level++;}
+    if(prof.level>=100){prof.level=100;prof.xp=0;}
+    state.statistics.crafted=(state.statistics.crafted||0)+1;
     const result=r.result.type==="equipment"?makeItem("crafted-"+Date.now().toString(36),r.name,r.result.slot,"uncommon",r.result.power,{attack:r.result.slot==="weapon"?r.result.power:0,armor:r.result.slot==="chest"?r.result.power:0}):{id:"consumable-"+Date.now().toString(36),name:r.name,type:"consumable",effect:r.result.effect,power:r.result.power,quantity:1,stackable:true};
     state.inventory.push(result);return result;
   }
   const api={
-    schemaVersion:1,ATTRIBUTES,ATTRIBUTE_LABELS,RACES,CLASSES,SUBCLASSES,EQUIPMENT_SLOTS,RARITIES,DAMAGE_TYPES,SKILLS,TALENT_TREES,
-    QUESTS,RECIPES,BIOMES,ZONES,DUNGEONS,PROFESSIONS,FACTIONS,ACHIEVEMENTS,EVENTS,MOUNTS,defaults,derive,equipmentBonuses,rollDamage,makeItem,validateSave,grantXp,unlockZones,makeLoot,craft
+    schemaVersion:1,LEVEL_CAP,ATTRIBUTE_POINTS_PER_LEVEL,HARD_CAPS,ATTRIBUTES,ATTRIBUTE_LABELS,RACES,CLASSES,SUBCLASSES,EQUIPMENT_SLOTS,RARITIES,DAMAGE_TYPES,SKILLS,TALENT_TREES,
+    QUESTS,RECIPES,BIOMES,ZONES,DUNGEONS,PROFESSIONS,FACTIONS,ACHIEVEMENTS,EVENTS,MOUNTS,defaults,derive,equipmentBonuses,rollDamage,makeItem,validateSave,grantXp,xpForLevel,normalizeSlot,unlockZones,makeLoot,craft
   };
   root.PQMMO=api;
 })(window);
