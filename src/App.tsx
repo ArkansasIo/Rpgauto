@@ -1,3 +1,8 @@
+/**
+ * @license
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
 import { useEffect, useMemo, useState, type ReactNode } from 'react';
 import { CLASSES, ENEMIES, ITEMS, RACES, type Character, type Enemy, type GameItem, createCharacter, nextEnemy, rewardFor } from './data/game';
 import { loadGame, saveGame, type SaveData } from './lib/save';
