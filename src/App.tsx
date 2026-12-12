@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useState, type ReactNode } from 'react';
 import { CLASSES, ENEMIES, ITEMS, RACES, type Character, type Enemy, type GameItem, createCharacter, nextEnemy, rewardFor } from './data/game';
 import { loadGame, saveGame, type SaveData } from './lib/save';
 import './game.css';
@@ -83,7 +83,7 @@ export default function App() {
 
 function Stat({label,value,icon}:{label:string;value:string;icon:string}){return <div className="stat-card"><span>{icon}</span><div><small>{label}</small><strong>{value}</strong></div></div>}
 function PanelTitle({title,action,onClick}:{title:string;action?:string;onClick?:()=>void}){return <div className="panel-title"><h3>{title}</h3>{action&&<button onClick={onClick}>{action} →</button>}</div>}
-function PageHeading({title,sub,action}:{title:string;sub:string;action?:React.ReactNode}){return <div className="page-heading"><div><h2>{title}</h2><p>{sub}</p></div>{action}</div>}
+function PageHeading({title,sub,action}:{title:string;sub:string;action?:ReactNode}){return <div className="page-heading"><div><h2>{title}</h2><p>{sub}</p></div>{action}</div>}
 function Progress({label,value,detail}:{label:string;value:number;detail:string}){return <div className="progress-wrap"><div><small>{label}</small><small>{detail}</small></div><div className="progress"><i style={{width:Math.max(0,Math.min(100,value))+'%'}}/></div></div>}
 function CharacterSummary({game}:{game:SaveData}){return <div className="summary-row"><div className="avatar small">♙</div><div className="summary-main"><b>{game.character.name}</b><p>Level {game.character.level} {game.character.race} {game.character.className}</p><Progress label="Health" value={game.character.hp/game.character.maxHp*100} detail={game.character.hp+'/'+game.character.maxHp}/></div></div>}
 function Activity({log}:{log:string[]}){return <div className="activity">{log.length?log.map((l,i)=><div key={i}><i/>{l}</div>):<p className="muted">No activity yet.</p>}</div>}
