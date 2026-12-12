@@ -1,0 +1,21 @@
+{
+  "catalog_id": "spells",
+  "schemaVersion": "1.0.0",
+  "rulesProfile": "srd-5.2.1",
+  "source": "5e-framework.md, gui-content.js & dnd5e-campaign.js",
+  "schools": ["Abjuration","Conjuration","Divination","Enchantment","Evocation","Illusion","Necromancy","Transmutation","Chronomancy","Blood","Nature","Runic","Celestial","Infernal","Void","Storm"],
+  "spells": [
+    { "id": "firebolt", "name": "Fire Bolt", "school": "Evocation", "form": "Damage", "resource": "Mana", "cost": 10, "cooldown": 2, "level": 0, "effect": "Ranged arcane flame lance dealing Fire damage with Burning chance." },
+    { "id": "guidance", "name": "Guidance", "school": "Divination", "form": "Utility", "resource": "Faith", "cost": 0, "cooldown": 6, "level": 0, "effect": "Grants +1d4 insight bonus on an ability check or skill roll." },
+    { "id": "mage-hand", "name": "Mage Hand", "school": "Conjuration", "form": "Utility", "resource": "Mana", "cost": 5, "cooldown": 4, "level": 0, "effect": "Conjures a spectral hand for remote interaction and trap triggers." },
+    { "id": "sacred-flame", "name": "Sacred Flame", "school": "Celestial", "form": "Damage", "resource": "Faith", "cost": 12, "cooldown": 3, "level": 0, "effect": "Radiant fire descends from above; Dexterity save or full damage." },
+    { "id": "aegis-ward", "name": "Aegis Ward", "school": "Abjuration", "form": "Shield", "resource": "Mana", "cost": 15, "cooldown": 10, "level": 1, "effect": "Wraps the caster in a runic barrier absorbing incoming hits." },
+    { "id": "cure-wounds", "name": "Cure Wounds", "school": "Nature", "form": "Healing", "resource": "Faith", "cost": 18, "cooldown": 8, "level": 1, "effect": "Restores 1d8 plus Wisdom modifier HP and applies light Regeneration." },
+    { "id": "magic-missile", "name": "Magic Missile", "school": "Evocation", "form": "Damage", "resource": "Mana", "cost": 16, "cooldown": 5, "level": 1, "effect": "Launches three unerring bolts of force damage." },
+    { "id": "thunderwave", "name": "Thunderwave", "school": "Storm", "form": "Control", "resource": "Mana", "cost": 20, "cooldown": 9, "level": 1, "effect": "Shockwave burst that damages and pushes surrounding enemies." },
+    { "id": "chronoshift", "name": "Temporal Shift", "school": "Chronomancy", "form": "Mobility", "resource": "Essence", "cost": 22, "cooldown": 14, "level": 2, "effect": "Accelerates Haste by 20% and reduces active skill cooldowns." },
+    { "id": "crimson-pact", "name": "Crimson Siphon", "school": "Blood", "form": "Hybrid", "resource": "Essence", "cost": 18, "cooldown": 7, "level": 2, "effect": "Drains enemy vitality, applying Bleed while healing the caster." },
+    { "id": "void-rift", "name": "Void Singularity", "school": "Void", "form": "Control", "resource": "Soul", "cost": 30, "cooldown": 16, "level": 3, "effect": "Pulls foes inward and inflicts Hexed Resist (-15% Magic Resist)." },
+    { "id": "runic-tempest", "name": "Runeforged Tempest", "school": "Runic", "form": "Damage", "resource": "Focus", "cost": 28, "cooldown": 12, "level": 3, "effect": "Detonates inscribed sigils to deal Lightning + Arcane cleave." }
+  ]
+}

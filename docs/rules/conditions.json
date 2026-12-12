@@ -1,0 +1,24 @@
+{
+  "catalog_id": "conditions",
+  "schemaVersion": "1.0.0",
+  "rulesProfile": "srd-5.2.1",
+  "source": "CHARACTER_DEVELOPMENT_SYSTEMS.md & STAT_FRAMEWORK.md",
+  "conditions": [
+    { "id": "burning", "name": "Burning", "type": "DoT", "school": "Fire", "duration": 6, "maxStacks": 3, "dispelType": "Magic", "effect": "Deals Fire damage every 2s per stack." },
+    { "id": "bleed", "name": "Bleed", "type": "DoT", "school": "Physical", "duration": 8, "maxStacks": 5, "dispelType": "Physical", "effect": "Lacerating wound that ticks every 2s." },
+    { "id": "poisoned", "name": "Poisoned", "type": "DoT", "school": "Poison", "duration": 10, "maxStacks": 5, "dispelType": "Poison", "effect": "Deals poison damage and lowers healing received by 10%." },
+    { "id": "chilled", "name": "Chilled", "type": "Debuff", "school": "Ice", "duration": 6, "maxStacks": 3, "dispelType": "Magic", "effect": "Reduces attack speed and movement speed by 15% per stack." },
+    { "id": "frozen", "name": "Frozen", "type": "Crowd Control", "school": "Ice", "duration": 3, "maxStacks": 1, "dispelType": "Magic", "effect": "Prevents actions; subject to CC diminishing returns." },
+    { "id": "shocked", "name": "Shocked", "type": "Debuff", "school": "Lightning", "duration": 5, "maxStacks": 1, "dispelType": "Magic", "effect": "Increases damage taken from Lightning and critical hits by 12%." },
+    { "id": "stunned", "name": "Stunned", "type": "Crowd Control", "school": "Physical", "duration": 3, "maxStacks": 1, "dispelType": "Physical", "effect": "Incapacitates target; subject to 100%/50%/25%/Immune CC DR." },
+    { "id": "silenced", "name": "Silenced", "type": "Crowd Control", "school": "Arcane", "duration": 4, "maxStacks": 1, "dispelType": "Magic", "effect": "Blocks spellcasting and ritual abilities." },
+    { "id": "rooted", "name": "Rooted", "type": "Crowd Control", "school": "Earth", "duration": 4, "maxStacks": 1, "dispelType": "Physical", "effect": "Halts movement without interrupting ranged attacks." },
+    { "id": "feared", "name": "Feared", "type": "Crowd Control", "school": "Dark", "duration": 4, "maxStacks": 1, "dispelType": "Curse", "effect": "Forces target to flee uncontrollably." },
+    { "id": "vulnerable", "name": "Vulnerable", "type": "Debuff", "school": "Chaos", "duration": 6, "maxStacks": 1, "dispelType": "Curse", "effect": "Target takes +20% increased incoming damage." },
+    { "id": "armor_break", "name": "Armor Break", "type": "Debuff", "school": "Physical", "duration": 8, "maxStacks": 3, "dispelType": "Physical", "effect": "Reduces target Armor by 12% per stack." },
+    { "id": "hexed", "name": "Hexed Resist", "type": "Debuff", "school": "Void", "duration": 8, "maxStacks": 2, "dispelType": "Curse", "effect": "Reduces Magic Resistance by 15% per stack." },
+    { "id": "haste", "name": "Haste", "type": "Buff", "school": "Wind", "duration": 10, "maxStacks": 1, "dispelType": "Magic", "effect": "Increases attack speed, cast speed, and CDR by 18%." },
+    { "id": "regeneration", "name": "Regeneration", "type": "Buff", "school": "Light", "duration": 10, "maxStacks": 3, "dispelType": "Magic", "effect": "Restores health every 2s scaled by Wisdom." },
+    { "id": "ward_barrier", "name": "Aegis Barrier", "type": "Barrier", "school": "Abjuration", "duration": 8, "maxStacks": 1, "dispelType": "Magic", "effect": "Absorbs incoming damage before HP is reduced." }
+  ]
+}

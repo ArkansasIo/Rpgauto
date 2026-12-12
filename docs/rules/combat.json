@@ -1,0 +1,19 @@
+{
+  "catalog_id": "combat",
+  "schemaVersion": "1.0.0",
+  "rulesProfile": "srd-5.2.1",
+  "source": "STAT_FRAMEWORK.md & MASTER_STATS_FRAMEWORK_INTEGRATION.md",
+  "evaluationOrder": ["base", "flat_additions", "percent_additions", "multipliers", "conditional_modifiers", "overrides", "caps_and_floors"],
+  "damageSchools": ["Physical", "Fire", "Ice", "Lightning", "Earth", "Wind", "Water", "Light", "Dark", "Arcane", "Void", "Chaos"],
+  "damageDeliveryTypes": ["Direct", "DoT", "AoE", "Cleave", "Reflect", "Execute"],
+  "formulas": {
+    "mitigation": "Armor / (Armor + K * AttackerLevel)",
+    "damageTaken": "Raw * (1 - Mitigation) * (1 - ResistPercent) * Vulnerability",
+    "bossHp": "Base * (1 + LevelDiff * 0.18) * (1 + (Players - 1) * 0.65) * TierMult",
+    "bossDamage": "Base * (1 + LevelDiff * 0.12) * TierMult",
+    "threat": "Damage * ThreatMult + Healing * 0.5 + FlatThreat"
+  },
+  "ccDiminishingReturns": { "windowSeconds": 10, "steps": [1.0, 0.5, 0.25, 0.0] },
+  "pvpMultipliers": { "damage": 0.70, "crit": 0.50, "healing": 0.65, "armor": 1.10 },
+  "hardCaps": { "pve": { "critChance": 0.70, "cdr": 0.60 }, "pvp": { "critChance": 0.40, "cdr": 0.35 } }
+}

@@ -1,0 +1,4035 @@
+{
+  "catalog_id": "quests-world",
+  "schemaVersion": "1.0.0",
+  "rulesProfile": "srd-5.2.1",
+  "source": "90_DUNGEON_DIRECTORY.md, ENDGAME_DUNGEONS_RAIDS.md, FLOATING_FORTRESS_CAMPAIGN.md & FORTRESS_SYSTEMS_COMPLETE.md",
+  "dungeonCount": 90,
+  "bossCount": 270,
+  "dungeons": [
+    {
+      "id": "dng-01",
+      "number": 1,
+      "name": "The Drowned Archive",
+      "region": "Original Launch Dungeons",
+      "tier": "Story",
+      "worldTier": 1,
+      "level": 8,
+      "party": 5,
+      "bosses": [
+        {
+          "id": "dng-1-boss-1",
+          "name": "Warden of Drowned Archive",
+          "role": "Vanguard"
+        },
+        {
+          "id": "dng-1-boss-2",
+          "name": "Archivist of Drowned Archive",
+          "role": "Caster"
+        },
+        {
+          "id": "dng-1-boss-3",
+          "name": "Overlord of Drowned Archive",
+          "role": "Archon"
+        }
+      ],
+      "status": "Available"
+    },
+    {
+      "id": "dng-02",
+      "number": 2,
+      "name": "Embervault Foundry",
+      "region": "Original Launch Dungeons",
+      "tier": "Story",
+      "worldTier": 1,
+      "level": 16,
+      "party": 5,
+      "bosses": [
+        {
+          "id": "dng-2-boss-1",
+          "name": "Warden of Embervault Foundry",
+          "role": "Vanguard"
+        },
+        {
+          "id": "dng-2-boss-2",
+          "name": "Archivist of Embervault Foundry",
+          "role": "Caster"
+        },
+        {
+          "id": "dng-2-boss-3",
+          "name": "Overlord of Embervault Foundry",
+          "role": "Archon"
+        }
+      ],
+      "status": "Available"
+    },
+    {
+      "id": "dng-03",
+      "number": 3,
+      "name": "Thornwake Hollow",
+      "region": "Original Launch Dungeons",
+      "tier": "Story",
+      "worldTier": 1,
+      "level": 23,
+      "party": 5,
+      "bosses": [
+        {
+          "id": "dng-3-boss-1",
+          "name": "Warden of Thornwake Hollow",
+          "role": "Vanguard"
+        },
+        {
+          "id": "dng-3-boss-2",
+          "name": "Archivist of Thornwake Hollow",
+          "role": "Caster"
+        },
+        {
+          "id": "dng-3-boss-3",
+          "name": "Overlord of Thornwake Hollow",
+          "role": "Archon"
+        }
+      ],
+      "status": "Queued"
+    },
+    {
+      "id": "dng-04",
+      "number": 4,
+      "name": "Glass Moon Observatory",
+      "region": "Original Launch Dungeons",
+      "tier": "Story",
+      "worldTier": 1,
+      "level": 31,
+      "party": 5,
+      "bosses": [
+        {
+          "id": "dng-4-boss-1",
+          "name": "Warden of Glass Moon Observatory",
+          "role": "Vanguard"
+        },
+        {
+          "id": "dng-4-boss-2",
+          "name": "Archivist of Glass Moon Observatory",
+          "role": "Caster"
+        },
+        {
+          "id": "dng-4-boss-3",
+          "name": "Overlord of Glass Moon Observatory",
+          "role": "Archon"
+        }
+      ],
+      "status": "Queued"
+    },
+    {
+      "id": "dng-05",
+      "number": 5,
+      "name": "Blacktide Bastion",
+      "region": "Original Launch Dungeons",
+      "tier": "Story",
+      "worldTier": 1,
+      "level": 39,
+      "party": 5,
+      "bosses": [
+        {
+          "id": "dng-5-boss-1",
+          "name": "Warden of Blacktide Bastion",
+          "role": "Vanguard"
+        },
+        {
+          "id": "dng-5-boss-2",
+          "name": "Archivist of Blacktide Bastion",
+          "role": "Caster"
+        },
+        {
+          "id": "dng-5-boss-3",
+          "name": "Overlord of Blacktide Bastion",
+          "role": "Archon"
+        }
+      ],
+      "status": "Queued"
+    },
+    {
+      "id": "dng-06",
+      "number": 6,
+      "name": "Hollow Crown Necropolis",
+      "region": "Original Launch Dungeons",
+      "tier": "Story",
+      "worldTier": 1,
+      "level": 47,
+      "party": 5,
+      "bosses": [
+        {
+          "id": "dng-6-boss-1",
+          "name": "Warden of Hollow Crown Necropolis",
+          "role": "Vanguard"
+        },
+        {
+          "id": "dng-6-boss-2",
+          "name": "Archivist of Hollow Crown Necropolis",
+          "role": "Caster"
+        },
+        {
+          "id": "dng-6-boss-3",
+          "name": "Overlord of Hollow Crown Necropolis",
+          "role": "Archon"
+        }
+      ],
+      "status": "Queued"
+    },
+    {
+      "id": "dng-07",
+      "number": 7,
+      "name": "Skybreak Monastery",
+      "region": "Original Launch Dungeons",
+      "tier": "Story",
+      "worldTier": 1,
+      "level": 54,
+      "party": 5,
+      "bosses": [
+        {
+          "id": "dng-7-boss-1",
+          "name": "Warden of Skybreak Monastery",
+          "role": "Vanguard"
+        },
+        {
+          "id": "dng-7-boss-2",
+          "name": "Archivist of Skybreak Monastery",
+          "role": "Caster"
+        },
+        {
+          "id": "dng-7-boss-3",
+          "name": "Overlord of Skybreak Monastery",
+          "role": "Archon"
+        }
+      ],
+      "status": "Queued"
+    },
+    {
+      "id": "dng-08",
+      "number": 8,
+      "name": "Ashen Gate Prison",
+      "region": "Original Launch Dungeons",
+      "tier": "Story",
+      "worldTier": 1,
+      "level": 62,
+      "party": 5,
+      "bosses": [
+        {
+          "id": "dng-8-boss-1",
+          "name": "Warden of Ashen Gate Prison",
+          "role": "Vanguard"
+        },
+        {
+          "id": "dng-8-boss-2",
+          "name": "Archivist of Ashen Gate Prison",
+          "role": "Caster"
+        },
+        {
+          "id": "dng-8-boss-3",
+          "name": "Overlord of Ashen Gate Prison",
+          "role": "Archon"
+        }
+      ],
+      "status": "Queued"
+    },
+    {
+      "id": "dng-09",
+      "number": 9,
+      "name": "Eclipse Spire",
+      "region": "Original Launch Dungeons",
+      "tier": "Story",
+      "worldTier": 1,
+      "level": 70,
+      "party": 5,
+      "bosses": [
+        {
+          "id": "dng-9-boss-1",
+          "name": "Warden of Eclipse Spire",
+          "role": "Vanguard"
+        },
+        {
+          "id": "dng-9-boss-2",
+          "name": "Archivist of Eclipse Spire",
+          "role": "Caster"
+        },
+        {
+          "id": "dng-9-boss-3",
+          "name": "Overlord of Eclipse Spire",
+          "role": "Archon"
+        }
+      ],
+      "status": "Queued"
+    },
+    {
+      "id": "dng-10",
+      "number": 10,
+      "name": "Worldroot Sanctum",
+      "region": "Original Launch Dungeons",
+      "tier": "Story",
+      "worldTier": 1,
+      "level": 78,
+      "party": 5,
+      "bosses": [
+        {
+          "id": "dng-10-boss-1",
+          "name": "Warden of Worldroot Sanctum",
+          "role": "Vanguard"
+        },
+        {
+          "id": "dng-10-boss-2",
+          "name": "Archivist of Worldroot Sanctum",
+          "role": "Caster"
+        },
+        {
+          "id": "dng-10-boss-3",
+          "name": "Overlord of Worldroot Sanctum",
+          "role": "Archon"
+        }
+      ],
+      "status": "Queued"
+    },
+    {
+      "id": "dng-11",
+      "number": 11,
+      "name": "Aetherion Descent",
+      "region": "Original Launch Dungeons",
+      "tier": "Normal",
+      "worldTier": 2,
+      "level": 86,
+      "party": 5,
+      "bosses": [
+        {
+          "id": "dng-11-boss-1",
+          "name": "Warden of Aetherion Descent",
+          "role": "Vanguard"
+        },
+        {
+          "id": "dng-11-boss-2",
+          "name": "Archivist of Aetherion Descent",
+          "role": "Caster"
+        },
+        {
+          "id": "dng-11-boss-3",
+          "name": "Overlord of Aetherion Descent",
+          "role": "Archon"
+        }
+      ],
+      "status": "Queued"
+    },
+    {
+      "id": "dng-12",
+      "number": 12,
+      "name": "Abyssal Engine",
+      "region": "Original Launch Dungeons",
+      "tier": "Normal",
+      "worldTier": 2,
+      "level": 93,
+      "party": 5,
+      "bosses": [
+        {
+          "id": "dng-12-boss-1",
+          "name": "Warden of Abyssal Engine",
+          "role": "Vanguard"
+        },
+        {
+          "id": "dng-12-boss-2",
+          "name": "Archivist of Abyssal Engine",
+          "role": "Caster"
+        },
+        {
+          "id": "dng-12-boss-3",
+          "name": "Overlord of Abyssal Engine",
+          "role": "Archon"
+        }
+      ],
+      "status": "Queued"
+    },
+    {
+      "id": "dng-13",
+      "number": 13,
+      "name": "Rimewatch Keep",
+      "region": "Frostmere Reach",
+      "tier": "Normal",
+      "worldTier": 2,
+      "level": 101,
+      "party": 5,
+      "bosses": [
+        {
+          "id": "dng-13-boss-1",
+          "name": "Warden of Rimewatch Keep",
+          "role": "Vanguard"
+        },
+        {
+          "id": "dng-13-boss-2",
+          "name": "Archivist of Rimewatch Keep",
+          "role": "Caster"
+        },
+        {
+          "id": "dng-13-boss-3",
+          "name": "Overlord of Rimewatch Keep",
+          "role": "Archon"
+        }
+      ],
+      "status": "Queued"
+    },
+    {
+      "id": "dng-14",
+      "number": 14,
+      "name": "Blueglass Vault",
+      "region": "Frostmere Reach",
+      "tier": "Normal",
+      "worldTier": 2,
+      "level": 109,
+      "party": 5,
+      "bosses": [
+        {
+          "id": "dng-14-boss-1",
+          "name": "Warden of Blueglass Vault",
+          "role": "Vanguard"
+        },
+        {
+          "id": "dng-14-boss-2",
+          "name": "Archivist of Blueglass Vault",
+          "role": "Caster"
+        },
+        {
+          "id": "dng-14-boss-3",
+          "name": "Overlord of Blueglass Vault",
+          "role": "Archon"
+        }
+      ],
+      "status": "Queued"
+    },
+    {
+      "id": "dng-15",
+      "number": 15,
+      "name": "Wintervein Hollow",
+      "region": "Frostmere Reach",
+      "tier": "Normal",
+      "worldTier": 2,
+      "level": 117,
+      "party": 5,
+      "bosses": [
+        {
+          "id": "dng-15-boss-1",
+          "name": "Warden of Wintervein Hollow",
+          "role": "Vanguard"
+        },
+        {
+          "id": "dng-15-boss-2",
+          "name": "Archivist of Wintervein Hollow",
+          "role": "Caster"
+        },
+        {
+          "id": "dng-15-boss-3",
+          "name": "Overlord of Wintervein Hollow",
+          "role": "Archon"
+        }
+      ],
+      "status": "Queued"
+    },
+    {
+      "id": "dng-16",
+      "number": 16,
+      "name": "Frostbound Crypt",
+      "region": "Frostmere Reach",
+      "tier": "Normal",
+      "worldTier": 2,
+      "level": 124,
+      "party": 5,
+      "bosses": [
+        {
+          "id": "dng-16-boss-1",
+          "name": "Warden of Frostbound Crypt",
+          "role": "Vanguard"
+        },
+        {
+          "id": "dng-16-boss-2",
+          "name": "Archivist of Frostbound Crypt",
+          "role": "Caster"
+        },
+        {
+          "id": "dng-16-boss-3",
+          "name": "Overlord of Frostbound Crypt",
+          "role": "Archon"
+        }
+      ],
+      "status": "Queued"
+    },
+    {
+      "id": "dng-17",
+      "number": 17,
+      "name": "Snowblind Bastion",
+      "region": "Frostmere Reach",
+      "tier": "Normal",
+      "worldTier": 2,
+      "level": 132,
+      "party": 5,
+      "bosses": [
+        {
+          "id": "dng-17-boss-1",
+          "name": "Warden of Snowblind Bastion",
+          "role": "Vanguard"
+        },
+        {
+          "id": "dng-17-boss-2",
+          "name": "Archivist of Snowblind Bastion",
+          "role": "Caster"
+        },
+        {
+          "id": "dng-17-boss-3",
+          "name": "Overlord of Snowblind Bastion",
+          "role": "Archon"
+        }
+      ],
+      "status": "Queued"
+    },
+    {
+      "id": "dng-18",
+      "number": 18,
+      "name": "Aurora Sanctum",
+      "region": "Frostmere Reach",
+      "tier": "Normal",
+      "worldTier": 2,
+      "level": 140,
+      "party": 5,
+      "bosses": [
+        {
+          "id": "dng-18-boss-1",
+          "name": "Warden of Aurora Sanctum",
+          "role": "Vanguard"
+        },
+        {
+          "id": "dng-18-boss-2",
+          "name": "Archivist of Aurora Sanctum",
+          "role": "Caster"
+        },
+        {
+          "id": "dng-18-boss-3",
+          "name": "Overlord of Aurora Sanctum",
+          "role": "Archon"
+        }
+      ],
+      "status": "Queued"
+    },
+    {
+      "id": "dng-19",
+      "number": 19,
+      "name": "Suncleft Temple",
+      "region": "Sunscar Expanse",
+      "tier": "Normal",
+      "worldTier": 2,
+      "level": 148,
+      "party": 5,
+      "bosses": [
+        {
+          "id": "dng-19-boss-1",
+          "name": "Warden of Suncleft Temple",
+          "role": "Vanguard"
+        },
+        {
+          "id": "dng-19-boss-2",
+          "name": "Archivist of Suncleft Temple",
+          "role": "Caster"
+        },
+        {
+          "id": "dng-19-boss-3",
+          "name": "Overlord of Suncleft Temple",
+          "role": "Archon"
+        }
+      ],
+      "status": "Queued"
+    },
+    {
+      "id": "dng-20",
+      "number": 20,
+      "name": "Mirage Cistern",
+      "region": "Sunscar Expanse",
+      "tier": "Normal",
+      "worldTier": 2,
+      "level": 156,
+      "party": 5,
+      "bosses": [
+        {
+          "id": "dng-20-boss-1",
+          "name": "Warden of Mirage Cistern",
+          "role": "Vanguard"
+        },
+        {
+          "id": "dng-20-boss-2",
+          "name": "Archivist of Mirage Cistern",
+          "role": "Caster"
+        },
+        {
+          "id": "dng-20-boss-3",
+          "name": "Overlord of Mirage Cistern",
+          "role": "Archon"
+        }
+      ],
+      "status": "Queued"
+    },
+    {
+      "id": "dng-21",
+      "number": 21,
+      "name": "Dunegrave Tomb",
+      "region": "Sunscar Expanse",
+      "tier": "Normal",
+      "worldTier": 3,
+      "level": 163,
+      "party": 5,
+      "bosses": [
+        {
+          "id": "dng-21-boss-1",
+          "name": "Warden of Dunegrave Tomb",
+          "role": "Vanguard"
+        },
+        {
+          "id": "dng-21-boss-2",
+          "name": "Archivist of Dunegrave Tomb",
+          "role": "Caster"
+        },
+        {
+          "id": "dng-21-boss-3",
+          "name": "Overlord of Dunegrave Tomb",
+          "role": "Archon"
+        }
+      ],
+      "status": "Queued"
+    },
+    {
+      "id": "dng-22",
+      "number": 22,
+      "name": "Scorpion Crown",
+      "region": "Sunscar Expanse",
+      "tier": "Normal",
+      "worldTier": 3,
+      "level": 171,
+      "party": 5,
+      "bosses": [
+        {
+          "id": "dng-22-boss-1",
+          "name": "Warden of Scorpion Crown",
+          "role": "Vanguard"
+        },
+        {
+          "id": "dng-22-boss-2",
+          "name": "Archivist of Scorpion Crown",
+          "role": "Caster"
+        },
+        {
+          "id": "dng-22-boss-3",
+          "name": "Overlord of Scorpion Crown",
+          "role": "Archon"
+        }
+      ],
+      "status": "Queued"
+    },
+    {
+      "id": "dng-23",
+      "number": 23,
+      "name": "Glasswind Prison",
+      "region": "Sunscar Expanse",
+      "tier": "Normal",
+      "worldTier": 3,
+      "level": 179,
+      "party": 5,
+      "bosses": [
+        {
+          "id": "dng-23-boss-1",
+          "name": "Warden of Glasswind Prison",
+          "role": "Vanguard"
+        },
+        {
+          "id": "dng-23-boss-2",
+          "name": "Archivist of Glasswind Prison",
+          "role": "Caster"
+        },
+        {
+          "id": "dng-23-boss-3",
+          "name": "Overlord of Glasswind Prison",
+          "role": "Archon"
+        }
+      ],
+      "status": "Queued"
+    },
+    {
+      "id": "dng-24",
+      "number": 24,
+      "name": "Oasis of Ash",
+      "region": "Sunscar Expanse",
+      "tier": "Normal",
+      "worldTier": 3,
+      "level": 187,
+      "party": 5,
+      "bosses": [
+        {
+          "id": "dng-24-boss-1",
+          "name": "Warden of Oasis of Ash",
+          "role": "Vanguard"
+        },
+        {
+          "id": "dng-24-boss-2",
+          "name": "Archivist of Oasis of Ash",
+          "role": "Caster"
+        },
+        {
+          "id": "dng-24-boss-3",
+          "name": "Overlord of Oasis of Ash",
+          "role": "Archon"
+        }
+      ],
+      "status": "Queued"
+    },
+    {
+      "id": "dng-25",
+      "number": 25,
+      "name": "Rustfang Quarry",
+      "region": "The Redwaste",
+      "tier": "Normal",
+      "worldTier": 3,
+      "level": 194,
+      "party": 5,
+      "bosses": [
+        {
+          "id": "dng-25-boss-1",
+          "name": "Warden of Rustfang Quarry",
+          "role": "Vanguard"
+        },
+        {
+          "id": "dng-25-boss-2",
+          "name": "Archivist of Rustfang Quarry",
+          "role": "Caster"
+        },
+        {
+          "id": "dng-25-boss-3",
+          "name": "Overlord of Rustfang Quarry",
+          "role": "Archon"
+        }
+      ],
+      "status": "Queued"
+    },
+    {
+      "id": "dng-26",
+      "number": 26,
+      "name": "Bloodstone Hold",
+      "region": "The Redwaste",
+      "tier": "Normal",
+      "worldTier": 3,
+      "level": 202,
+      "party": 5,
+      "bosses": [
+        {
+          "id": "dng-26-boss-1",
+          "name": "Warden of Bloodstone Hold",
+          "role": "Vanguard"
+        },
+        {
+          "id": "dng-26-boss-2",
+          "name": "Archivist of Bloodstone Hold",
+          "role": "Caster"
+        },
+        {
+          "id": "dng-26-boss-3",
+          "name": "Overlord of Bloodstone Hold",
+          "role": "Archon"
+        }
+      ],
+      "status": "Queued"
+    },
+    {
+      "id": "dng-27",
+      "number": 27,
+      "name": "Cindertrail Caverns",
+      "region": "The Redwaste",
+      "tier": "Normal",
+      "worldTier": 3,
+      "level": 210,
+      "party": 5,
+      "bosses": [
+        {
+          "id": "dng-27-boss-1",
+          "name": "Warden of Cindertrail Caverns",
+          "role": "Vanguard"
+        },
+        {
+          "id": "dng-27-boss-2",
+          "name": "Archivist of Cindertrail Caverns",
+          "role": "Caster"
+        },
+        {
+          "id": "dng-27-boss-3",
+          "name": "Overlord of Cindertrail Caverns",
+          "role": "Archon"
+        }
+      ],
+      "status": "Queued"
+    },
+    {
+      "id": "dng-28",
+      "number": 28,
+      "name": "Dustlord Sepulcher",
+      "region": "The Redwaste",
+      "tier": "Normal",
+      "worldTier": 3,
+      "level": 218,
+      "party": 5,
+      "bosses": [
+        {
+          "id": "dng-28-boss-1",
+          "name": "Warden of Dustlord Sepulcher",
+          "role": "Vanguard"
+        },
+        {
+          "id": "dng-28-boss-2",
+          "name": "Archivist of Dustlord Sepulcher",
+          "role": "Caster"
+        },
+        {
+          "id": "dng-28-boss-3",
+          "name": "Overlord of Dustlord Sepulcher",
+          "role": "Archon"
+        }
+      ],
+      "status": "Queued"
+    },
+    {
+      "id": "dng-29",
+      "number": 29,
+      "name": "Ironroot Warren",
+      "region": "The Redwaste",
+      "tier": "Normal",
+      "worldTier": 3,
+      "level": 226,
+      "party": 5,
+      "bosses": [
+        {
+          "id": "dng-29-boss-1",
+          "name": "Warden of Ironroot Warren",
+          "role": "Vanguard"
+        },
+        {
+          "id": "dng-29-boss-2",
+          "name": "Archivist of Ironroot Warren",
+          "role": "Caster"
+        },
+        {
+          "id": "dng-29-boss-3",
+          "name": "Overlord of Ironroot Warren",
+          "role": "Archon"
+        }
+      ],
+      "status": "Queued"
+    },
+    {
+      "id": "dng-30",
+      "number": 30,
+      "name": "Red Banner Fortress",
+      "region": "The Redwaste",
+      "tier": "Normal",
+      "worldTier": 3,
+      "level": 233,
+      "party": 5,
+      "bosses": [
+        {
+          "id": "dng-30-boss-1",
+          "name": "Warden of Red Banner Fortress",
+          "role": "Vanguard"
+        },
+        {
+          "id": "dng-30-boss-2",
+          "name": "Archivist of Red Banner Fortress",
+          "role": "Caster"
+        },
+        {
+          "id": "dng-30-boss-3",
+          "name": "Overlord of Red Banner Fortress",
+          "role": "Archon"
+        }
+      ],
+      "status": "Queued"
+    },
+    {
+      "id": "dng-31",
+      "number": 31,
+      "name": "Wispwater Chapel",
+      "region": "Moonfen Marches",
+      "tier": "Heroic",
+      "worldTier": 4,
+      "level": 241,
+      "party": 5,
+      "bosses": [
+        {
+          "id": "dng-31-boss-1",
+          "name": "Warden of Wispwater Chapel",
+          "role": "Vanguard"
+        },
+        {
+          "id": "dng-31-boss-2",
+          "name": "Archivist of Wispwater Chapel",
+          "role": "Caster"
+        },
+        {
+          "id": "dng-31-boss-3",
+          "name": "Overlord of Wispwater Chapel",
+          "role": "Archon"
+        }
+      ],
+      "status": "Queued"
+    },
+    {
+      "id": "dng-32",
+      "number": 32,
+      "name": "Drowned Bellworks",
+      "region": "Moonfen Marches",
+      "tier": "Heroic",
+      "worldTier": 4,
+      "level": 249,
+      "party": 5,
+      "bosses": [
+        {
+          "id": "dng-32-boss-1",
+          "name": "Warden of Drowned Bellworks",
+          "role": "Vanguard"
+        },
+        {
+          "id": "dng-32-boss-2",
+          "name": "Archivist of Drowned Bellworks",
+          "role": "Caster"
+        },
+        {
+          "id": "dng-32-boss-3",
+          "name": "Overlord of Drowned Bellworks",
+          "role": "Archon"
+        }
+      ],
+      "status": "Queued"
+    },
+    {
+      "id": "dng-33",
+      "number": 33,
+      "name": "Mirewatch Refuge",
+      "region": "Moonfen Marches",
+      "tier": "Heroic",
+      "worldTier": 4,
+      "level": 257,
+      "party": 5,
+      "bosses": [
+        {
+          "id": "dng-33-boss-1",
+          "name": "Warden of Mirewatch Refuge",
+          "role": "Vanguard"
+        },
+        {
+          "id": "dng-33-boss-2",
+          "name": "Archivist of Mirewatch Refuge",
+          "role": "Caster"
+        },
+        {
+          "id": "dng-33-boss-3",
+          "name": "Overlord of Mirewatch Refuge",
+          "role": "Archon"
+        }
+      ],
+      "status": "Queued"
+    },
+    {
+      "id": "dng-34",
+      "number": 34,
+      "name": "Moonlit Barrows",
+      "region": "Moonfen Marches",
+      "tier": "Heroic",
+      "worldTier": 4,
+      "level": 264,
+      "party": 5,
+      "bosses": [
+        {
+          "id": "dng-34-boss-1",
+          "name": "Warden of Moonlit Barrows",
+          "role": "Vanguard"
+        },
+        {
+          "id": "dng-34-boss-2",
+          "name": "Archivist of Moonlit Barrows",
+          "role": "Caster"
+        },
+        {
+          "id": "dng-34-boss-3",
+          "name": "Overlord of Moonlit Barrows",
+          "role": "Archon"
+        }
+      ],
+      "status": "Queued"
+    },
+    {
+      "id": "dng-35",
+      "number": 35,
+      "name": "Bogmother's Den",
+      "region": "Moonfen Marches",
+      "tier": "Heroic",
+      "worldTier": 4,
+      "level": 272,
+      "party": 5,
+      "bosses": [
+        {
+          "id": "dng-35-boss-1",
+          "name": "Warden of Bogmother's Den",
+          "role": "Vanguard"
+        },
+        {
+          "id": "dng-35-boss-2",
+          "name": "Archivist of Bogmother's Den",
+          "role": "Caster"
+        },
+        {
+          "id": "dng-35-boss-3",
+          "name": "Overlord of Bogmother's Den",
+          "role": "Archon"
+        }
+      ],
+      "status": "Queued"
+    },
+    {
+      "id": "dng-36",
+      "number": 36,
+      "name": "Sable Reed Monastery",
+      "region": "Moonfen Marches",
+      "tier": "Heroic",
+      "worldTier": 4,
+      "level": 280,
+      "party": 5,
+      "bosses": [
+        {
+          "id": "dng-36-boss-1",
+          "name": "Warden of Sable Reed Monastery",
+          "role": "Vanguard"
+        },
+        {
+          "id": "dng-36-boss-2",
+          "name": "Archivist of Sable Reed Monastery",
+          "role": "Caster"
+        },
+        {
+          "id": "dng-36-boss-3",
+          "name": "Overlord of Sable Reed Monastery",
+          "role": "Archon"
+        }
+      ],
+      "status": "Queued"
+    },
+    {
+      "id": "dng-37",
+      "number": 37,
+      "name": "Galehook Lighthouse",
+      "region": "Stormcoast",
+      "tier": "Heroic",
+      "worldTier": 4,
+      "level": 288,
+      "party": 5,
+      "bosses": [
+        {
+          "id": "dng-37-boss-1",
+          "name": "Warden of Galehook Lighthouse",
+          "role": "Vanguard"
+        },
+        {
+          "id": "dng-37-boss-2",
+          "name": "Archivist of Galehook Lighthouse",
+          "role": "Caster"
+        },
+        {
+          "id": "dng-37-boss-3",
+          "name": "Overlord of Galehook Lighthouse",
+          "role": "Archon"
+        }
+      ],
+      "status": "Queued"
+    },
+    {
+      "id": "dng-38",
+      "number": 38,
+      "name": "Saltspire Garrison",
+      "region": "Stormcoast",
+      "tier": "Heroic",
+      "worldTier": 4,
+      "level": 296,
+      "party": 5,
+      "bosses": [
+        {
+          "id": "dng-38-boss-1",
+          "name": "Warden of Saltspire Garrison",
+          "role": "Vanguard"
+        },
+        {
+          "id": "dng-38-boss-2",
+          "name": "Archivist of Saltspire Garrison",
+          "role": "Caster"
+        },
+        {
+          "id": "dng-38-boss-3",
+          "name": "Overlord of Saltspire Garrison",
+          "role": "Archon"
+        }
+      ],
+      "status": "Queued"
+    },
+    {
+      "id": "dng-39",
+      "number": 39,
+      "name": "Thunderhead Vault",
+      "region": "Stormcoast",
+      "tier": "Heroic",
+      "worldTier": 4,
+      "level": 303,
+      "party": 5,
+      "bosses": [
+        {
+          "id": "dng-39-boss-1",
+          "name": "Warden of Thunderhead Vault",
+          "role": "Vanguard"
+        },
+        {
+          "id": "dng-39-boss-2",
+          "name": "Archivist of Thunderhead Vault",
+          "role": "Caster"
+        },
+        {
+          "id": "dng-39-boss-3",
+          "name": "Overlord of Thunderhead Vault",
+          "role": "Archon"
+        }
+      ],
+      "status": "Queued"
+    },
+    {
+      "id": "dng-40",
+      "number": 40,
+      "name": "Shipbreaker Warrens",
+      "region": "Stormcoast",
+      "tier": "Heroic",
+      "worldTier": 4,
+      "level": 311,
+      "party": 5,
+      "bosses": [
+        {
+          "id": "dng-40-boss-1",
+          "name": "Warden of Shipbreaker Warrens",
+          "role": "Vanguard"
+        },
+        {
+          "id": "dng-40-boss-2",
+          "name": "Archivist of Shipbreaker Warrens",
+          "role": "Caster"
+        },
+        {
+          "id": "dng-40-boss-3",
+          "name": "Overlord of Shipbreaker Warrens",
+          "role": "Archon"
+        }
+      ],
+      "status": "Queued"
+    },
+    {
+      "id": "dng-41",
+      "number": 41,
+      "name": "Tempest Reliquary",
+      "region": "Stormcoast",
+      "tier": "Heroic",
+      "worldTier": 5,
+      "level": 319,
+      "party": 5,
+      "bosses": [
+        {
+          "id": "dng-41-boss-1",
+          "name": "Warden of Tempest Reliquary",
+          "role": "Vanguard"
+        },
+        {
+          "id": "dng-41-boss-2",
+          "name": "Archivist of Tempest Reliquary",
+          "role": "Caster"
+        },
+        {
+          "id": "dng-41-boss-3",
+          "name": "Overlord of Tempest Reliquary",
+          "role": "Archon"
+        }
+      ],
+      "status": "Queued"
+    },
+    {
+      "id": "dng-42",
+      "number": 42,
+      "name": "Tidecaller Arena",
+      "region": "Stormcoast",
+      "tier": "Heroic",
+      "worldTier": 5,
+      "level": 327,
+      "party": 5,
+      "bosses": [
+        {
+          "id": "dng-42-boss-1",
+          "name": "Warden of Tidecaller Arena",
+          "role": "Vanguard"
+        },
+        {
+          "id": "dng-42-boss-2",
+          "name": "Archivist of Tidecaller Arena",
+          "role": "Caster"
+        },
+        {
+          "id": "dng-42-boss-3",
+          "name": "Overlord of Tidecaller Arena",
+          "role": "Archon"
+        }
+      ],
+      "status": "Queued"
+    },
+    {
+      "id": "dng-43",
+      "number": 43,
+      "name": "Obsidian Mine",
+      "region": "The Deepdelve",
+      "tier": "Heroic",
+      "worldTier": 5,
+      "level": 334,
+      "party": 5,
+      "bosses": [
+        {
+          "id": "dng-43-boss-1",
+          "name": "Warden of Obsidian Mine",
+          "role": "Vanguard"
+        },
+        {
+          "id": "dng-43-boss-2",
+          "name": "Archivist of Obsidian Mine",
+          "role": "Caster"
+        },
+        {
+          "id": "dng-43-boss-3",
+          "name": "Overlord of Obsidian Mine",
+          "role": "Archon"
+        }
+      ],
+      "status": "Queued"
+    },
+    {
+      "id": "dng-44",
+      "number": 44,
+      "name": "Echoing Geode",
+      "region": "The Deepdelve",
+      "tier": "Heroic",
+      "worldTier": 5,
+      "level": 342,
+      "party": 5,
+      "bosses": [
+        {
+          "id": "dng-44-boss-1",
+          "name": "Warden of Echoing Geode",
+          "role": "Vanguard"
+        },
+        {
+          "id": "dng-44-boss-2",
+          "name": "Archivist of Echoing Geode",
+          "role": "Caster"
+        },
+        {
+          "id": "dng-44-boss-3",
+          "name": "Overlord of Echoing Geode",
+          "role": "Archon"
+        }
+      ],
+      "status": "Queued"
+    },
+    {
+      "id": "dng-45",
+      "number": 45,
+      "name": "Underking's Court",
+      "region": "The Deepdelve",
+      "tier": "Heroic",
+      "worldTier": 5,
+      "level": 350,
+      "party": 5,
+      "bosses": [
+        {
+          "id": "dng-45-boss-1",
+          "name": "Warden of Underking's Court",
+          "role": "Vanguard"
+        },
+        {
+          "id": "dng-45-boss-2",
+          "name": "Archivist of Underking's Court",
+          "role": "Caster"
+        },
+        {
+          "id": "dng-45-boss-3",
+          "name": "Overlord of Underking's Court",
+          "role": "Archon"
+        }
+      ],
+      "status": "Queued"
+    },
+    {
+      "id": "dng-46",
+      "number": 46,
+      "name": "Crystal Maw",
+      "region": "The Deepdelve",
+      "tier": "Heroic",
+      "worldTier": 5,
+      "level": 358,
+      "party": 5,
+      "bosses": [
+        {
+          "id": "dng-46-boss-1",
+          "name": "Warden of Crystal Maw",
+          "role": "Vanguard"
+        },
+        {
+          "id": "dng-46-boss-2",
+          "name": "Archivist of Crystal Maw",
+          "role": "Caster"
+        },
+        {
+          "id": "dng-46-boss-3",
+          "name": "Overlord of Crystal Maw",
+          "role": "Archon"
+        }
+      ],
+      "status": "Queued"
+    },
+    {
+      "id": "dng-47",
+      "number": 47,
+      "name": "Buried Foundry",
+      "region": "The Deepdelve",
+      "tier": "Heroic",
+      "worldTier": 5,
+      "level": 366,
+      "party": 5,
+      "bosses": [
+        {
+          "id": "dng-47-boss-1",
+          "name": "Warden of Buried Foundry",
+          "role": "Vanguard"
+        },
+        {
+          "id": "dng-47-boss-2",
+          "name": "Archivist of Buried Foundry",
+          "role": "Caster"
+        },
+        {
+          "id": "dng-47-boss-3",
+          "name": "Overlord of Buried Foundry",
+          "role": "Archon"
+        }
+      ],
+      "status": "Queued"
+    },
+    {
+      "id": "dng-48",
+      "number": 48,
+      "name": "The Blind Labyrinth",
+      "region": "The Deepdelve",
+      "tier": "Heroic",
+      "worldTier": 5,
+      "level": 373,
+      "party": 5,
+      "bosses": [
+        {
+          "id": "dng-48-boss-1",
+          "name": "Warden of Blind Labyrinth",
+          "role": "Vanguard"
+        },
+        {
+          "id": "dng-48-boss-2",
+          "name": "Archivist of Blind Labyrinth",
+          "role": "Caster"
+        },
+        {
+          "id": "dng-48-boss-3",
+          "name": "Overlord of Blind Labyrinth",
+          "role": "Archon"
+        }
+      ],
+      "status": "Queued"
+    },
+    {
+      "id": "dng-49",
+      "number": 49,
+      "name": "Vinecrown Ziggurat",
+      "region": "Verdant Expanse",
+      "tier": "Heroic",
+      "worldTier": 5,
+      "level": 381,
+      "party": 5,
+      "bosses": [
+        {
+          "id": "dng-49-boss-1",
+          "name": "Warden of Vinecrown Ziggurat",
+          "role": "Vanguard"
+        },
+        {
+          "id": "dng-49-boss-2",
+          "name": "Archivist of Vinecrown Ziggurat",
+          "role": "Caster"
+        },
+        {
+          "id": "dng-49-boss-3",
+          "name": "Overlord of Vinecrown Ziggurat",
+          "role": "Archon"
+        }
+      ],
+      "status": "Queued"
+    },
+    {
+      "id": "dng-50",
+      "number": 50,
+      "name": "Emerald Canopy",
+      "region": "Verdant Expanse",
+      "tier": "Heroic",
+      "worldTier": 5,
+      "level": 389,
+      "party": 5,
+      "bosses": [
+        {
+          "id": "dng-50-boss-1",
+          "name": "Warden of Emerald Canopy",
+          "role": "Vanguard"
+        },
+        {
+          "id": "dng-50-boss-2",
+          "name": "Archivist of Emerald Canopy",
+          "role": "Caster"
+        },
+        {
+          "id": "dng-50-boss-3",
+          "name": "Overlord of Emerald Canopy",
+          "role": "Archon"
+        }
+      ],
+      "status": "Queued"
+    },
+    {
+      "id": "dng-51",
+      "number": 51,
+      "name": "Basilisk Garden",
+      "region": "Verdant Expanse",
+      "tier": "Mythic",
+      "worldTier": 6,
+      "level": 397,
+      "party": 5,
+      "bosses": [
+        {
+          "id": "dng-51-boss-1",
+          "name": "Warden of Basilisk Garden",
+          "role": "Vanguard"
+        },
+        {
+          "id": "dng-51-boss-2",
+          "name": "Archivist of Basilisk Garden",
+          "role": "Caster"
+        },
+        {
+          "id": "dng-51-boss-3",
+          "name": "Overlord of Basilisk Garden",
+          "role": "Archon"
+        }
+      ],
+      "status": "Queued"
+    },
+    {
+      "id": "dng-52",
+      "number": 52,
+      "name": "Serpent King's Nest",
+      "region": "Verdant Expanse",
+      "tier": "Mythic",
+      "worldTier": 6,
+      "level": 404,
+      "party": 5,
+      "bosses": [
+        {
+          "id": "dng-52-boss-1",
+          "name": "Warden of Serpent King's Nest",
+          "role": "Vanguard"
+        },
+        {
+          "id": "dng-52-boss-2",
+          "name": "Archivist of Serpent King's Nest",
+          "role": "Caster"
+        },
+        {
+          "id": "dng-52-boss-3",
+          "name": "Overlord of Serpent King's Nest",
+          "role": "Archon"
+        }
+      ],
+      "status": "Queued"
+    },
+    {
+      "id": "dng-53",
+      "number": 53,
+      "name": "Sunroot Temple",
+      "region": "Verdant Expanse",
+      "tier": "Mythic",
+      "worldTier": 6,
+      "level": 412,
+      "party": 5,
+      "bosses": [
+        {
+          "id": "dng-53-boss-1",
+          "name": "Warden of Sunroot Temple",
+          "role": "Vanguard"
+        },
+        {
+          "id": "dng-53-boss-2",
+          "name": "Archivist of Sunroot Temple",
+          "role": "Caster"
+        },
+        {
+          "id": "dng-53-boss-3",
+          "name": "Overlord of Sunroot Temple",
+          "role": "Archon"
+        }
+      ],
+      "status": "Queued"
+    },
+    {
+      "id": "dng-54",
+      "number": 54,
+      "name": "The Roothollow",
+      "region": "Verdant Expanse",
+      "tier": "Mythic",
+      "worldTier": 6,
+      "level": 420,
+      "party": 5,
+      "bosses": [
+        {
+          "id": "dng-54-boss-1",
+          "name": "Warden of Roothollow",
+          "role": "Vanguard"
+        },
+        {
+          "id": "dng-54-boss-2",
+          "name": "Archivist of Roothollow",
+          "role": "Caster"
+        },
+        {
+          "id": "dng-54-boss-3",
+          "name": "Overlord of Roothollow",
+          "role": "Archon"
+        }
+      ],
+      "status": "Queued"
+    },
+    {
+      "id": "dng-55",
+      "number": 55,
+      "name": "Cloudpiercer Tower",
+      "region": "The Highrealm",
+      "tier": "Mythic",
+      "worldTier": 6,
+      "level": 428,
+      "party": 5,
+      "bosses": [
+        {
+          "id": "dng-55-boss-1",
+          "name": "Warden of Cloudpiercer Tower",
+          "role": "Vanguard"
+        },
+        {
+          "id": "dng-55-boss-2",
+          "name": "Archivist of Cloudpiercer Tower",
+          "role": "Caster"
+        },
+        {
+          "id": "dng-55-boss-3",
+          "name": "Overlord of Cloudpiercer Tower",
+          "role": "Archon"
+        }
+      ],
+      "status": "Queued"
+    },
+    {
+      "id": "dng-56",
+      "number": 56,
+      "name": "Skyglass Basilica",
+      "region": "The Highrealm",
+      "tier": "Mythic",
+      "worldTier": 6,
+      "level": 436,
+      "party": 5,
+      "bosses": [
+        {
+          "id": "dng-56-boss-1",
+          "name": "Warden of Skyglass Basilica",
+          "role": "Vanguard"
+        },
+        {
+          "id": "dng-56-boss-2",
+          "name": "Archivist of Skyglass Basilica",
+          "role": "Caster"
+        },
+        {
+          "id": "dng-56-boss-3",
+          "name": "Overlord of Skyglass Basilica",
+          "role": "Archon"
+        }
+      ],
+      "status": "Queued"
+    },
+    {
+      "id": "dng-57",
+      "number": 57,
+      "name": "Zephyr Bastion",
+      "region": "The Highrealm",
+      "tier": "Mythic",
+      "worldTier": 6,
+      "level": 443,
+      "party": 5,
+      "bosses": [
+        {
+          "id": "dng-57-boss-1",
+          "name": "Warden of Zephyr Bastion",
+          "role": "Vanguard"
+        },
+        {
+          "id": "dng-57-boss-2",
+          "name": "Archivist of Zephyr Bastion",
+          "role": "Caster"
+        },
+        {
+          "id": "dng-57-boss-3",
+          "name": "Overlord of Zephyr Bastion",
+          "role": "Archon"
+        }
+      ],
+      "status": "Queued"
+    },
+    {
+      "id": "dng-58",
+      "number": 58,
+      "name": "Fallen Star Dock",
+      "region": "The Highrealm",
+      "tier": "Mythic",
+      "worldTier": 6,
+      "level": 451,
+      "party": 5,
+      "bosses": [
+        {
+          "id": "dng-58-boss-1",
+          "name": "Warden of Fallen Star Dock",
+          "role": "Vanguard"
+        },
+        {
+          "id": "dng-58-boss-2",
+          "name": "Archivist of Fallen Star Dock",
+          "role": "Caster"
+        },
+        {
+          "id": "dng-58-boss-3",
+          "name": "Overlord of Fallen Star Dock",
+          "role": "Archon"
+        }
+      ],
+      "status": "Queued"
+    },
+    {
+      "id": "dng-59",
+      "number": 59,
+      "name": "Windcarved Archive",
+      "region": "The Highrealm",
+      "tier": "Mythic",
+      "worldTier": 6,
+      "level": 459,
+      "party": 5,
+      "bosses": [
+        {
+          "id": "dng-59-boss-1",
+          "name": "Warden of Windcarved Archive",
+          "role": "Vanguard"
+        },
+        {
+          "id": "dng-59-boss-2",
+          "name": "Archivist of Windcarved Archive",
+          "role": "Caster"
+        },
+        {
+          "id": "dng-59-boss-3",
+          "name": "Overlord of Windcarved Archive",
+          "role": "Archon"
+        }
+      ],
+      "status": "Queued"
+    },
+    {
+      "id": "dng-60",
+      "number": 60,
+      "name": "The Aerie Below",
+      "region": "The Highrealm",
+      "tier": "Mythic",
+      "worldTier": 6,
+      "level": 467,
+      "party": 5,
+      "bosses": [
+        {
+          "id": "dng-60-boss-1",
+          "name": "Warden of Aerie Below",
+          "role": "Vanguard"
+        },
+        {
+          "id": "dng-60-boss-2",
+          "name": "Archivist of Aerie Below",
+          "role": "Caster"
+        },
+        {
+          "id": "dng-60-boss-3",
+          "name": "Overlord of Aerie Below",
+          "role": "Archon"
+        }
+      ],
+      "status": "Queued"
+    },
+    {
+      "id": "dng-61",
+      "number": 61,
+      "name": "Duskwatch Manor",
+      "region": "Duskfall Province",
+      "tier": "Mythic",
+      "worldTier": 7,
+      "level": 474,
+      "party": 5,
+      "bosses": [
+        {
+          "id": "dng-61-boss-1",
+          "name": "Warden of Duskwatch Manor",
+          "role": "Vanguard"
+        },
+        {
+          "id": "dng-61-boss-2",
+          "name": "Archivist of Duskwatch Manor",
+          "role": "Caster"
+        },
+        {
+          "id": "dng-61-boss-3",
+          "name": "Overlord of Duskwatch Manor",
+          "role": "Archon"
+        }
+      ],
+      "status": "Queued"
+    },
+    {
+      "id": "dng-62",
+      "number": 62,
+      "name": "Gloamspire Prison",
+      "region": "Duskfall Province",
+      "tier": "Mythic",
+      "worldTier": 7,
+      "level": 482,
+      "party": 5,
+      "bosses": [
+        {
+          "id": "dng-62-boss-1",
+          "name": "Warden of Gloamspire Prison",
+          "role": "Vanguard"
+        },
+        {
+          "id": "dng-62-boss-2",
+          "name": "Archivist of Gloamspire Prison",
+          "role": "Caster"
+        },
+        {
+          "id": "dng-62-boss-3",
+          "name": "Overlord of Gloamspire Prison",
+          "role": "Archon"
+        }
+      ],
+      "status": "Queued"
+    },
+    {
+      "id": "dng-63",
+      "number": 63,
+      "name": "Ravenfall Abbey",
+      "region": "Duskfall Province",
+      "tier": "Mythic",
+      "worldTier": 7,
+      "level": 490,
+      "party": 5,
+      "bosses": [
+        {
+          "id": "dng-63-boss-1",
+          "name": "Warden of Ravenfall Abbey",
+          "role": "Vanguard"
+        },
+        {
+          "id": "dng-63-boss-2",
+          "name": "Archivist of Ravenfall Abbey",
+          "role": "Caster"
+        },
+        {
+          "id": "dng-63-boss-3",
+          "name": "Overlord of Ravenfall Abbey",
+          "role": "Archon"
+        }
+      ],
+      "status": "Queued"
+    },
+    {
+      "id": "dng-64",
+      "number": 64,
+      "name": "Twilight Arsenal",
+      "region": "Duskfall Province",
+      "tier": "Mythic",
+      "worldTier": 7,
+      "level": 498,
+      "party": 5,
+      "bosses": [
+        {
+          "id": "dng-64-boss-1",
+          "name": "Warden of Twilight Arsenal",
+          "role": "Vanguard"
+        },
+        {
+          "id": "dng-64-boss-2",
+          "name": "Archivist of Twilight Arsenal",
+          "role": "Caster"
+        },
+        {
+          "id": "dng-64-boss-3",
+          "name": "Overlord of Twilight Arsenal",
+          "role": "Archon"
+        }
+      ],
+      "status": "Queued"
+    },
+    {
+      "id": "dng-65",
+      "number": 65,
+      "name": "Black Lantern Vault",
+      "region": "Duskfall Province",
+      "tier": "Mythic",
+      "worldTier": 7,
+      "level": 506,
+      "party": 5,
+      "bosses": [
+        {
+          "id": "dng-65-boss-1",
+          "name": "Warden of Black Lantern Vault",
+          "role": "Vanguard"
+        },
+        {
+          "id": "dng-65-boss-2",
+          "name": "Archivist of Black Lantern Vault",
+          "role": "Caster"
+        },
+        {
+          "id": "dng-65-boss-3",
+          "name": "Overlord of Black Lantern Vault",
+          "role": "Archon"
+        }
+      ],
+      "status": "Queued"
+    },
+    {
+      "id": "dng-66",
+      "number": 66,
+      "name": "The Last Procession",
+      "region": "Duskfall Province",
+      "tier": "Mythic",
+      "worldTier": 7,
+      "level": 513,
+      "party": 5,
+      "bosses": [
+        {
+          "id": "dng-66-boss-1",
+          "name": "Warden of Last Procession",
+          "role": "Vanguard"
+        },
+        {
+          "id": "dng-66-boss-2",
+          "name": "Archivist of Last Procession",
+          "role": "Caster"
+        },
+        {
+          "id": "dng-66-boss-3",
+          "name": "Overlord of Last Procession",
+          "role": "Archon"
+        }
+      ],
+      "status": "Queued"
+    },
+    {
+      "id": "dng-67",
+      "number": 67,
+      "name": "Ancestor's Gate",
+      "region": "Soulreach",
+      "tier": "Mythic",
+      "worldTier": 7,
+      "level": 521,
+      "party": 5,
+      "bosses": [
+        {
+          "id": "dng-67-boss-1",
+          "name": "Warden of Ancestor's Gate",
+          "role": "Vanguard"
+        },
+        {
+          "id": "dng-67-boss-2",
+          "name": "Archivist of Ancestor's Gate",
+          "role": "Caster"
+        },
+        {
+          "id": "dng-67-boss-3",
+          "name": "Overlord of Ancestor's Gate",
+          "role": "Archon"
+        }
+      ],
+      "status": "Queued"
+    },
+    {
+      "id": "dng-68",
+      "number": 68,
+      "name": "Whispering Ossuary",
+      "region": "Soulreach",
+      "tier": "Mythic",
+      "worldTier": 7,
+      "level": 529,
+      "party": 5,
+      "bosses": [
+        {
+          "id": "dng-68-boss-1",
+          "name": "Warden of Whispering Ossuary",
+          "role": "Vanguard"
+        },
+        {
+          "id": "dng-68-boss-2",
+          "name": "Archivist of Whispering Ossuary",
+          "role": "Caster"
+        },
+        {
+          "id": "dng-68-boss-3",
+          "name": "Overlord of Whispering Ossuary",
+          "role": "Archon"
+        }
+      ],
+      "status": "Queued"
+    },
+    {
+      "id": "dng-69",
+      "number": 69,
+      "name": "Pale River Shrine",
+      "region": "Soulreach",
+      "tier": "Mythic",
+      "worldTier": 7,
+      "level": 537,
+      "party": 5,
+      "bosses": [
+        {
+          "id": "dng-69-boss-1",
+          "name": "Warden of Pale River Shrine",
+          "role": "Vanguard"
+        },
+        {
+          "id": "dng-69-boss-2",
+          "name": "Archivist of Pale River Shrine",
+          "role": "Caster"
+        },
+        {
+          "id": "dng-69-boss-3",
+          "name": "Overlord of Pale River Shrine",
+          "role": "Archon"
+        }
+      ],
+      "status": "Queued"
+    },
+    {
+      "id": "dng-70",
+      "number": 70,
+      "name": "Soulbinder's Court",
+      "region": "Soulreach",
+      "tier": "Mythic",
+      "worldTier": 7,
+      "level": 544,
+      "party": 5,
+      "bosses": [
+        {
+          "id": "dng-70-boss-1",
+          "name": "Warden of Soulbinder's Court",
+          "role": "Vanguard"
+        },
+        {
+          "id": "dng-70-boss-2",
+          "name": "Archivist of Soulbinder's Court",
+          "role": "Caster"
+        },
+        {
+          "id": "dng-70-boss-3",
+          "name": "Overlord of Soulbinder's Court",
+          "role": "Archon"
+        }
+      ],
+      "status": "Queued"
+    },
+    {
+      "id": "dng-71",
+      "number": 71,
+      "name": "Lanternless Catacomb",
+      "region": "Soulreach",
+      "tier": "Mythic+",
+      "worldTier": 8,
+      "level": 552,
+      "party": 5,
+      "bosses": [
+        {
+          "id": "dng-71-boss-1",
+          "name": "Warden of Lanternless Catacomb",
+          "role": "Vanguard"
+        },
+        {
+          "id": "dng-71-boss-2",
+          "name": "Archivist of Lanternless Catacomb",
+          "role": "Caster"
+        },
+        {
+          "id": "dng-71-boss-3",
+          "name": "Overlord of Lanternless Catacomb",
+          "role": "Archon"
+        }
+      ],
+      "status": "Queued"
+    },
+    {
+      "id": "dng-72",
+      "number": 72,
+      "name": "The Mourning Hall",
+      "region": "Soulreach",
+      "tier": "Mythic+",
+      "worldTier": 8,
+      "level": 560,
+      "party": 5,
+      "bosses": [
+        {
+          "id": "dng-72-boss-1",
+          "name": "Warden of Mourning Hall",
+          "role": "Vanguard"
+        },
+        {
+          "id": "dng-72-boss-2",
+          "name": "Archivist of Mourning Hall",
+          "role": "Caster"
+        },
+        {
+          "id": "dng-72-boss-3",
+          "name": "Overlord of Mourning Hall",
+          "role": "Archon"
+        }
+      ],
+      "status": "Queued"
+    },
+    {
+      "id": "dng-73",
+      "number": 73,
+      "name": "Wyrmrest Crag",
+      "region": "Dragonspine March",
+      "tier": "Mythic+",
+      "worldTier": 8,
+      "level": 568,
+      "party": 5,
+      "bosses": [
+        {
+          "id": "dng-73-boss-1",
+          "name": "Warden of Wyrmrest Crag",
+          "role": "Vanguard"
+        },
+        {
+          "id": "dng-73-boss-2",
+          "name": "Archivist of Wyrmrest Crag",
+          "role": "Caster"
+        },
+        {
+          "id": "dng-73-boss-3",
+          "name": "Overlord of Wyrmrest Crag",
+          "role": "Archon"
+        }
+      ],
+      "status": "Queued"
+    },
+    {
+      "id": "dng-74",
+      "number": 74,
+      "name": "Scaleheart Cavern",
+      "region": "Dragonspine March",
+      "tier": "Mythic+",
+      "worldTier": 8,
+      "level": 576,
+      "party": 5,
+      "bosses": [
+        {
+          "id": "dng-74-boss-1",
+          "name": "Warden of Scaleheart Cavern",
+          "role": "Vanguard"
+        },
+        {
+          "id": "dng-74-boss-2",
+          "name": "Archivist of Scaleheart Cavern",
+          "role": "Caster"
+        },
+        {
+          "id": "dng-74-boss-3",
+          "name": "Overlord of Scaleheart Cavern",
+          "role": "Archon"
+        }
+      ],
+      "status": "Queued"
+    },
+    {
+      "id": "dng-75",
+      "number": 75,
+      "name": "Ashwing Aerie",
+      "region": "Dragonspine March",
+      "tier": "Mythic+",
+      "worldTier": 8,
+      "level": 583,
+      "party": 5,
+      "bosses": [
+        {
+          "id": "dng-75-boss-1",
+          "name": "Warden of Ashwing Aerie",
+          "role": "Vanguard"
+        },
+        {
+          "id": "dng-75-boss-2",
+          "name": "Archivist of Ashwing Aerie",
+          "role": "Caster"
+        },
+        {
+          "id": "dng-75-boss-3",
+          "name": "Overlord of Ashwing Aerie",
+          "role": "Archon"
+        }
+      ],
+      "status": "Queued"
+    },
+    {
+      "id": "dng-76",
+      "number": 76,
+      "name": "Drakefall Citadel",
+      "region": "Dragonspine March",
+      "tier": "Mythic+",
+      "worldTier": 8,
+      "level": 591,
+      "party": 5,
+      "bosses": [
+        {
+          "id": "dng-76-boss-1",
+          "name": "Warden of Drakefall Citadel",
+          "role": "Vanguard"
+        },
+        {
+          "id": "dng-76-boss-2",
+          "name": "Archivist of Drakefall Citadel",
+          "role": "Caster"
+        },
+        {
+          "id": "dng-76-boss-3",
+          "name": "Overlord of Drakefall Citadel",
+          "role": "Archon"
+        }
+      ],
+      "status": "Queued"
+    },
+    {
+      "id": "dng-77",
+      "number": 77,
+      "name": "The Molten Roost",
+      "region": "Dragonspine March",
+      "tier": "Mythic+",
+      "worldTier": 8,
+      "level": 599,
+      "party": 5,
+      "bosses": [
+        {
+          "id": "dng-77-boss-1",
+          "name": "Warden of Molten Roost",
+          "role": "Vanguard"
+        },
+        {
+          "id": "dng-77-boss-2",
+          "name": "Archivist of Molten Roost",
+          "role": "Caster"
+        },
+        {
+          "id": "dng-77-boss-3",
+          "name": "Overlord of Molten Roost",
+          "role": "Archon"
+        }
+      ],
+      "status": "Queued"
+    },
+    {
+      "id": "dng-78",
+      "number": 78,
+      "name": "Elderfang Crucible",
+      "region": "Dragonspine March",
+      "tier": "Mythic+",
+      "worldTier": 8,
+      "level": 607,
+      "party": 5,
+      "bosses": [
+        {
+          "id": "dng-78-boss-1",
+          "name": "Warden of Elderfang Crucible",
+          "role": "Vanguard"
+        },
+        {
+          "id": "dng-78-boss-2",
+          "name": "Archivist of Elderfang Crucible",
+          "role": "Caster"
+        },
+        {
+          "id": "dng-78-boss-3",
+          "name": "Overlord of Elderfang Crucible",
+          "role": "Archon"
+        }
+      ],
+      "status": "Queued"
+    },
+    {
+      "id": "dng-79",
+      "number": 79,
+      "name": "Cometfall Observatory",
+      "region": "Starfall Frontier",
+      "tier": "Mythic+",
+      "worldTier": 8,
+      "level": 614,
+      "party": 5,
+      "bosses": [
+        {
+          "id": "dng-79-boss-1",
+          "name": "Warden of Cometfall Observatory",
+          "role": "Vanguard"
+        },
+        {
+          "id": "dng-79-boss-2",
+          "name": "Archivist of Cometfall Observatory",
+          "role": "Caster"
+        },
+        {
+          "id": "dng-79-boss-3",
+          "name": "Overlord of Cometfall Observatory",
+          "role": "Archon"
+        }
+      ],
+      "status": "Queued"
+    },
+    {
+      "id": "dng-80",
+      "number": 80,
+      "name": "Astral Bastion",
+      "region": "Starfall Frontier",
+      "tier": "Mythic+",
+      "worldTier": 8,
+      "level": 622,
+      "party": 5,
+      "bosses": [
+        {
+          "id": "dng-80-boss-1",
+          "name": "Warden of Astral Bastion",
+          "role": "Vanguard"
+        },
+        {
+          "id": "dng-80-boss-2",
+          "name": "Archivist of Astral Bastion",
+          "role": "Caster"
+        },
+        {
+          "id": "dng-80-boss-3",
+          "name": "Overlord of Astral Bastion",
+          "role": "Archon"
+        }
+      ],
+      "status": "Queued"
+    },
+    {
+      "id": "dng-81",
+      "number": 81,
+      "name": "Meteoric Vault",
+      "region": "Starfall Frontier",
+      "tier": "Mythic+",
+      "worldTier": 9,
+      "level": 630,
+      "party": 5,
+      "bosses": [
+        {
+          "id": "dng-81-boss-1",
+          "name": "Warden of Meteoric Vault",
+          "role": "Vanguard"
+        },
+        {
+          "id": "dng-81-boss-2",
+          "name": "Archivist of Meteoric Vault",
+          "role": "Caster"
+        },
+        {
+          "id": "dng-81-boss-3",
+          "name": "Overlord of Meteoric Vault",
+          "role": "Archon"
+        }
+      ],
+      "status": "Queued"
+    },
+    {
+      "id": "dng-82",
+      "number": 82,
+      "name": "The Shardway",
+      "region": "Starfall Frontier",
+      "tier": "Mythic+",
+      "worldTier": 9,
+      "level": 638,
+      "party": 5,
+      "bosses": [
+        {
+          "id": "dng-82-boss-1",
+          "name": "Warden of Shardway",
+          "role": "Vanguard"
+        },
+        {
+          "id": "dng-82-boss-2",
+          "name": "Archivist of Shardway",
+          "role": "Caster"
+        },
+        {
+          "id": "dng-82-boss-3",
+          "name": "Overlord of Shardway",
+          "role": "Archon"
+        }
+      ],
+      "status": "Queued"
+    },
+    {
+      "id": "dng-83",
+      "number": 83,
+      "name": "Starlit Reliquary",
+      "region": "Starfall Frontier",
+      "tier": "Mythic+",
+      "worldTier": 9,
+      "level": 646,
+      "party": 5,
+      "bosses": [
+        {
+          "id": "dng-83-boss-1",
+          "name": "Warden of Starlit Reliquary",
+          "role": "Vanguard"
+        },
+        {
+          "id": "dng-83-boss-2",
+          "name": "Archivist of Starlit Reliquary",
+          "role": "Caster"
+        },
+        {
+          "id": "dng-83-boss-3",
+          "name": "Overlord of Starlit Reliquary",
+          "role": "Archon"
+        }
+      ],
+      "status": "Queued"
+    },
+    {
+      "id": "dng-84",
+      "number": 84,
+      "name": "Nova Engine",
+      "region": "Starfall Frontier",
+      "tier": "Mythic+",
+      "worldTier": 9,
+      "level": 653,
+      "party": 5,
+      "bosses": [
+        {
+          "id": "dng-84-boss-1",
+          "name": "Warden of Nova Engine",
+          "role": "Vanguard"
+        },
+        {
+          "id": "dng-84-boss-2",
+          "name": "Archivist of Nova Engine",
+          "role": "Caster"
+        },
+        {
+          "id": "dng-84-boss-3",
+          "name": "Overlord of Nova Engine",
+          "role": "Archon"
+        }
+      ],
+      "status": "Queued"
+    },
+    {
+      "id": "dng-85",
+      "number": 85,
+      "name": "Nullgate Citadel",
+      "region": "Voidreach",
+      "tier": "Mythic+",
+      "worldTier": 9,
+      "level": 661,
+      "party": 5,
+      "bosses": [
+        {
+          "id": "dng-85-boss-1",
+          "name": "Warden of Nullgate Citadel",
+          "role": "Vanguard"
+        },
+        {
+          "id": "dng-85-boss-2",
+          "name": "Archivist of Nullgate Citadel",
+          "role": "Caster"
+        },
+        {
+          "id": "dng-85-boss-3",
+          "name": "Overlord of Nullgate Citadel",
+          "role": "Archon"
+        }
+      ],
+      "status": "Queued"
+    },
+    {
+      "id": "dng-86",
+      "number": 86,
+      "name": "Unmaking Vault",
+      "region": "Voidreach",
+      "tier": "Mythic+",
+      "worldTier": 9,
+      "level": 669,
+      "party": 5,
+      "bosses": [
+        {
+          "id": "dng-86-boss-1",
+          "name": "Warden of Unmaking Vault",
+          "role": "Vanguard"
+        },
+        {
+          "id": "dng-86-boss-2",
+          "name": "Archivist of Unmaking Vault",
+          "role": "Caster"
+        },
+        {
+          "id": "dng-86-boss-3",
+          "name": "Overlord of Unmaking Vault",
+          "role": "Archon"
+        }
+      ],
+      "status": "Queued"
+    },
+    {
+      "id": "dng-87",
+      "number": 87,
+      "name": "Blackstar Monastery",
+      "region": "Voidreach",
+      "tier": "Mythic+",
+      "worldTier": 9,
+      "level": 677,
+      "party": 5,
+      "bosses": [
+        {
+          "id": "dng-87-boss-1",
+          "name": "Warden of Blackstar Monastery",
+          "role": "Vanguard"
+        },
+        {
+          "id": "dng-87-boss-2",
+          "name": "Archivist of Blackstar Monastery",
+          "role": "Caster"
+        },
+        {
+          "id": "dng-87-boss-3",
+          "name": "Overlord of Blackstar Monastery",
+          "role": "Archon"
+        }
+      ],
+      "status": "Queued"
+    },
+    {
+      "id": "dng-88",
+      "number": 88,
+      "name": "The Fractured Choir",
+      "region": "Voidreach",
+      "tier": "Mythic+",
+      "worldTier": 9,
+      "level": 684,
+      "party": 5,
+      "bosses": [
+        {
+          "id": "dng-88-boss-1",
+          "name": "Warden of Fractured Choir",
+          "role": "Vanguard"
+        },
+        {
+          "id": "dng-88-boss-2",
+          "name": "Archivist of Fractured Choir",
+          "role": "Caster"
+        },
+        {
+          "id": "dng-88-boss-3",
+          "name": "Overlord of Fractured Choir",
+          "role": "Archon"
+        }
+      ],
+      "status": "Queued"
+    },
+    {
+      "id": "dng-89",
+      "number": 89,
+      "name": "Abyssglass Labyrinth",
+      "region": "Voidreach",
+      "tier": "Mythic+",
+      "worldTier": 9,
+      "level": 692,
+      "party": 5,
+      "bosses": [
+        {
+          "id": "dng-89-boss-1",
+          "name": "Warden of Abyssglass Labyrinth",
+          "role": "Vanguard"
+        },
+        {
+          "id": "dng-89-boss-2",
+          "name": "Archivist of Abyssglass Labyrinth",
+          "role": "Caster"
+        },
+        {
+          "id": "dng-89-boss-3",
+          "name": "Overlord of Abyssglass Labyrinth",
+          "role": "Archon"
+        }
+      ],
+      "status": "Queued"
+    },
+    {
+      "id": "dng-90",
+      "number": 90,
+      "name": "Endless Meridian",
+      "region": "Voidreach",
+      "tier": "Mythic+",
+      "worldTier": 9,
+      "level": 700,
+      "party": 5,
+      "bosses": [
+        {
+          "id": "dng-90-boss-1",
+          "name": "Warden of Endless Meridian",
+          "role": "Vanguard"
+        },
+        {
+          "id": "dng-90-boss-2",
+          "name": "Archivist of Endless Meridian",
+          "role": "Caster"
+        },
+        {
+          "id": "dng-90-boss-3",
+          "name": "Overlord of Endless Meridian",
+          "role": "Archon"
+        }
+      ],
+      "status": "Queued"
+    }
+  ],
+  "raids": [
+    {
+      "id": "raid-1",
+      "name": "Citadel of the First Flame",
+      "wings": [
+        "Outer Ward",
+        "Flame Vault"
+      ],
+      "levels": "180-300",
+      "difficulty": "Normal",
+      "bosses": 6,
+      "status": "Available"
+    },
+    {
+      "id": "raid-2",
+      "name": "Tempest Crown",
+      "wings": [
+        "Cloud Sea",
+        "The Crown"
+      ],
+      "levels": "300-420",
+      "difficulty": "Normal",
+      "bosses": 6,
+      "status": "Available"
+    },
+    {
+      "id": "raid-3",
+      "name": "The Shattered Worldroot",
+      "wings": [
+        "Rootways",
+        "Heart Chamber"
+      ],
+      "levels": "420-560",
+      "difficulty": "Heroic",
+      "bosses": 6,
+      "status": "Locked"
+    },
+    {
+      "id": "raid-4",
+      "name": "Eclipse of Axioms",
+      "wings": [
+        "Outer Reality",
+        "Axiom Core"
+      ],
+      "levels": "560-720",
+      "difficulty": "Mythic",
+      "bosses": 6,
+      "status": "Locked"
+    }
+  ],
+  "fortressFloors": [
+    {
+      "id": "ff-001",
+      "floor": 1,
+      "chapter": 1,
+      "region": "Verdant Promenade",
+      "name": "Floor 1: Verdant Promenade Sector",
+      "guardian": "Warden 1",
+      "hazard": "Fire",
+      "checkpoint": false,
+      "raidGate": false,
+      "recommendedLevel": 7,
+      "status": "Unlocked"
+    },
+    {
+      "id": "ff-002",
+      "floor": 2,
+      "chapter": 1,
+      "region": "Verdant Promenade",
+      "name": "Floor 2: Verdant Promenade Sector",
+      "guardian": "Warden 2",
+      "hazard": "Frost",
+      "checkpoint": false,
+      "raidGate": false,
+      "recommendedLevel": 14,
+      "status": "Locked"
+    },
+    {
+      "id": "ff-003",
+      "floor": 3,
+      "chapter": 1,
+      "region": "Verdant Promenade",
+      "name": "Floor 3: Verdant Promenade Sector",
+      "guardian": "Warden 3",
+      "hazard": "Arcane",
+      "checkpoint": false,
+      "raidGate": false,
+      "recommendedLevel": 21,
+      "status": "Locked"
+    },
+    {
+      "id": "ff-004",
+      "floor": 4,
+      "chapter": 1,
+      "region": "Verdant Promenade",
+      "name": "Floor 4: Verdant Promenade Sector",
+      "guardian": "Warden 4",
+      "hazard": "Poison",
+      "checkpoint": false,
+      "raidGate": false,
+      "recommendedLevel": 28,
+      "status": "Locked"
+    },
+    {
+      "id": "ff-005",
+      "floor": 5,
+      "chapter": 1,
+      "region": "Verdant Promenade",
+      "name": "Floor 5: Verdant Promenade Sector",
+      "guardian": "Warden 5",
+      "hazard": "Void",
+      "checkpoint": true,
+      "raidGate": false,
+      "recommendedLevel": 35,
+      "status": "Locked"
+    },
+    {
+      "id": "ff-006",
+      "floor": 6,
+      "chapter": 1,
+      "region": "Verdant Promenade",
+      "name": "Floor 6: Verdant Promenade Sector",
+      "guardian": "Warden 6",
+      "hazard": "Wind",
+      "checkpoint": false,
+      "raidGate": false,
+      "recommendedLevel": 42,
+      "status": "Locked"
+    },
+    {
+      "id": "ff-007",
+      "floor": 7,
+      "chapter": 1,
+      "region": "Verdant Promenade",
+      "name": "Floor 7: Verdant Promenade Sector",
+      "guardian": "Warden 7",
+      "hazard": "Fire",
+      "checkpoint": false,
+      "raidGate": false,
+      "recommendedLevel": 49,
+      "status": "Locked"
+    },
+    {
+      "id": "ff-008",
+      "floor": 8,
+      "chapter": 1,
+      "region": "Verdant Promenade",
+      "name": "Floor 8: Verdant Promenade Sector",
+      "guardian": "Warden 8",
+      "hazard": "Frost",
+      "checkpoint": false,
+      "raidGate": false,
+      "recommendedLevel": 56,
+      "status": "Locked"
+    },
+    {
+      "id": "ff-009",
+      "floor": 9,
+      "chapter": 1,
+      "region": "Verdant Promenade",
+      "name": "Floor 9: Verdant Promenade Sector",
+      "guardian": "Warden 9",
+      "hazard": "Arcane",
+      "checkpoint": false,
+      "raidGate": false,
+      "recommendedLevel": 63,
+      "status": "Locked"
+    },
+    {
+      "id": "ff-010",
+      "floor": 10,
+      "chapter": 1,
+      "region": "Verdant Promenade",
+      "name": "Floor 10: Verdant Promenade Guardian Gate",
+      "guardian": "Guardian of Verdant Promenade",
+      "hazard": "Poison",
+      "checkpoint": true,
+      "raidGate": true,
+      "recommendedLevel": 70,
+      "status": "Locked"
+    },
+    {
+      "id": "ff-011",
+      "floor": 11,
+      "chapter": 2,
+      "region": "Sunbleached Bastion",
+      "name": "Floor 11: Sunbleached Bastion Sector",
+      "guardian": "Warden 11",
+      "hazard": "Void",
+      "checkpoint": false,
+      "raidGate": false,
+      "recommendedLevel": 77,
+      "status": "Locked"
+    },
+    {
+      "id": "ff-012",
+      "floor": 12,
+      "chapter": 2,
+      "region": "Sunbleached Bastion",
+      "name": "Floor 12: Sunbleached Bastion Sector",
+      "guardian": "Warden 12",
+      "hazard": "Wind",
+      "checkpoint": false,
+      "raidGate": false,
+      "recommendedLevel": 84,
+      "status": "Locked"
+    },
+    {
+      "id": "ff-013",
+      "floor": 13,
+      "chapter": 2,
+      "region": "Sunbleached Bastion",
+      "name": "Floor 13: Sunbleached Bastion Sector",
+      "guardian": "Warden 13",
+      "hazard": "Fire",
+      "checkpoint": false,
+      "raidGate": false,
+      "recommendedLevel": 91,
+      "status": "Locked"
+    },
+    {
+      "id": "ff-014",
+      "floor": 14,
+      "chapter": 2,
+      "region": "Sunbleached Bastion",
+      "name": "Floor 14: Sunbleached Bastion Sector",
+      "guardian": "Warden 14",
+      "hazard": "Frost",
+      "checkpoint": false,
+      "raidGate": false,
+      "recommendedLevel": 98,
+      "status": "Locked"
+    },
+    {
+      "id": "ff-015",
+      "floor": 15,
+      "chapter": 2,
+      "region": "Sunbleached Bastion",
+      "name": "Floor 15: Sunbleached Bastion Sector",
+      "guardian": "Warden 15",
+      "hazard": "Arcane",
+      "checkpoint": true,
+      "raidGate": false,
+      "recommendedLevel": 105,
+      "status": "Locked"
+    },
+    {
+      "id": "ff-016",
+      "floor": 16,
+      "chapter": 2,
+      "region": "Sunbleached Bastion",
+      "name": "Floor 16: Sunbleached Bastion Sector",
+      "guardian": "Warden 16",
+      "hazard": "Poison",
+      "checkpoint": false,
+      "raidGate": false,
+      "recommendedLevel": 112,
+      "status": "Locked"
+    },
+    {
+      "id": "ff-017",
+      "floor": 17,
+      "chapter": 2,
+      "region": "Sunbleached Bastion",
+      "name": "Floor 17: Sunbleached Bastion Sector",
+      "guardian": "Warden 17",
+      "hazard": "Void",
+      "checkpoint": false,
+      "raidGate": false,
+      "recommendedLevel": 119,
+      "status": "Locked"
+    },
+    {
+      "id": "ff-018",
+      "floor": 18,
+      "chapter": 2,
+      "region": "Sunbleached Bastion",
+      "name": "Floor 18: Sunbleached Bastion Sector",
+      "guardian": "Warden 18",
+      "hazard": "Wind",
+      "checkpoint": false,
+      "raidGate": false,
+      "recommendedLevel": 126,
+      "status": "Locked"
+    },
+    {
+      "id": "ff-019",
+      "floor": 19,
+      "chapter": 2,
+      "region": "Sunbleached Bastion",
+      "name": "Floor 19: Sunbleached Bastion Sector",
+      "guardian": "Warden 19",
+      "hazard": "Fire",
+      "checkpoint": false,
+      "raidGate": false,
+      "recommendedLevel": 133,
+      "status": "Locked"
+    },
+    {
+      "id": "ff-020",
+      "floor": 20,
+      "chapter": 2,
+      "region": "Sunbleached Bastion",
+      "name": "Floor 20: Sunbleached Bastion Guardian Gate",
+      "guardian": "Guardian of Sunbleached Bastion",
+      "hazard": "Frost",
+      "checkpoint": true,
+      "raidGate": false,
+      "recommendedLevel": 140,
+      "status": "Locked"
+    },
+    {
+      "id": "ff-021",
+      "floor": 21,
+      "chapter": 3,
+      "region": "Mirestone Basin",
+      "name": "Floor 21: Mirestone Basin Sector",
+      "guardian": "Warden 21",
+      "hazard": "Arcane",
+      "checkpoint": false,
+      "raidGate": false,
+      "recommendedLevel": 147,
+      "status": "Locked"
+    },
+    {
+      "id": "ff-022",
+      "floor": 22,
+      "chapter": 3,
+      "region": "Mirestone Basin",
+      "name": "Floor 22: Mirestone Basin Sector",
+      "guardian": "Warden 22",
+      "hazard": "Poison",
+      "checkpoint": false,
+      "raidGate": false,
+      "recommendedLevel": 154,
+      "status": "Locked"
+    },
+    {
+      "id": "ff-023",
+      "floor": 23,
+      "chapter": 3,
+      "region": "Mirestone Basin",
+      "name": "Floor 23: Mirestone Basin Sector",
+      "guardian": "Warden 23",
+      "hazard": "Void",
+      "checkpoint": false,
+      "raidGate": false,
+      "recommendedLevel": 161,
+      "status": "Locked"
+    },
+    {
+      "id": "ff-024",
+      "floor": 24,
+      "chapter": 3,
+      "region": "Mirestone Basin",
+      "name": "Floor 24: Mirestone Basin Sector",
+      "guardian": "Warden 24",
+      "hazard": "Wind",
+      "checkpoint": false,
+      "raidGate": false,
+      "recommendedLevel": 168,
+      "status": "Locked"
+    },
+    {
+      "id": "ff-025",
+      "floor": 25,
+      "chapter": 3,
+      "region": "Mirestone Basin",
+      "name": "Floor 25: Mirestone Basin Sector",
+      "guardian": "Warden 25",
+      "hazard": "Fire",
+      "checkpoint": true,
+      "raidGate": false,
+      "recommendedLevel": 175,
+      "status": "Locked"
+    },
+    {
+      "id": "ff-026",
+      "floor": 26,
+      "chapter": 3,
+      "region": "Mirestone Basin",
+      "name": "Floor 26: Mirestone Basin Sector",
+      "guardian": "Warden 26",
+      "hazard": "Frost",
+      "checkpoint": false,
+      "raidGate": false,
+      "recommendedLevel": 182,
+      "status": "Locked"
+    },
+    {
+      "id": "ff-027",
+      "floor": 27,
+      "chapter": 3,
+      "region": "Mirestone Basin",
+      "name": "Floor 27: Mirestone Basin Sector",
+      "guardian": "Warden 27",
+      "hazard": "Arcane",
+      "checkpoint": false,
+      "raidGate": false,
+      "recommendedLevel": 189,
+      "status": "Locked"
+    },
+    {
+      "id": "ff-028",
+      "floor": 28,
+      "chapter": 3,
+      "region": "Mirestone Basin",
+      "name": "Floor 28: Mirestone Basin Sector",
+      "guardian": "Warden 28",
+      "hazard": "Poison",
+      "checkpoint": false,
+      "raidGate": false,
+      "recommendedLevel": 196,
+      "status": "Locked"
+    },
+    {
+      "id": "ff-029",
+      "floor": 29,
+      "chapter": 3,
+      "region": "Mirestone Basin",
+      "name": "Floor 29: Mirestone Basin Sector",
+      "guardian": "Warden 29",
+      "hazard": "Void",
+      "checkpoint": false,
+      "raidGate": false,
+      "recommendedLevel": 203,
+      "status": "Locked"
+    },
+    {
+      "id": "ff-030",
+      "floor": 30,
+      "chapter": 3,
+      "region": "Mirestone Basin",
+      "name": "Floor 30: Mirestone Basin Guardian Gate",
+      "guardian": "Guardian of Mirestone Basin",
+      "hazard": "Wind",
+      "checkpoint": true,
+      "raidGate": true,
+      "recommendedLevel": 210,
+      "status": "Locked"
+    },
+    {
+      "id": "ff-031",
+      "floor": 31,
+      "chapter": 4,
+      "region": "Emberforge Quarter",
+      "name": "Floor 31: Emberforge Quarter Sector",
+      "guardian": "Warden 31",
+      "hazard": "Fire",
+      "checkpoint": false,
+      "raidGate": false,
+      "recommendedLevel": 217,
+      "status": "Locked"
+    },
+    {
+      "id": "ff-032",
+      "floor": 32,
+      "chapter": 4,
+      "region": "Emberforge Quarter",
+      "name": "Floor 32: Emberforge Quarter Sector",
+      "guardian": "Warden 32",
+      "hazard": "Frost",
+      "checkpoint": false,
+      "raidGate": false,
+      "recommendedLevel": 224,
+      "status": "Locked"
+    },
+    {
+      "id": "ff-033",
+      "floor": 33,
+      "chapter": 4,
+      "region": "Emberforge Quarter",
+      "name": "Floor 33: Emberforge Quarter Sector",
+      "guardian": "Warden 33",
+      "hazard": "Arcane",
+      "checkpoint": false,
+      "raidGate": false,
+      "recommendedLevel": 231,
+      "status": "Locked"
+    },
+    {
+      "id": "ff-034",
+      "floor": 34,
+      "chapter": 4,
+      "region": "Emberforge Quarter",
+      "name": "Floor 34: Emberforge Quarter Sector",
+      "guardian": "Warden 34",
+      "hazard": "Poison",
+      "checkpoint": false,
+      "raidGate": false,
+      "recommendedLevel": 238,
+      "status": "Locked"
+    },
+    {
+      "id": "ff-035",
+      "floor": 35,
+      "chapter": 4,
+      "region": "Emberforge Quarter",
+      "name": "Floor 35: Emberforge Quarter Sector",
+      "guardian": "Warden 35",
+      "hazard": "Void",
+      "checkpoint": true,
+      "raidGate": false,
+      "recommendedLevel": 245,
+      "status": "Locked"
+    },
+    {
+      "id": "ff-036",
+      "floor": 36,
+      "chapter": 4,
+      "region": "Emberforge Quarter",
+      "name": "Floor 36: Emberforge Quarter Sector",
+      "guardian": "Warden 36",
+      "hazard": "Wind",
+      "checkpoint": false,
+      "raidGate": false,
+      "recommendedLevel": 252,
+      "status": "Locked"
+    },
+    {
+      "id": "ff-037",
+      "floor": 37,
+      "chapter": 4,
+      "region": "Emberforge Quarter",
+      "name": "Floor 37: Emberforge Quarter Sector",
+      "guardian": "Warden 37",
+      "hazard": "Fire",
+      "checkpoint": false,
+      "raidGate": false,
+      "recommendedLevel": 259,
+      "status": "Locked"
+    },
+    {
+      "id": "ff-038",
+      "floor": 38,
+      "chapter": 4,
+      "region": "Emberforge Quarter",
+      "name": "Floor 38: Emberforge Quarter Sector",
+      "guardian": "Warden 38",
+      "hazard": "Frost",
+      "checkpoint": false,
+      "raidGate": false,
+      "recommendedLevel": 266,
+      "status": "Locked"
+    },
+    {
+      "id": "ff-039",
+      "floor": 39,
+      "chapter": 4,
+      "region": "Emberforge Quarter",
+      "name": "Floor 39: Emberforge Quarter Sector",
+      "guardian": "Warden 39",
+      "hazard": "Arcane",
+      "checkpoint": false,
+      "raidGate": false,
+      "recommendedLevel": 273,
+      "status": "Locked"
+    },
+    {
+      "id": "ff-040",
+      "floor": 40,
+      "chapter": 4,
+      "region": "Emberforge Quarter",
+      "name": "Floor 40: Emberforge Quarter Guardian Gate",
+      "guardian": "Guardian of Emberforge Quarter",
+      "hazard": "Poison",
+      "checkpoint": true,
+      "raidGate": false,
+      "recommendedLevel": 280,
+      "status": "Locked"
+    },
+    {
+      "id": "ff-041",
+      "floor": 41,
+      "chapter": 5,
+      "region": "Clockwork Gallery",
+      "name": "Floor 41: Clockwork Gallery Sector",
+      "guardian": "Warden 41",
+      "hazard": "Void",
+      "checkpoint": false,
+      "raidGate": false,
+      "recommendedLevel": 287,
+      "status": "Locked"
+    },
+    {
+      "id": "ff-042",
+      "floor": 42,
+      "chapter": 5,
+      "region": "Clockwork Gallery",
+      "name": "Floor 42: Clockwork Gallery Sector",
+      "guardian": "Warden 42",
+      "hazard": "Wind",
+      "checkpoint": false,
+      "raidGate": false,
+      "recommendedLevel": 294,
+      "status": "Locked"
+    },
+    {
+      "id": "ff-043",
+      "floor": 43,
+      "chapter": 5,
+      "region": "Clockwork Gallery",
+      "name": "Floor 43: Clockwork Gallery Sector",
+      "guardian": "Warden 43",
+      "hazard": "Fire",
+      "checkpoint": false,
+      "raidGate": false,
+      "recommendedLevel": 301,
+      "status": "Locked"
+    },
+    {
+      "id": "ff-044",
+      "floor": 44,
+      "chapter": 5,
+      "region": "Clockwork Gallery",
+      "name": "Floor 44: Clockwork Gallery Sector",
+      "guardian": "Warden 44",
+      "hazard": "Frost",
+      "checkpoint": false,
+      "raidGate": false,
+      "recommendedLevel": 308,
+      "status": "Locked"
+    },
+    {
+      "id": "ff-045",
+      "floor": 45,
+      "chapter": 5,
+      "region": "Clockwork Gallery",
+      "name": "Floor 45: Clockwork Gallery Sector",
+      "guardian": "Warden 45",
+      "hazard": "Arcane",
+      "checkpoint": true,
+      "raidGate": false,
+      "recommendedLevel": 315,
+      "status": "Locked"
+    },
+    {
+      "id": "ff-046",
+      "floor": 46,
+      "chapter": 5,
+      "region": "Clockwork Gallery",
+      "name": "Floor 46: Clockwork Gallery Sector",
+      "guardian": "Warden 46",
+      "hazard": "Poison",
+      "checkpoint": false,
+      "raidGate": false,
+      "recommendedLevel": 322,
+      "status": "Locked"
+    },
+    {
+      "id": "ff-047",
+      "floor": 47,
+      "chapter": 5,
+      "region": "Clockwork Gallery",
+      "name": "Floor 47: Clockwork Gallery Sector",
+      "guardian": "Warden 47",
+      "hazard": "Void",
+      "checkpoint": false,
+      "raidGate": false,
+      "recommendedLevel": 329,
+      "status": "Locked"
+    },
+    {
+      "id": "ff-048",
+      "floor": 48,
+      "chapter": 5,
+      "region": "Clockwork Gallery",
+      "name": "Floor 48: Clockwork Gallery Sector",
+      "guardian": "Warden 48",
+      "hazard": "Wind",
+      "checkpoint": false,
+      "raidGate": false,
+      "recommendedLevel": 336,
+      "status": "Locked"
+    },
+    {
+      "id": "ff-049",
+      "floor": 49,
+      "chapter": 5,
+      "region": "Clockwork Gallery",
+      "name": "Floor 49: Clockwork Gallery Sector",
+      "guardian": "Warden 49",
+      "hazard": "Fire",
+      "checkpoint": false,
+      "raidGate": false,
+      "recommendedLevel": 343,
+      "status": "Locked"
+    },
+    {
+      "id": "ff-050",
+      "floor": 50,
+      "chapter": 5,
+      "region": "Clockwork Gallery",
+      "name": "Floor 50: Clockwork Gallery Guardian Gate",
+      "guardian": "Guardian of Clockwork Gallery",
+      "hazard": "Frost",
+      "checkpoint": true,
+      "raidGate": true,
+      "recommendedLevel": 350,
+      "status": "Locked"
+    },
+    {
+      "id": "ff-051",
+      "floor": 51,
+      "chapter": 6,
+      "region": "Frostglass Reach",
+      "name": "Floor 51: Frostglass Reach Sector",
+      "guardian": "Warden 51",
+      "hazard": "Arcane",
+      "checkpoint": false,
+      "raidGate": false,
+      "recommendedLevel": 357,
+      "status": "Locked"
+    },
+    {
+      "id": "ff-052",
+      "floor": 52,
+      "chapter": 6,
+      "region": "Frostglass Reach",
+      "name": "Floor 52: Frostglass Reach Sector",
+      "guardian": "Warden 52",
+      "hazard": "Poison",
+      "checkpoint": false,
+      "raidGate": false,
+      "recommendedLevel": 364,
+      "status": "Locked"
+    },
+    {
+      "id": "ff-053",
+      "floor": 53,
+      "chapter": 6,
+      "region": "Frostglass Reach",
+      "name": "Floor 53: Frostglass Reach Sector",
+      "guardian": "Warden 53",
+      "hazard": "Void",
+      "checkpoint": false,
+      "raidGate": false,
+      "recommendedLevel": 371,
+      "status": "Locked"
+    },
+    {
+      "id": "ff-054",
+      "floor": 54,
+      "chapter": 6,
+      "region": "Frostglass Reach",
+      "name": "Floor 54: Frostglass Reach Sector",
+      "guardian": "Warden 54",
+      "hazard": "Wind",
+      "checkpoint": false,
+      "raidGate": false,
+      "recommendedLevel": 378,
+      "status": "Locked"
+    },
+    {
+      "id": "ff-055",
+      "floor": 55,
+      "chapter": 6,
+      "region": "Frostglass Reach",
+      "name": "Floor 55: Frostglass Reach Sector",
+      "guardian": "Warden 55",
+      "hazard": "Fire",
+      "checkpoint": true,
+      "raidGate": false,
+      "recommendedLevel": 385,
+      "status": "Locked"
+    },
+    {
+      "id": "ff-056",
+      "floor": 56,
+      "chapter": 6,
+      "region": "Frostglass Reach",
+      "name": "Floor 56: Frostglass Reach Sector",
+      "guardian": "Warden 56",
+      "hazard": "Frost",
+      "checkpoint": false,
+      "raidGate": false,
+      "recommendedLevel": 392,
+      "status": "Locked"
+    },
+    {
+      "id": "ff-057",
+      "floor": 57,
+      "chapter": 6,
+      "region": "Frostglass Reach",
+      "name": "Floor 57: Frostglass Reach Sector",
+      "guardian": "Warden 57",
+      "hazard": "Arcane",
+      "checkpoint": false,
+      "raidGate": false,
+      "recommendedLevel": 399,
+      "status": "Locked"
+    },
+    {
+      "id": "ff-058",
+      "floor": 58,
+      "chapter": 6,
+      "region": "Frostglass Reach",
+      "name": "Floor 58: Frostglass Reach Sector",
+      "guardian": "Warden 58",
+      "hazard": "Poison",
+      "checkpoint": false,
+      "raidGate": false,
+      "recommendedLevel": 406,
+      "status": "Locked"
+    },
+    {
+      "id": "ff-059",
+      "floor": 59,
+      "chapter": 6,
+      "region": "Frostglass Reach",
+      "name": "Floor 59: Frostglass Reach Sector",
+      "guardian": "Warden 59",
+      "hazard": "Void",
+      "checkpoint": false,
+      "raidGate": false,
+      "recommendedLevel": 413,
+      "status": "Locked"
+    },
+    {
+      "id": "ff-060",
+      "floor": 60,
+      "chapter": 6,
+      "region": "Frostglass Reach",
+      "name": "Floor 60: Frostglass Reach Guardian Gate",
+      "guardian": "Guardian of Frostglass Reach",
+      "hazard": "Wind",
+      "checkpoint": true,
+      "raidGate": false,
+      "recommendedLevel": 420,
+      "status": "Locked"
+    },
+    {
+      "id": "ff-061",
+      "floor": 61,
+      "chapter": 7,
+      "region": "Starlit Observatory",
+      "name": "Floor 61: Starlit Observatory Sector",
+      "guardian": "Warden 61",
+      "hazard": "Fire",
+      "checkpoint": false,
+      "raidGate": false,
+      "recommendedLevel": 427,
+      "status": "Locked"
+    },
+    {
+      "id": "ff-062",
+      "floor": 62,
+      "chapter": 7,
+      "region": "Starlit Observatory",
+      "name": "Floor 62: Starlit Observatory Sector",
+      "guardian": "Warden 62",
+      "hazard": "Frost",
+      "checkpoint": false,
+      "raidGate": false,
+      "recommendedLevel": 434,
+      "status": "Locked"
+    },
+    {
+      "id": "ff-063",
+      "floor": 63,
+      "chapter": 7,
+      "region": "Starlit Observatory",
+      "name": "Floor 63: Starlit Observatory Sector",
+      "guardian": "Warden 63",
+      "hazard": "Arcane",
+      "checkpoint": false,
+      "raidGate": false,
+      "recommendedLevel": 441,
+      "status": "Locked"
+    },
+    {
+      "id": "ff-064",
+      "floor": 64,
+      "chapter": 7,
+      "region": "Starlit Observatory",
+      "name": "Floor 64: Starlit Observatory Sector",
+      "guardian": "Warden 64",
+      "hazard": "Poison",
+      "checkpoint": false,
+      "raidGate": false,
+      "recommendedLevel": 448,
+      "status": "Locked"
+    },
+    {
+      "id": "ff-065",
+      "floor": 65,
+      "chapter": 7,
+      "region": "Starlit Observatory",
+      "name": "Floor 65: Starlit Observatory Sector",
+      "guardian": "Warden 65",
+      "hazard": "Void",
+      "checkpoint": true,
+      "raidGate": false,
+      "recommendedLevel": 455,
+      "status": "Locked"
+    },
+    {
+      "id": "ff-066",
+      "floor": 66,
+      "chapter": 7,
+      "region": "Starlit Observatory",
+      "name": "Floor 66: Starlit Observatory Sector",
+      "guardian": "Warden 66",
+      "hazard": "Wind",
+      "checkpoint": false,
+      "raidGate": false,
+      "recommendedLevel": 462,
+      "status": "Locked"
+    },
+    {
+      "id": "ff-067",
+      "floor": 67,
+      "chapter": 7,
+      "region": "Starlit Observatory",
+      "name": "Floor 67: Starlit Observatory Sector",
+      "guardian": "Warden 67",
+      "hazard": "Fire",
+      "checkpoint": false,
+      "raidGate": false,
+      "recommendedLevel": 469,
+      "status": "Locked"
+    },
+    {
+      "id": "ff-068",
+      "floor": 68,
+      "chapter": 7,
+      "region": "Starlit Observatory",
+      "name": "Floor 68: Starlit Observatory Sector",
+      "guardian": "Warden 68",
+      "hazard": "Frost",
+      "checkpoint": false,
+      "raidGate": false,
+      "recommendedLevel": 476,
+      "status": "Locked"
+    },
+    {
+      "id": "ff-069",
+      "floor": 69,
+      "chapter": 7,
+      "region": "Starlit Observatory",
+      "name": "Floor 69: Starlit Observatory Sector",
+      "guardian": "Warden 69",
+      "hazard": "Arcane",
+      "checkpoint": false,
+      "raidGate": false,
+      "recommendedLevel": 483,
+      "status": "Locked"
+    },
+    {
+      "id": "ff-070",
+      "floor": 70,
+      "chapter": 7,
+      "region": "Starlit Observatory",
+      "name": "Floor 70: Starlit Observatory Guardian Gate",
+      "guardian": "Guardian of Starlit Observatory",
+      "hazard": "Poison",
+      "checkpoint": true,
+      "raidGate": false,
+      "recommendedLevel": 490,
+      "status": "Locked"
+    },
+    {
+      "id": "ff-071",
+      "floor": 71,
+      "chapter": 8,
+      "region": "Shadowspire Ward",
+      "name": "Floor 71: Shadowspire Ward Sector",
+      "guardian": "Warden 71",
+      "hazard": "Void",
+      "checkpoint": false,
+      "raidGate": false,
+      "recommendedLevel": 497,
+      "status": "Locked"
+    },
+    {
+      "id": "ff-072",
+      "floor": 72,
+      "chapter": 8,
+      "region": "Shadowspire Ward",
+      "name": "Floor 72: Shadowspire Ward Sector",
+      "guardian": "Warden 72",
+      "hazard": "Wind",
+      "checkpoint": false,
+      "raidGate": false,
+      "recommendedLevel": 504,
+      "status": "Locked"
+    },
+    {
+      "id": "ff-073",
+      "floor": 73,
+      "chapter": 8,
+      "region": "Shadowspire Ward",
+      "name": "Floor 73: Shadowspire Ward Sector",
+      "guardian": "Warden 73",
+      "hazard": "Fire",
+      "checkpoint": false,
+      "raidGate": false,
+      "recommendedLevel": 511,
+      "status": "Locked"
+    },
+    {
+      "id": "ff-074",
+      "floor": 74,
+      "chapter": 8,
+      "region": "Shadowspire Ward",
+      "name": "Floor 74: Shadowspire Ward Sector",
+      "guardian": "Warden 74",
+      "hazard": "Frost",
+      "checkpoint": false,
+      "raidGate": false,
+      "recommendedLevel": 518,
+      "status": "Locked"
+    },
+    {
+      "id": "ff-075",
+      "floor": 75,
+      "chapter": 8,
+      "region": "Shadowspire Ward",
+      "name": "Floor 75: Shadowspire Ward Sector",
+      "guardian": "Warden 75",
+      "hazard": "Arcane",
+      "checkpoint": true,
+      "raidGate": false,
+      "recommendedLevel": 525,
+      "status": "Locked"
+    },
+    {
+      "id": "ff-076",
+      "floor": 76,
+      "chapter": 8,
+      "region": "Shadowspire Ward",
+      "name": "Floor 76: Shadowspire Ward Sector",
+      "guardian": "Warden 76",
+      "hazard": "Poison",
+      "checkpoint": false,
+      "raidGate": false,
+      "recommendedLevel": 532,
+      "status": "Locked"
+    },
+    {
+      "id": "ff-077",
+      "floor": 77,
+      "chapter": 8,
+      "region": "Shadowspire Ward",
+      "name": "Floor 77: Shadowspire Ward Sector",
+      "guardian": "Warden 77",
+      "hazard": "Void",
+      "checkpoint": false,
+      "raidGate": false,
+      "recommendedLevel": 539,
+      "status": "Locked"
+    },
+    {
+      "id": "ff-078",
+      "floor": 78,
+      "chapter": 8,
+      "region": "Shadowspire Ward",
+      "name": "Floor 78: Shadowspire Ward Sector",
+      "guardian": "Warden 78",
+      "hazard": "Wind",
+      "checkpoint": false,
+      "raidGate": false,
+      "recommendedLevel": 546,
+      "status": "Locked"
+    },
+    {
+      "id": "ff-079",
+      "floor": 79,
+      "chapter": 8,
+      "region": "Shadowspire Ward",
+      "name": "Floor 79: Shadowspire Ward Sector",
+      "guardian": "Warden 79",
+      "hazard": "Fire",
+      "checkpoint": false,
+      "raidGate": false,
+      "recommendedLevel": 553,
+      "status": "Locked"
+    },
+    {
+      "id": "ff-080",
+      "floor": 80,
+      "chapter": 8,
+      "region": "Shadowspire Ward",
+      "name": "Floor 80: Shadowspire Ward Guardian Gate",
+      "guardian": "Guardian of Shadowspire Ward",
+      "hazard": "Frost",
+      "checkpoint": true,
+      "raidGate": false,
+      "recommendedLevel": 560,
+      "status": "Locked"
+    },
+    {
+      "id": "ff-081",
+      "floor": 81,
+      "chapter": 9,
+      "region": "Dragoncrown Spire",
+      "name": "Floor 81: Dragoncrown Spire Sector",
+      "guardian": "Warden 81",
+      "hazard": "Arcane",
+      "checkpoint": false,
+      "raidGate": false,
+      "recommendedLevel": 567,
+      "status": "Locked"
+    },
+    {
+      "id": "ff-082",
+      "floor": 82,
+      "chapter": 9,
+      "region": "Dragoncrown Spire",
+      "name": "Floor 82: Dragoncrown Spire Sector",
+      "guardian": "Warden 82",
+      "hazard": "Poison",
+      "checkpoint": false,
+      "raidGate": false,
+      "recommendedLevel": 574,
+      "status": "Locked"
+    },
+    {
+      "id": "ff-083",
+      "floor": 83,
+      "chapter": 9,
+      "region": "Dragoncrown Spire",
+      "name": "Floor 83: Dragoncrown Spire Sector",
+      "guardian": "Warden 83",
+      "hazard": "Void",
+      "checkpoint": false,
+      "raidGate": false,
+      "recommendedLevel": 581,
+      "status": "Locked"
+    },
+    {
+      "id": "ff-084",
+      "floor": 84,
+      "chapter": 9,
+      "region": "Dragoncrown Spire",
+      "name": "Floor 84: Dragoncrown Spire Sector",
+      "guardian": "Warden 84",
+      "hazard": "Wind",
+      "checkpoint": false,
+      "raidGate": false,
+      "recommendedLevel": 588,
+      "status": "Locked"
+    },
+    {
+      "id": "ff-085",
+      "floor": 85,
+      "chapter": 9,
+      "region": "Dragoncrown Spire",
+      "name": "Floor 85: Dragoncrown Spire Sector",
+      "guardian": "Warden 85",
+      "hazard": "Fire",
+      "checkpoint": true,
+      "raidGate": false,
+      "recommendedLevel": 595,
+      "status": "Locked"
+    },
+    {
+      "id": "ff-086",
+      "floor": 86,
+      "chapter": 9,
+      "region": "Dragoncrown Spire",
+      "name": "Floor 86: Dragoncrown Spire Sector",
+      "guardian": "Warden 86",
+      "hazard": "Frost",
+      "checkpoint": false,
+      "raidGate": false,
+      "recommendedLevel": 602,
+      "status": "Locked"
+    },
+    {
+      "id": "ff-087",
+      "floor": 87,
+      "chapter": 9,
+      "region": "Dragoncrown Spire",
+      "name": "Floor 87: Dragoncrown Spire Sector",
+      "guardian": "Warden 87",
+      "hazard": "Arcane",
+      "checkpoint": false,
+      "raidGate": false,
+      "recommendedLevel": 609,
+      "status": "Locked"
+    },
+    {
+      "id": "ff-088",
+      "floor": 88,
+      "chapter": 9,
+      "region": "Dragoncrown Spire",
+      "name": "Floor 88: Dragoncrown Spire Sector",
+      "guardian": "Warden 88",
+      "hazard": "Poison",
+      "checkpoint": false,
+      "raidGate": false,
+      "recommendedLevel": 616,
+      "status": "Locked"
+    },
+    {
+      "id": "ff-089",
+      "floor": 89,
+      "chapter": 9,
+      "region": "Dragoncrown Spire",
+      "name": "Floor 89: Dragoncrown Spire Sector",
+      "guardian": "Warden 89",
+      "hazard": "Void",
+      "checkpoint": false,
+      "raidGate": false,
+      "recommendedLevel": 623,
+      "status": "Locked"
+    },
+    {
+      "id": "ff-090",
+      "floor": 90,
+      "chapter": 9,
+      "region": "Dragoncrown Spire",
+      "name": "Floor 90: Dragoncrown Spire Guardian Gate",
+      "guardian": "Guardian of Dragoncrown Spire",
+      "hazard": "Wind",
+      "checkpoint": true,
+      "raidGate": false,
+      "recommendedLevel": 630,
+      "status": "Locked"
+    },
+    {
+      "id": "ff-091",
+      "floor": 91,
+      "chapter": 10,
+      "region": "Astral Zenith",
+      "name": "Floor 91: Astral Zenith Sector",
+      "guardian": "Warden 91",
+      "hazard": "Fire",
+      "checkpoint": false,
+      "raidGate": false,
+      "recommendedLevel": 637,
+      "status": "Locked"
+    },
+    {
+      "id": "ff-092",
+      "floor": 92,
+      "chapter": 10,
+      "region": "Astral Zenith",
+      "name": "Floor 92: Astral Zenith Sector",
+      "guardian": "Warden 92",
+      "hazard": "Frost",
+      "checkpoint": false,
+      "raidGate": false,
+      "recommendedLevel": 644,
+      "status": "Locked"
+    },
+    {
+      "id": "ff-093",
+      "floor": 93,
+      "chapter": 10,
+      "region": "Astral Zenith",
+      "name": "Floor 93: Astral Zenith Sector",
+      "guardian": "Warden 93",
+      "hazard": "Arcane",
+      "checkpoint": false,
+      "raidGate": false,
+      "recommendedLevel": 651,
+      "status": "Locked"
+    },
+    {
+      "id": "ff-094",
+      "floor": 94,
+      "chapter": 10,
+      "region": "Astral Zenith",
+      "name": "Floor 94: Astral Zenith Sector",
+      "guardian": "Warden 94",
+      "hazard": "Poison",
+      "checkpoint": false,
+      "raidGate": false,
+      "recommendedLevel": 658,
+      "status": "Locked"
+    },
+    {
+      "id": "ff-095",
+      "floor": 95,
+      "chapter": 10,
+      "region": "Astral Zenith",
+      "name": "Floor 95: Astral Zenith Sector",
+      "guardian": "Warden 95",
+      "hazard": "Void",
+      "checkpoint": true,
+      "raidGate": false,
+      "recommendedLevel": 665,
+      "status": "Locked"
+    },
+    {
+      "id": "ff-096",
+      "floor": 96,
+      "chapter": 10,
+      "region": "Astral Zenith",
+      "name": "Floor 96: Astral Zenith Sector",
+      "guardian": "Warden 96",
+      "hazard": "Wind",
+      "checkpoint": false,
+      "raidGate": false,
+      "recommendedLevel": 672,
+      "status": "Locked"
+    },
+    {
+      "id": "ff-097",
+      "floor": 97,
+      "chapter": 10,
+      "region": "Astral Zenith",
+      "name": "Floor 97: Astral Zenith Sector",
+      "guardian": "Warden 97",
+      "hazard": "Fire",
+      "checkpoint": false,
+      "raidGate": false,
+      "recommendedLevel": 679,
+      "status": "Locked"
+    },
+    {
+      "id": "ff-098",
+      "floor": 98,
+      "chapter": 10,
+      "region": "Astral Zenith",
+      "name": "Floor 98: Astral Zenith Sector",
+      "guardian": "Warden 98",
+      "hazard": "Frost",
+      "checkpoint": false,
+      "raidGate": false,
+      "recommendedLevel": 686,
+      "status": "Locked"
+    },
+    {
+      "id": "ff-099",
+      "floor": 99,
+      "chapter": 10,
+      "region": "Astral Zenith",
+      "name": "Floor 99: Astral Zenith Sector",
+      "guardian": "Warden 99",
+      "hazard": "Arcane",
+      "checkpoint": false,
+      "raidGate": false,
+      "recommendedLevel": 693,
+      "status": "Locked"
+    },
+    {
+      "id": "ff-100",
+      "floor": 100,
+      "chapter": 10,
+      "region": "Astral Zenith",
+      "name": "Floor 100: Astral Zenith Guardian Gate",
+      "guardian": "Guardian of Astral Zenith",
+      "hazard": "Poison",
+      "checkpoint": true,
+      "raidGate": true,
+      "recommendedLevel": 700,
+      "status": "Locked"
+    }
+  ],
+  "worldTiers": [
+    {
+      "id": "wt-1",
+      "tier": 1,
+      "name": "Tier 1 · Adventurer",
+      "minLevel": 1,
+      "maxLevel": 60,
+      "enemyHealthMultiplier": 1,
+      "enemyDamageMultiplier": 1,
+      "xpBonus": 0,
+      "lootBonus": 0,
+      "enemyScale": 100,
+      "status": "Active"
+    },
+    {
+      "id": "wt-2",
+      "tier": 2,
+      "name": "Tier 2 · Veteran",
+      "minLevel": 61,
+      "maxLevel": 120,
+      "enemyHealthMultiplier": 1.35,
+      "enemyDamageMultiplier": 1.25,
+      "xpBonus": 20,
+      "lootBonus": 15,
+      "enemyScale": 135,
+      "status": "Available"
+    },
+    {
+      "id": "wt-3",
+      "tier": 3,
+      "name": "Tier 3 · Champion",
+      "minLevel": 121,
+      "maxLevel": 200,
+      "enemyHealthMultiplier": 1.8,
+      "enemyDamageMultiplier": 1.5,
+      "xpBonus": 50,
+      "lootBonus": 35,
+      "enemyScale": 180,
+      "status": "Locked"
+    },
+    {
+      "id": "wt-4",
+      "tier": 4,
+      "name": "Tier 4 · Nightmare",
+      "minLevel": 201,
+      "maxLevel": 300,
+      "enemyHealthMultiplier": 2.5,
+      "enemyDamageMultiplier": 1.85,
+      "xpBonus": 85,
+      "lootBonus": 65,
+      "enemyScale": 250,
+      "status": "Locked"
+    },
+    {
+      "id": "wt-5",
+      "tier": 5,
+      "name": "Tier 5 · Torment",
+      "minLevel": 301,
+      "maxLevel": 400,
+      "enemyHealthMultiplier": 3.4,
+      "enemyDamageMultiplier": 2.25,
+      "xpBonus": 125,
+      "lootBonus": 100,
+      "enemyScale": 340,
+      "status": "Locked"
+    },
+    {
+      "id": "wt-6",
+      "tier": 6,
+      "name": "Tier 6 · Mythic",
+      "minLevel": 401,
+      "maxLevel": 500,
+      "enemyHealthMultiplier": 4.6,
+      "enemyDamageMultiplier": 2.75,
+      "xpBonus": 175,
+      "lootBonus": 145,
+      "enemyScale": 460,
+      "status": "Locked"
+    },
+    {
+      "id": "wt-7",
+      "tier": 7,
+      "name": "Tier 7 · Ascendant",
+      "minLevel": 501,
+      "maxLevel": 580,
+      "enemyHealthMultiplier": 6,
+      "enemyDamageMultiplier": 3.3,
+      "xpBonus": 230,
+      "lootBonus": 200,
+      "enemyScale": 600,
+      "status": "Locked"
+    },
+    {
+      "id": "wt-8",
+      "tier": 8,
+      "name": "Tier 8 · Eternal",
+      "minLevel": 581,
+      "maxLevel": 660,
+      "enemyHealthMultiplier": 8,
+      "enemyDamageMultiplier": 4,
+      "xpBonus": 300,
+      "lootBonus": 260,
+      "enemyScale": 800,
+      "status": "Locked"
+    },
+    {
+      "id": "wt-9",
+      "tier": 9,
+      "name": "Tier 9 · Abyssal",
+      "minLevel": 661,
+      "maxLevel": 720,
+      "enemyHealthMultiplier": 11,
+      "enemyDamageMultiplier": 5,
+      "xpBonus": 400,
+      "lootBonus": 350,
+      "enemyScale": 1100,
+      "status": "Locked"
+    }
+  ],
+  "factions": [
+    {
+      "id": "fac-1",
+      "name": "Wayfarers' Guild",
+      "standing": "Friendly",
+      "renown": 2,
+      "points": 240,
+      "reward": "Wayfarer Banner"
+    },
+    {
+      "id": "fac-2",
+      "name": "Verdant Circle",
+      "standing": "Friendly",
+      "renown": 1,
+      "points": 150,
+      "reward": "Mossbound Tonic"
+    },
+    {
+      "id": "fac-3",
+      "name": "Ancient Watch",
+      "standing": "Neutral",
+      "renown": 1,
+      "points": 90,
+      "reward": "Beacon Key"
+    },
+    {
+      "id": "fac-4",
+      "name": "Cinder Court",
+      "standing": "Neutral",
+      "renown": 0,
+      "points": 30,
+      "reward": "Ashforged Crest"
+    }
+  ]
+}

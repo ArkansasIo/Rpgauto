@@ -1,0 +1,33 @@
+{
+  "catalog_id": "items",
+  "schemaVersion": "1.0.0",
+  "rulesProfile": "srd-5.2.1",
+  "source": "FLOATING_FORTRESS_CAMPAIGN.md, CHARACTER_DEVELOPMENT_SYSTEMS.md & STAT_FRAMEWORK.md",
+  "weaponFamilies": ["Greatsword","Longsword","Shortsword","Rapier","Katana","Scimitar","Axe","Greataxe","Mace","Warhammer","Spear","Polearm","Dagger","Fist","Scythe","Bow","Crossbow","Gun","Throwing","Staff","Wand","Tome","Catalyst"],
+  "relicWeapons": [
+    { "id": "dawn-oath", "name": "Dawn Oath", "family": "Longsword", "slot": "weapon", "rarity": "Legendary", "unlockFloor": 20, "power": 42, "affixes": ["Keen", "Luminance"], "description": "Forged for the Vanguard captains of the first Fortress ascent." },
+    { "id": "storm-requiem", "name": "Storm Requiem", "family": "Katana", "slot": "weapon", "rarity": "Legendary", "unlockFloor": 40, "power": 64, "affixes": ["Of the Tempest", "Quicksilver"], "description": "Sings with thunder whenever lightning arcs across the blade." },
+    { "id": "worldroot-edge", "name": "Worldroot Edge", "family": "Greatsword", "slot": "weapon", "rarity": "Legendary", "unlockFloor": 60, "power": 88, "affixes": ["Verdant Leech", "Armor Piercing"], "description": "Carved from fossilized living timber bound in star-iron." },
+    { "id": "nightglass", "name": "Nightglass", "family": "Dagger", "slot": "weapon", "rarity": "Mythic", "unlockFloor": 80, "power": 115, "affixes": ["Shadowfang", "Executioner"], "description": "A translucent obsidian edge that leaves no reflection in starlight." },
+    { "id": "crown-of-dawn", "name": "Crown of Dawn", "family": "Circlet / Relic", "slot": "head", "rarity": "Mythic", "unlockFloor": 100, "power": 140, "defense": 95, "affixes": ["Sovereign Bastion", "Astral Clarity"], "description": "Awarded to conquerors of Floor 100 of the Floating Fortress." }
+  ],
+  "affixes": [
+    { "id": "keen", "name": "Keen", "slotGroup": "weapon", "bonus": "+6% Critical Chance" },
+    { "id": "of_the_tempest", "name": "of the Tempest", "slotGroup": "weapon", "bonus": "+12% Attack Speed & Lightning Proc" },
+    { "id": "brutal", "name": "Brutal", "slotGroup": "weapon", "bonus": "+18% Critical Strike Damage" },
+    { "id": "siphoning", "name": "Siphoning", "slotGroup": "weapon", "bonus": "+4% Life Steal on Hit" },
+    { "id": "bastion", "name": "of the Bastion", "slotGroup": "armor", "bonus": "+180 Armor & +4% Block Chance" },
+    { "id": "warded", "name": "Warded", "slotGroup": "armor", "bonus": "+140 Magic Resist & +5% Control Resist" },
+    { "id": "vital", "name": "Vital", "slotGroup": "armor", "bonus": "+350 Maximum HP" },
+    { "id": "swiftstep", "name": "of Swiftstep", "slotGroup": "armor", "bonus": "+8% Dodge Chance & +6% Move Speed" },
+    { "id": "chronos", "name": "Chronos", "slotGroup": "jewelry", "bonus": "+7% Cooldown Reduction" },
+    { "id": "fortune_favored", "name": "of Fortune", "slotGroup": "jewelry", "bonus": "+10% Magic Find & +3% Crit Chance" }
+  ],
+  "pvePvpItems": [
+    { "id": "ashen_blade", "name": "Ashen Blade", "slot": "weapon", "rarity": "Epic", "level": 60, "pvePower": 1465, "pvpPower": 850, "pveProc": "Ashen Burn (25% chance)", "pvpStat": "+100 PvP Power" },
+    { "id": "stormbringer", "name": "Stormbringer", "slot": "weapon", "rarity": "Legendary", "level": 70, "pvePower": 2120, "pvpPower": 1150, "pveProc": "Chain Shock (15% chance)", "pvpStat": "+130 PvP Power" },
+    { "id": "nightpiercer", "name": "Nightpiercer", "slot": "weapon", "rarity": "Rare", "level": 50, "pvePower": 940, "pvpPower": 590, "pveProc": "Venom Strike (35% chance)", "pvpStat": "+60 PvP Power" },
+    { "id": "worldbreaker", "name": "Worldbreaker", "slot": "weapon", "rarity": "Mythic", "level": 80, "pvePower": 3180, "pvpPower": 0, "pveProc": "Soul Drain (30% chance)", "pvpStat": "PvE Only Relic" },
+    { "id": "flame_chest", "name": "Flame Guard Breastplate", "slot": "chest", "rarity": "Epic", "level": 60, "pvePower": 1450, "pvpPower": 920, "pveProc": "+5% Block Chance", "pvpStat": "+120 Tenacity" }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "catalog_id": "abilities",
+  "schemaVersion": "1.0.0",
+  "rulesProfile": "srd-5.2.1",
+  "source": "MASTER_STATS_FRAMEWORK_INTEGRATION.md & STAT_FRAMEWORK.md",
+  "abilities": [
+    { "id": "strength", "code": "STR", "name": "Strength", "role": "Melee Attack & Physical Force", "defaultBase": 10, "feeds": ["attack", "physical_power", "block_power"] },
+    { "id": "dexterity", "code": "DEX", "name": "Dexterity", "role": "Accuracy, Evasion & Attack Speed", "defaultBase": 10, "feeds": ["attack", "crit_chance", "dodge_chance", "attack_speed"] },
+    { "id": "constitution", "code": "CON", "name": "Constitution", "role": "Maximum HP & Physical Resilience", "defaultBase": 10, "feeds": ["max_hp", "armor", "poise"] },
+    { "id": "intelligence", "code": "INT", "name": "Intelligence", "role": "Spell Power & Arcane Mana Pool", "defaultBase": 10, "feeds": ["spell_power", "max_mp", "cdr"] },
+    { "id": "wisdom", "code": "WIS", "name": "Wisdom", "role": "Healing, Perception & Magic Resist", "defaultBase": 10, "feeds": ["spell_power", "magic_resist", "healing_power"] },
+    { "id": "vitality", "code": "VIT", "name": "Vitality", "role": "Health Scaling & Fortitude", "defaultBase": 10, "feeds": ["max_hp", "armor", "hp_regen"] },
+    { "id": "spirit", "code": "SPI", "name": "Spirit", "role": "Resource Recovery & Ward Resist", "defaultBase": 10, "feeds": ["max_mp", "magic_resist", "mp_regen"] },
+    { "id": "luck", "code": "LCK", "name": "Luck", "role": "Critical Strikes, Loot Find & Procs", "defaultBase": 10, "feeds": ["crit_chance", "loot_find", "proc_chance"] },
+    { "id": "willpower", "code": "WIL", "name": "Willpower", "role": "Crowd-Control Resist & Resolve", "defaultBase": 10, "feeds": ["tenacity", "magic_resist", "control_resist"] },
+    { "id": "charisma", "code": "CHA", "name": "Charisma", "role": "Companion Influence, Trade & Leadership", "defaultBase": 10, "feeds": ["companion_power", "threat", "trade_margin"] }
+  ],
+  "d20Checks": {
+    "abilityModifierFormula": "floor((score - 10) / 2)",
+    "proficiencyByLevelBand": { "1-4": 2, "5-8": 3, "9-12": 4, "13-16": 5, "17-20": 6 }
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "catalog_id": "profiles",
+  "schemaVersion": "1.0.0",
+  "license": "CC-BY-4.0 / MIT-AutoBattle",
+  "attribution": "Includes concepts compatible with the System Reference Document 5.2 (SRD 5.2) by Wizards of the Coast LLC (CC BY 4.0) and original Auto Battle domain rules.",
+  "profiles": [
+    {
+      "id": "srd-5.2.1",
+      "name": "SRD 5.2.1 (2024 Rules Baseline)",
+      "rulesProfile": "srd-5.2.1",
+      "schemaVersion": "1.0.0",
+      "license": "CC-BY-4.0",
+      "default": true,
+      "description": "Default rules profile pairing 5.2.1 core ability/check terminology with Auto Battle 10-attribute ARPG/MMO scaling."
+    },
+    {
+      "id": "srd-5.1",
+      "name": "SRD 5.1 (2014 Legacy Profile)",
+      "rulesProfile": "srd-5.1",
+      "schemaVersion": "1.0.0",
+      "license": "CC-BY-4.0",
+      "default": false,
+      "description": "Legacy fifth-edition SRD compatibility profile used by the browser d20 rule check utility and classic encounters."
+    }
+  ]
+}

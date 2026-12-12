@@ -1,0 +1,430 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#161616"><title>Auto Battle — Browser Edition</title>
+<style>
+:root{color-scheme:dark;--bg:#151515;--panel:#202020;--line:#494949;--text:#e9e4d7;--muted:#b7b1a4;--accent:#d8c58a;--gold:#e9c66a;--green:#93bd88;--red:#d98279}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:14px/1.45 Georgia,"Times New Roman",serif}button,input,select{font:inherit}button,select{background:#333;border:1px solid #666;color:var(--text);padding:7px 10px;cursor:pointer}button:hover{border-color:var(--accent);color:var(--accent)}button:disabled{opacity:.4;cursor:not-allowed}input{background:#111;border:1px solid #666;color:var(--text);padding:8px;width:100%}a{color:var(--accent)}main{max-width:1180px;margin:auto;padding:14px}.mast{border-bottom:3px double #8d815f;text-align:center;padding:8px 0 14px;margin-bottom:14px}.mast h1{font-size:clamp(1.8rem,4vw,2.8rem);margin:0;letter-spacing:2px;font-weight:normal}.mast p{color:var(--muted);margin:4px 0}.layout{display:grid;grid-template-columns:minmax(0,1fr) 250px;grid-template-areas:"content navigation";gap:14px;align-items:start}.layout>.menu{grid-area:navigation;position:sticky;top:12px;max-height:calc(100vh - 24px);overflow:auto}.layout>.maincol{grid-area:content;min-width:0}.shelltop{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;background:#202020;border:1px solid var(--line);padding:9px 12px;margin-bottom:12px}.navgroup{border:1px solid #3e3e3e;padding:5px;margin:5px 0}.navgroup summary{cursor:pointer;color:var(--accent);padding:5px}.navgroup .nav button{font-size:.9rem}.shellfoot{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;border-top:1px solid var(--line);margin-top:12px;padding:12px 4px;color:var(--muted);font-size:.8rem}.accountbox{display:flex;gap:8px;align-items:center}.logout{width:100%;margin-top:8px}.box{background:var(--panel);border:1px solid var(--line);padding:13px;min-width:0}.menu h2,.box h2{font-size:1.1rem;font-weight:normal;color:var(--accent);border-bottom:1px solid var(--line);padding-bottom:7px;margin:0 0 10px}.nav{display:grid;gap:5px}.nav button{text-align:left;background:#292929}.nav button.active{background:#514a38;color:#fff1bd;border-color:var(--accent)}.small{font-size:.88rem;color:var(--muted)}.badge{display:inline-block;border:1px solid #777;padding:2px 7px;color:var(--accent)}.maincol{display:grid;gap:12px}.topstats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.metric{background:#141414;border:1px solid #393939;padding:9px}.metric strong{display:block;font-size:1.12rem;font-weight:normal}.bar{height:8px;background:#454545;margin-top:5px}.fill{height:100%;background:var(--green);width:0}.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.split{display:grid;grid-template-columns:1fr 1fr;gap:12px}.content-list{display:grid;gap:7px}.item{border:1px solid #414141;padding:9px;display:flex;justify-content:space-between;align-items:center;gap:10px}.item p{margin:2px 0}.log{height:185px;overflow:auto;display:flex;flex-direction:column-reverse;gap:5px}.entry{padding:4px 0;border-bottom:1px dotted #494949;color:#d0cabb}.gold{color:var(--gold)}.green{color:var(--green)}.danger{color:var(--red)}.page[hidden],#game[hidden],#create[hidden]{display:none}.foot{text-align:center;color:var(--muted);font-size:.85rem;padding:18px}.hint{padding:9px;background:#171717;border-left:3px solid #8d815f;color:var(--muted)}@media(max-width:720px){.layout{grid-template-columns:1fr;grid-template-areas:"navigation" "content"}.layout>.menu{position:static;max-height:none;overflow:visible}.nav{grid-template-columns:repeat(3,minmax(0,1fr))}.nav button{text-align:center;padding:7px 3px}.topstats{grid-template-columns:repeat(2,minmax(0,1fr))}.split{grid-template-columns:1fr}}@media(max-width:380px){main{padding:7px}.nav{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* Cinematic Auto Battle title screen */
+#title-screen{position:fixed;inset:0;z-index:2000;display:grid;place-items:center;overflow:hidden;background:radial-gradient(ellipse at 50% 40%,#55412b 0%,#211d1a 42%,#090b0d 100%);color:#e8dfc7;font-family:Georgia,"Times New Roman",serif}
+#title-screen[hidden]{display:none!important}
+.title-vista,.title-shade{position:absolute;inset:0;pointer-events:none}.title-vista{overflow:hidden;background:radial-gradient(ellipse at 72% 17%,#d6b87938 0 4%,transparent 26%),linear-gradient(180deg,#171a1b 0%,#55483a 42%,#161718 78%,#090a0b 100%)}
+.title-sun{position:absolute;width:min(46vw,520px);aspect-ratio:1;border-radius:50%;right:12%;top:2%;background:radial-gradient(circle,#e4c98b88 0%,#c5a56b33 42%,transparent 70%);filter:blur(5px)}
+.title-ridge{position:absolute;inset:38% -5% -10%;background:linear-gradient(150deg,#4b463b,#171a19 52%,#080a0b);clip-path:polygon(0 40%,12% 26%,21% 34%,34% 12%,45% 31%,59% 8%,70% 27%,83% 16%,100% 37%,100% 100%,0 100%)}
+.title-castle{position:absolute;right:16%;bottom:22%;width:min(34vw,410px);height:43%;opacity:.88;background:linear-gradient(#111313,#090a0b);clip-path:polygon(0 100%,0 58%,9% 58%,9% 43%,16% 43%,16% 27%,21% 27%,21% 43%,29% 43%,29% 17%,34% 0,39% 17%,39% 43%,48% 43%,48% 31%,54% 31%,54% 43%,63% 43%,63% 24%,68% 24%,68% 43%,78% 43%,78% 57%,88% 57%,88% 43%,94% 43%,94% 100%)}
+.title-knight{position:absolute;left:13%;bottom:8%;width:clamp(100px,16vw,210px);height:47%;background:linear-gradient(100deg,#080a0b,#25221d 48%,#090b0c);clip-path:polygon(48% 0,61% 8%,57% 23%,72% 31%,80% 59%,100% 100%,0 100%,19% 60%,29% 32%,40% 24%,35% 9%);filter:drop-shadow(0 0 18px #000)}
+.title-shade{background:linear-gradient(90deg,#050607b8,transparent 60%),linear-gradient(0deg,#050607 0%,#080a0b55 28%,transparent 75%),radial-gradient(ellipse at center,transparent 25%,#030405b8 100%)}
+.title-content{position:relative;z-index:2;width:min(92vw,540px);margin-left:clamp(0px,24vw,300px);text-align:center;padding:26px 18px;text-shadow:0 2px 10px #000}
+.title-eyebrow,.title-version{font-size:.68rem;letter-spacing:.34em;color:#c3a96f}.title-content h1{font-size:clamp(2.7rem,7.5vw,5.5rem);line-height:.95;font-weight:normal;letter-spacing:.1em;margin:12px 0 8px;color:#e9dfc8;text-shadow:0 3px 0 #3b2e1d,0 0 28px #d2ad6a55}.title-content h1 span{display:block;color:#c9a86d}.title-subtitle{font-size:.72rem;letter-spacing:.24em;color:#c8b994;margin:13px 0 20px}.title-rule{display:flex;align-items:center;justify-content:center;gap:12px;color:#c7a66a;margin:0 auto 20px;width:70%}.title-rule i{height:1px;flex:1;background:linear-gradient(90deg,transparent,#b99a62)}.title-rule i:last-child{transform:scaleX(-1)}
+.title-menu{display:grid;gap:5px;width:min(100%,300px);margin:auto}.title-menu button,.title-options button{border:1px solid transparent;background:linear-gradient(90deg,transparent,#171613a8,transparent);color:#cfc5ae;padding:10px 16px;font-size:1rem;letter-spacing:.08em;text-align:center;transition:color .18s,border-color .18s,background .18s}.title-menu button:hover,.title-menu button:focus-visible{color:#f4d89a;border-color:#a88a55;background:linear-gradient(90deg,transparent,#51432c99,transparent);outline:none}.title-menu button:disabled{opacity:.35;cursor:not-allowed}.title-api-link{display:block;color:#c7a66a;text-decoration:none;font-size:.78rem;letter-spacing:.13em;padding:7px}.title-api-link:hover{color:#f4d89a;text-decoration:underline}.api-shortcut{color:var(--accent);border:1px solid #5b513d;padding:6px 9px;text-decoration:none;font-size:.8rem}.api-shortcut:hover{border-color:var(--gold);color:var(--gold)}.title-status{font-size:.76rem;color:#b6aa92;margin:20px 0 7px}.title-version{font-size:.58rem;letter-spacing:.22em;color:#8d8068}
+.title-options{position:absolute;inset:0;z-index:4;display:grid;place-items:center;background:#050607c9;padding:20px}.title-options[hidden]{display:none!important}.title-options-card{width:min(92vw,390px);padding:24px;background:#171614;border:1px solid #9b8050;box-shadow:0 15px 60px #000}.title-options-card h2{font-weight:normal;color:#d6b77b;letter-spacing:.12em}.title-options-card p{font-size:.82rem;color:#bdb29d}.title-toggle{display:flex;align-items:center;gap:10px;margin:20px 0}.title-toggle input{width:auto;accent-color:#b99a62}
+body.title-reduced-motion .title-sun{filter:none}body.title-reduced-motion .title-menu button{transition:none}
+@media(max-width:650px){.title-content{margin:0 auto;padding:20px 12px}.title-knight{left:-2%;height:35%;opacity:.65}.title-castle{right:-7%;width:55%;bottom:16%;opacity:.65}.title-content h1{font-size:clamp(2.6rem,13vw,4.2rem)}.title-menu{width:min(88%,290px)}.title-menu button{padding:9px}}
+@media(prefers-reduced-motion:reduce){.title-menu button{transition:none}}
+
+.credits-card{text-align:center;max-height:84vh;overflow:auto}.credits-card h2{margin:8px 0 4px}.credits-card h3{font-size:1.6rem;font-weight:normal;color:#e5d5b2;letter-spacing:.12em;margin:5px 0}.credits-card p{line-height:1.55}.credits-role{font-size:.64rem!important;letter-spacing:.2em;color:#b99a62!important;margin:20px 0 4px}.credits-divider{color:#c9a66b;margin:10px}.credits-links{display:flex;flex-wrap:wrap;justify-content:center;gap:14px;margin:18px 0}.credits-links a{color:#d9bd84;text-decoration:underline;text-underline-offset:3px;font-size:.82rem}.credits-thanks{font-family:Georgia,serif;font-style:italic;color:#d7c29c!important;margin:20px 0}
+</style>
+<link rel="stylesheet" href="gui-system.css">
+</head>
+<body><main>
+<section id="title-screen" aria-label="Auto Battle title screen">
+  <div class="title-vista" aria-hidden="true"><div class="title-sun"></div><div class="title-ridge"></div><div class="title-castle"></div><div class="title-knight"></div></div>
+  <div class="title-shade"></div>
+  <div class="title-content">
+    <div class="title-eyebrow">ARKANSASIO PRESENTS</div>
+    <h1>AUTO <span>BATTLE</span></h1>
+    <p class="title-subtitle">CHRONICLES OF THE SHATTERED REALM</p>
+    <div class="title-rule"><i></i><span>✦</span><i></i></div>
+    <nav class="title-menu" aria-label="Main menu">
+      <button type="button" id="titleContinue">Continue</button>
+      <button type="button" id="titleNew">New Game</button>
+      <button type="button" id="titleLoad">Load Game</button>
+      <button type="button" id="titleSettings">Settings</button>
+      <button type="button" id="titleCredits">Credits</button>
+      <button type="button" id="titleExit">Exit Game</button>
+      <a href="api.html" class="title-api-link">Developer API Console</a>
+    </nav>
+    <p class="title-status" id="titleStatus">A single-player browser adventure · Local save</p>
+    <p class="title-version">AUTO BATTLE · BROWSER EDITION</p>
+  </div>
+  <div class="title-options" id="title-options" hidden role="dialog" aria-modal="true" aria-labelledby="titleOptionsHeading">
+    <div class="title-options-card"><h2 id="titleOptionsHeading">Game Settings</h2>
+      <label class="title-toggle"><input id="titleReducedMotion" type="checkbox"> Reduce title-screen motion</label>
+      <p>Character saves are stored locally in this browser. Online accounts and cloud saves are not connected.</p>
+      <button type="button" id="titleOptionsClose">Return</button>
+    </div>
+  <div class="title-options" id="title-credits" hidden role="dialog" aria-modal="true" aria-labelledby="creditsHeading">
+    <div class="title-options-card credits-card">
+      <p class="title-eyebrow">THE HANDS BEHIND THE ADVENTURE</p>
+      <h2 id="creditsHeading">Developer Credits</h2>
+      <div class="credits-divider">✦</div>
+      <p class="credits-role">DEVELOPMENT &amp; PROJECT DIRECTION</p>
+      <h3>ArkansasIo</h3>
+      <p>Creator and project maintainer of Auto Battle.</p>
+      <p class="credits-role">GAME &amp; WEB IMPLEMENTATION</p>
+      <p>Auto Battle browser experience, game systems, interface and project documentation.</p>
+      <p class="credits-role">ACKNOWLEDGEMENTS</p>
+      <p>This repository includes inherited Progress Quest code and open-source components. Their original authors retain their respective rights and licenses. Third-party libraries and assets remain credited under their own license terms.</p>
+      <div class="credits-links"><a href="../LICENSE.md">Upstream license</a><a href="../LICENSE-AUTOBATTLE.md">Auto Battle license</a><a href="../CONTRIBUTING.md">Contributing</a></div>
+      <p class="credits-thanks">Thank you for playing.</p>
+      <button type="button" id="titleCreditsClose">Return</button>
+    </div>
+  </div>
+  </div>
+</section>
+
+<header class="mast" id="game-mast" hidden><h1>AUTO BATTLE</h1><p>Chronicles of the Shattered Realm · Browser Edition</p></header>
+<section id="login" class="box" hidden><h2>Account Sign-in</h2><p class="hint">Static browser preview only: this screen does not authenticate credentials or connect to a server.</p><div class="row"><button id="continueLocal">Continue to Character Creation</button><button id="backLogin">Back</button></div></section>
+<section id="create" class="box" hidden>
+<h2>Character Creation · New Adventurer</h2><p>Choose your starting identity before entering the open world. Progress is saved locally in this browser.</p>
+<label for="hero">Character name</label><input id="hero" maxlength="24" value="Adventurer">
+<div class="split"><div><label for="race">Race</label><select id="race"><option>Human</option><option>Elf</option><option>Dwarf</option><option>Halfling</option><option>Orc</option></select></div><div><label for="klass">Class</label><select id="klass"><option>Fighter</option><option>Wizard</option><option>Rogue</option><option>Cleric</option><option>Ranger</option></select></div></div>
+<div class="row" style="margin-top:12px"><button id="createBtn" class="ab-btn-primary">Begin Adventure</button><button id="loadBtn">Load Browser Save</button></div><p class="small">This browser edition stores its own save locally. It does not overwrite or connect to the Python CLI save file.</p>
+</section>
+<section id="game" hidden>
+<header class="shelltop" aria-label="Adventure status bar">
+  <div class="top-left">
+    <button type="button" id="navCollapseBtn" class="top-nav-toggle" aria-label="Toggle navigation" aria-expanded="true" title="Toggle navigation">☰</button>
+    <div class="top-brand-wrap">
+      <strong class="top-brand">AUTO BATTLE</strong>
+      <small id="instanceLabel">Local / Single Player</small>
+    </div>
+    <div class="top-hero-pill">
+      <strong id="heroName">—</strong>
+      <span class="small" id="heroType">—</span>
+      <span class="badge" id="state">Level 1</span>
+    </div>
+  </div>
+  <div class="top-meters">
+    <div class="top-meter">
+      <div class="top-meter-head"><span>HP</span><strong id="hp">—</strong></div>
+      <div class="bar"><div class="fill" id="hpbar"></div></div>
+    </div>
+    <div class="top-meter">
+      <div class="top-meter-head"><span>XP</span><strong id="xp">—</strong></div>
+      <div class="bar"><div class="fill" id="xpbar"></div></div>
+    </div>
+    <div class="top-gold">
+      <span>Gold</span>
+      <strong class="gold" id="gold">0</strong>
+      <small class="small" id="power">Power 1</small>
+    </div>
+  </div>
+  <div class="accountbox">
+    <span id="accountLabel" class="small">Account: Local profile</span>
+    <a href="api.html" class="api-shortcut">API Console ↗</a>
+    <button id="accountBtn" type="button">Account</button>
+  </div>
+</header>
+<div class="ab-nav-backdrop" id="navDrawerBackdrop" hidden></div>
+<div class="layout" id="gameLayout">
+<aside class="box menu" id="leftNavDrawer" aria-label="Game navigation">
+  <div class="ab-nav-head">
+    <div class="ab-nav-brand"><span>AUTO BATTLE</span><small>ADVENTURER CONSOLE</small></div>
+    <button type="button" id="navDrawerClose" class="ab-nav-close" aria-label="Close navigation">✕</button>
+  </div>
+  <div class="ab-nav-tools">
+    <input id="abNavSearch" type="search" placeholder="Find a page..." aria-label="Find a menu page">
+    <button type="button" id="abExpandNav">Expand</button>
+  </div>
+  <div class="ab-nav-scroll">
+    <div id="nav">
+      <div class="navgroup navgroup-home">
+        <div class="navgroup-head"><span>Home &amp; Status</span><span class="nav-count" aria-label="2 pages">2</span></div>
+        <div class="nav"><button data-page="overview" class="active" aria-current="page">Overview dashboard</button><button data-page="hero">Hero management</button></div>
+      </div>
+    </div>
+  </div>
+  <div class="ab-nav-footer">
+    <div class="ab-nav-status-row"><span class="small">Status</span><strong id="sideStatus">Idle</strong></div>
+    <div class="ab-nav-actions">
+      <button id="saveBtn" class="ab-btn-primary">Save Character</button>
+      <button id="newBtn">New Hero</button>
+      <button id="logoutBtn" class="logout">Log Out Character</button>
+    </div>
+  </div>
+</aside>
+<div class="maincol">
+<section class="box ab-page-banner"><div class="row" style="justify-content:space-between"><div><h2 id="pageTitle">Overview</h2><div class="small" id="pageDesc">Your hero's current adventure.</div></div><span class="small" id="clockLabel">Browser session</span></div></section>
+<section class="box page" id="page-overview"><h2>Automatic Adventure</h2><div class="split"><div><div class="badge" id="battleState">Autobattle running</div><h3 id="zone" style="font-weight:normal">The Greenway</h3><p id="encounter">Your journey is beginning.</p><div class="row"><button id="toggleAuto">Pause Autobattle</button><button id="fightBtn" class="ab-btn-primary">Fight Now</button><button id="restBtn">Rest</button></div></div><div><div class="metric">Monsters defeated<strong id="kills">0</strong></div><div class="metric" style="margin-top:7px">Active quest<strong id="activeQuest">First Steps</strong></div><p class="small">Combat runs automatically while enabled. You manage the hero through the menu.</p></div></div></section>
+<section class="box page" id="page-hero" hidden></section>
+<section class="box page" id="page-character" hidden><h2>Character & Attributes</h2><div class="topstats" id="attributes"></div><p class="hint">Level-ups increase your core attributes. Equipment contributes to derived combat stats.</p><div class="row"><label for="subclass">Subclass</label><select id="subclass"></select><button id="applySubclass" class="ab-btn-primary">Apply Subclass</button></div><div id="derived" class="content-list" style="margin-top:10px"></div></section>
+<section class="box page" id="page-inventory" hidden><h2>Inventory</h2><p class="small">Loot, crafting materials, and equipment collected during the adventure.</p><div id="inventory" class="content-list"></div></section>
+<section class="box page" id="page-equipment" hidden><h2>Equipment</h2><div id="equipment" class="content-list"></div></section>
+<section class="box page" id="page-skills" hidden><h2>Skills & Talents</h2><p class="small">Spend talent points to improve the combat style. Active skills are used automatically in battle.</p><div id="skills" class="content-list"></div></section>
+<section class="box page" id="page-world" hidden><h2>World & Zones</h2><p class="small">Unlock new regions by defeating monsters. Select an unlocked zone to adventure there.</p><div id="world" class="content-list"></div></section>
+<section class="box page" id="page-quests" hidden><h2>Quests & Achievements</h2><div id="quests" class="content-list"></div></section>
+<section class="box page" id="page-crafting" hidden><h2>Crafting Workshop</h2><p class="small">Combine collected materials into gear. Crafting costs are shown on each recipe.</p><div id="crafting" class="content-list"></div></section>
+
+<section class="box page" id="page-dungeons" hidden><h2>Dungeons & Delves</h2><p class="hint">Solo encounter prototypes run locally. Group matchmaking and server-authoritative rewards are not available on this static site yet.</p><div id="dungeons" class="content-list"></div></section>
+<section class="box page" id="page-trials" hidden><h2>Trials & Challenges</h2><p class="small">Timed, skill-check and boss challenge prototypes for solo play.</p><div id="trials" class="content-list"></div></section>
+<section class="box page" id="page-raids" hidden><h2>Raids</h2><p class="hint">Raid encounter designs are previewed here; live multiplayer raid sessions require a backend server.</p><div id="raids" class="content-list"></div></section>
+<section class="box page" id="page-story" hidden><h2>Story Campaign · The Shattered Accord</h2><p class="small">Original campaign outline and chapter objectives.</p><div id="story" class="content-list"></div></section>
+<section class="box page" id="page-social" hidden><h2>Party, Guilds & Alliances</h2><p class="hint">Local UI prototype only. No real accounts, chat, guild membership, or multiplayer persistence are connected.</p><div id="social" class="content-list"></div></section>
+<section class="box page" id="page-pvp" hidden><h2>PvP Arena</h2><p class="hint">PvP is a local practice simulation; ranked matches and player-versus-player networking are not implemented.</p><div id="pvp" class="content-list"></div></section>
+<section class="box page" id="page-collections" hidden><h2>Achievements & Collections</h2><div id="collections" class="content-list"></div></section>
+<section class="box page" id="page-account" hidden><h2>Account & Character Profile</h2><div id="accountPanel" class="content-list"></div><p class="hint">The profile is stored only in this browser. Secure login, cloud saves and account linking require a server.</p></section>
+<section class="box page" id="page-help" hidden><h2>Help, Build & Project Information</h2><div id="helpPanel" class="content-list"></div></section>
+<section class="box page" id="page-settings" hidden><h2>Settings & Save Data</h2><div class="row"><label for="speed">Autobattle speed</label><select id="speed"><option value="5000">Relaxed</option><option value="3000" selected>Normal</option><option value="1500">Fast</option></select><label for="priority">Combat priority</label><select id="priority"><option value="balanced">Balanced</option><option value="power">Power first</option><option value="survival">Survival first</option></select></div><div class="row" style="margin-top:12px"><button id="saveSettings" class="ab-btn-primary">Apply Settings</button><button id="exportBtn">Export Save JSON</button><button id="importBtn">Import Save JSON</button><input id="importFile" type="file" accept="application/json" hidden></div><p class="hint">Saves stay in this browser's local storage. The static GitHub Pages site has no server account or shared database.</p></section>
+<section class="box page" id="page-gui-workspace" hidden><div class="gui-workspace"><div class="gui-page-head"><div><div class="small" id="guiBreadcrumb">GUI Workspace</div><h2 id="guiModuleTitle">Character</h2><h3 id="guiPageTitle">Character Profile</h3><p class="small" id="guiPageDesc">Multi-level interface workspace.</p></div><div class="row"><span class="badge">GUI API 1.2</span><button type="button" data-gui-action="save-game" class="ab-btn-primary">Save Character</button><button type="button" data-gui-action="export">Export GUI Settings</button></div></div><div class="gui-subnav" id="guiSubnav" aria-label="Module subpages"></div><div class="gui-workspace-body"><section class="gui-page-intro"><p class="gui-lead" id="guiPageLead">Explore the game design and systems.</p><p class="small" id="guiPagePurpose"></p></section><div class="gui-detail-grid" id="guiPageDetails"></div><div class="gui-kpi"><div>Modules<strong>11</strong></div><div>Subpages<strong>66</strong></div><div>Panels<strong>260+</strong></div></div><div class="gui-section-label">DETAILS · INFORMATION · DESIGN PANELS</div><div class="gui-grid" id="guiPanelGrid"></div></div></div></section>
+<details class="box ab-log-dock" id="adventureLogDock" open><summary class="ab-log-summary"><span>Adventure Log</span><span class="ab-log-preview small" id="logLatest">Ready for adventure</span></summary><div class="log" id="log" aria-live="polite"></div></details>
+</div></div>
+<nav class="ab-mobile-bar" id="mobileQuickNav" aria-label="Quick navigation">
+  <button type="button" data-quick-page="overview" class="active"><span>⚔</span><small>Battle</small></button>
+  <button type="button" data-quick-page="hero"><span>🛡</span><small>Hero</small></button>
+  <button type="button" data-quick-gui="inventory:bags"><span>🎒</span><small>Pack</small></button>
+  <button type="button" data-quick-gui="character:skills"><span>✦</span><small>Skills</small></button>
+  <button type="button" data-quick-gui="world:map"><span>🗺</span><small>World</small></button>
+  <button type="button" data-quick-gui="quests:journal"><span>📜</span><small>Quests</small></button>
+  <button type="button" data-quick-menu="toggle"><span>☰</span><small>Menu</small></button>
+</nav>
+<footer class="shellfoot"><span id="buildInfo">Build 0.2.0 · PQWEB-2026.10.28-01</span><span>PQ-CLI Browser RPG/MMORPG · Developer: ArkansasIo</span><span>Static Web Preview · Local save</span><span><a href="https://github.com/ArkansasIo/pq-cli">Repository</a> · <a href="https://github.com/ArkansasIo/pq-cli#readme">Documentation</a></span></footer></section>
+
+</main>
+<script src="rpg-framework.js"></script>
+<script>
+const $=id=>document.getElementById(id);
+const titleScreen=$("title-screen"), titleStatus=$("titleStatus");
+const hasBrowserSave=()=>{try{return Boolean(localStorage.getItem("pqcli-web-save"))}catch{return false}};
+function showCharacterCreation(){titleScreen.hidden=true;$("game-mast").hidden=false;$("create").hidden=false;$("login").hidden=true}
+function returnToTitle(){clearInterval(timer);s=null;$("game").hidden=true;$("create").hidden=true;$("login").hidden=true;$("game-mast").hidden=true;titleScreen.hidden=false;titleStatus.textContent=hasBrowserSave()?"Local save detected · Continue your adventure":"A single-player browser adventure · Local save"}
+$("titleNew").onclick=showCharacterCreation;
+$("titleContinue").onclick=()=>{if(hasBrowserSave())begin(true);else{titleStatus.textContent="No local save found · Begin a new adventure";showCharacterCreation()}};
+$("titleLoad").onclick=()=>{if(hasBrowserSave())begin(true);else{titleStatus.textContent="No browser save found · Create a character first";showCharacterCreation()}};
+$("titleSettings").onclick=()=>{$("title-options").hidden=false};
+$("titleCredits").onclick=()=>{$("title-credits").hidden=false;$("titleCreditsClose").focus()};
+$("titleCreditsClose").onclick=()=>{$("title-credits").hidden=true;$("titleCredits").focus()};
+
+$("titleOptionsClose").onclick=()=>{$("title-options").hidden=true};
+$("titleReducedMotion").onchange=e=>document.body.classList.toggle("title-reduced-motion",e.target.checked);
+$("titleExit").onclick=()=>{titleStatus.textContent="You can close this tab to leave Auto Battle."};
+if(hasBrowserSave())titleStatus.textContent="Local save detected · Continue your adventure";
+
+const zones=[{name:"The Greenway",need:0,desc:"gentle breezes"},{name:"Mosswood Forest",need:4,desc:"moss and rain"},{name:"Forgotten Ruins",need:10,desc:"ancient dust"},{name:"Whispering Caverns",need:18,desc:"cold underground winds"},{name:"Ashen Highlands",need:30,desc:"sharp ash"},{name:"Dragon's Reach",need:45,desc:"distant fire"}];
+const monsters=[["Slime",7,8,4],["Wild Boar",11,12,6],["Goblin Scout",15,17,9],["Cave Spider",19,23,12],["Skeleton Warrior",24,30,16],["Orc Raider",30,38,22],["Young Drake",39,50,30],["Elder Wyrm",55,68,42]];
+const gearNames=["Worn Blade","Oak Charm","Scout Boots","Iron Ring","Runed Staff","Knight's Cuirass","Moonlit Bow","Ember Crown"];
+const recipes=[{name:"Iron Blade",slot:"weapon",cost:{iron:3,herb:1},power:4},{name:"Warden's Charm",slot:"accessory",cost:{crystal:2,herb:2},power:5},{name:"Runed Armour",slot:"chest",cost:{iron:4,crystal:2},power:8}];
+let s=null,timer=null,auto=true,currentPage="overview",heroInvFilter="all",heroSlotFilter="",heroSearchText="",heroInspectId=null;
+const BUILD={name:"PQ-CLI Browser RPG/MMORPG",id:"PQWEB-2026.10.28-01",version:"0.2.0",channel:"Static Web Preview",developer:"ArkansasIo"};
+const starterItems=[
+ {id:"starter-sword",name:"Wayfarer's Tempered Blade",type:"Weapon",slot:"weapon",rarity:"Uncommon",itemLevel:2,power:5,description:"A balanced steel blade etched with traveler runes."},
+ {id:"starter-jerkin",name:"Scout's Azure Jerkin",type:"Armor",slot:"chest",rarity:"Rare",itemLevel:4,power:3,defense:4,description:"Light enchanted leather reinforced for frontier delves."},
+ {id:"starter-ring",name:"Aelorian Ember Ring",type:"Accessory",slot:"accessory",rarity:"Epic",itemLevel:6,power:7,description:"A warm runed band humming with latent ember strength."},
+ {id:"starter-tonic",name:"Vitality Elixir",type:"Consumable",slot:"consumable",rarity:"Uncommon",itemLevel:1,power:30,description:"Restores 30 HP instantly during combat."}
+];
+const defaults={name:"Adventurer",race:"Human",klass:"Fighter",subclass:"Vanguard",level:1,xp:0,hp:32,gold:25,kills:0,zone:0,items:cloneStaticStarter(),equipped:"starter-sword",equipmentSlots:{weapon:"starter-sword",chest:"starter-jerkin"},materials:{iron:2,herb:2,crystal:0},statPoints:5,talentPoints:1,skills:{strike:0,guard:0,fortune:0},stats:{strength:10,dexterity:10,constitution:10,intelligence:10,wisdom:10,vitality:10,spirit:10,luck:10,willpower:10,charisma:10},completed:[],questClaims:[],story:{chapter:0,objectives:[],choices:[]},settings:{speed:3000,priority:"balanced"}};
+function cloneStaticStarter(){return JSON.parse(JSON.stringify(starterItems))}
+function clone(o){return JSON.parse(JSON.stringify(o))}
+function escHtml(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function log(msg){let e=document.createElement("div");e.className="entry";e.textContent=new Date().toLocaleTimeString()+" — "+msg;$("log").prepend(e);while($("log").children.length>80)$("log").lastChild.remove();if($("logLatest"))$("logLatest").textContent=msg}
+function bonus(type){let ids=Object.values(s.equipmentSlots||{});if(!ids.length&&s.equipped)ids=[s.equipped];return s.items.filter(it=>ids.includes(it.id)).reduce((n,it)=>n+(type==="power"?(it.power||0):type==="hp"?Math.floor((it.power||0)/2):type==="armor"?(it.defense||0):0),0)}
+function combatStats(){let b={attack:bonus("power"),maxHp:bonus("hp"),armor:bonus("armor")};if(s.race==="Dwarf")b.maxHp=(b.maxHp||0)+8;if(s.klass==="Fighter")b.attack=(b.attack||0)+3;b.attack=(b.attack||0)+s.skills.strike*2+(s.subclass==="Berserker"?3:0);b.armor=(b.armor||0)+s.skills.guard;return window.PQMMO?PQMMO.derive(s.stats,b):{maxHp:24+s.level*7+s.stats.constitution*2,attack:3+s.level*2+s.stats.strength,spellPower:s.stats.intelligence*2+s.stats.wisdom,armor:s.stats.constitution*2+s.stats.vitality,magicResist:s.stats.wisdom+s.stats.spirit,critChance:.02+s.stats.dexterity/500,dodgeChance:.01+s.stats.dexterity/400,maxMp:s.stats.spirit*5+s.stats.intelligence*10,haste:0,lifeSteal:0,blockChance:0}}
+function maxHp(){return combatStats().maxHp+s.level*2}
+function needXp(){return Math.floor(80*Math.pow(s.level,1.55))}
+function attackPower(){return combatStats().attack+s.level*2}
+function zoneIndex(){let n=0;zones.forEach((z,i)=>{if(s.kills>=z.need)n=i});return Math.min(s.zone,n)}
+function selectedZone(){return zones[s.zone]||zones[0]}
+function render(){
+$("state").textContent="Level "+s.level+" · "+selectedZone().name;$("heroName").textContent=s.name;$("heroType").textContent=s.race+" "+s.klass+" · "+s.subclass;
+$("hp").textContent=Math.max(0,Math.floor(s.hp))+" / "+maxHp();$("hpbar").style.width=Math.min(100,s.hp/maxHp()*100)+"%";$("xp").textContent=s.xp+" / "+needXp();$("xpbar").style.width=Math.min(100,s.xp/needXp()*100)+"%";$("gold").textContent=s.gold;$("power").textContent="Power "+attackPower();$("kills").textContent=s.kills;$("zone").textContent=selectedZone().name;$("sideStatus").textContent=(auto?"Autobattle running":"Autobattle paused")+" · "+s.kills+" wins";$("battleState").textContent=auto?"Autobattle running":"Autobattle paused";$("toggleAuto").textContent=auto?"Pause Autobattle":"Resume Autobattle";$("activeQuest").textContent=s.kills<5?"First Steps":s.kills<15?"Seasoned Adventurer":"Slayer of Beasts";
+renderAttributes();renderInventory();renderEquipment();renderHeroWorkspace();renderSkills();renderWorld();renderQuests();renderCrafting();renderActivities();renderStorySocial();renderAccountHelp();window.dispatchEvent(new CustomEvent("autobattle:state",{detail:{...s,maxHp:maxHp()}}));
+}
+window.AutoBattleBridge={
+ getState(){return s?clone(s):null},
+ updateProfile(p){if(!s)return false;if(p.name)s.name=String(p.name);if(p.race)s.race=String(p.race);if(p.className)s.klass=String(p.className);if(p.subclass)s.subclass=String(p.subclass);render();save(true);return true},
+ updateStats(p){if(!s)return false;Object.entries(p).forEach(([k,v])=>{if(k in s.stats&&Number.isFinite(Number(v)))s.stats[k]=Number(v)});render();save(true);return true},
+ addItem(item){if(!s||!item.name)return false;const copy={...item,id:Date.now().toString(36)+Math.random().toString(36).slice(2,6)};s.items.push(copy);log("Added "+copy.name+" to the character inventory.");render();save(true);return copy.id},
+ removeItem(id){if(!s)return false;const index=s.items.findIndex(x=>x.id===id);if(index<0)return false;s.items.splice(index,1);if(s.equipmentSlots)Object.keys(s.equipmentSlots).forEach(slot=>{if(s.equipmentSlots[slot]===id)delete s.equipmentSlots[slot]});if(s.equipped===id)s.equipped=null;render();save(true);return true},
+ equipItem(id){if(!s)return false;const item=s.items.find(x=>x.id===id);if(!item)return false;if(!s.equipmentSlots)s.equipmentSlots={};const slot=item.slot||"weapon";s.equipmentSlots[slot]=item.id;s.equipped=s.equipmentSlots.weapon||null;render();save(true);return true},
+ addReward({xp=0,gold=0,materials=null,note=""}={}){if(!s)return false;if(Number(gold))s.gold=Math.max(0,s.gold+Math.round(Number(gold)));if(Number(xp)>0)s.xp+=Math.round(Number(xp));if(materials&&typeof materials==="object"){if(!s.materials)s.materials={iron:0,herb:0,crystal:0};Object.entries(materials).forEach(([k,v])=>{if(k in s.materials&&Number(v))s.materials[k]=Math.max(0,(s.materials[k]||0)+Math.round(Number(v)))})}levelCheck();checkQuests();if(note)log(note);render();save(true);return true},
+ heal(amount=25){if(!s)return false;s.hp=Math.min(maxHp(),s.hp+Math.max(1,Number(amount)||25));log("Restored health to "+Math.floor(s.hp)+" / "+maxHp()+".");render();save(true);return true},
+ setZone(index){if(!s)return false;const i=Number(index);if(!zones[i]||s.kills<zones[i].need)return false;s.zone=i;log("Travelled to "+zones[i].name+".");render();save(true);return true},
+ setSettings({speed,priority,auto:nextAuto}={}){if(!s)return false;if(Number(speed)>0){s.settings.speed=Number(speed);if($("speed"))$("speed").value=String(s.settings.speed)}if(priority){s.settings.priority=String(priority);if($("priority"))$("priority").value=s.settings.priority}if(typeof nextAuto==="boolean")auto=nextAuto;startTimer();render();save(true);return true},
+ recordLog(msg){if(msg)log(String(msg))}
+};
+function renderAttributes(){let a=s.stats;let labels=window.PQMMO?PQMMO.ATTRIBUTE_LABELS:{strength:"Strength",dexterity:"Dexterity",constitution:"Constitution",intelligence:"Intelligence",wisdom:"Wisdom",vitality:"Vitality",spirit:"Spirit",luck:"Luck",willpower:"Willpower",charisma:"Charisma"};let arr=Object.keys(labels).map(k=>[labels[k],a[k]||10]);$("attributes").innerHTML=arr.map(x=>'<div class="metric">'+x[0]+'<strong>'+x[1]+'</strong></div>').join("");let d=combatStats();$("derived").innerHTML=[["Attack",attackPower()],["Spell power",d.spellPower],["Maximum HP",maxHp()],["Maximum MP",d.maxMp],["Armor",d.armor],["Magic resistance",d.magicResist],["Critical chance",(d.critChance*100).toFixed(1)+"%"],["Dodge chance",(d.dodgeChance*100).toFixed(1)+"%"],["Block chance",(d.blockChance*100).toFixed(1)+"%"],["Haste",d.haste],["Movement speed",d.moveSpeed||1],["Life steal",(d.lifeSteal*100).toFixed(1)+"%"],["Talent points",s.talentPoints]].map(x=>'<div class="item"><span>'+x[0]+'</span><strong>'+x[1]+'</strong></div>').join("");let subMap=Object.assign({Fighter:["Vanguard","Berserker","Sentinel"],Wizard:["Arcanist","Elementalist","Sage"],Rogue:["Assassin","Shadow","Trickster"],Cleric:["Templar","Oracle","Warden"],Ranger:["Beastmaster","Pathfinder","Sharpshooter"]},window.PQMMO?.SUBCLASSES||{});let options=subMap[s.klass]||["Vanguard","Champion","Master"];if(![...$("subclass").options].some(o=>o.value===s.subclass)||[...$("subclass").options].map(o=>o.value).join("|")!==options.join("|"))$("subclass").innerHTML=options.map(x=>'<option>'+x+'</option>').join("");$("subclass").value=options.includes(s.subclass)?s.subclass:options[0];s.subclass=$("subclass").value}
+function itemName(it){const rar=it.rarity||"Common";return it.name+" · "+rar+" · iLvl "+(it.itemLevel||1)+(it.defense?" · Defense "+it.defense:" · Power "+(it.power||0))}
+function rarityClass(it){return "rarity-"+String(it?.rarity||"Common").toLowerCase()}
+function renderInventory(){let out=[];s.items.forEach(it=>{const canEquip=["weapon","head","chest","legs","hands","feet","accessory","offhand"].includes(it.slot);out.push('<div class="item '+rarityClass(it)+'"><div><strong>'+itemName(it)+'</strong><p class="small">'+(it.type||"Equipment")+(it.id===s.equipped?" · Equipped":"")+'</p></div><div class="row">'+(canEquip?'<button data-equip="'+it.id+'">Equip</button>':'')+'<button data-sell="'+it.id+'">Sell</button></div></div>')});Object.entries(s.materials).forEach(([k,v])=>out.push('<div class="item"><span>'+k[0].toUpperCase()+k.slice(1)+' material</span><strong>'+v+'</strong></div>'));$("inventory").innerHTML=out.join("")||'<p class="small">Inventory is empty. Defeat monsters to find loot.</p>'}
+function renderEquipment(){
+if(!s.equipmentSlots)s.equipmentSlots={};
+const slots=["weapon","head","chest","legs","hands","feet","accessory","offhand"];
+const labels={weapon:"Weapon",head:"Head",chest:"Chest",legs:"Legs",hands:"Hands",feet:"Feet",accessory:"Accessory",offhand:"Off-hand"};
+const slotRows=slots.map(slot=>{const id=s.equipmentSlots[slot]||(slot==="weapon"?s.equipped:null);const it=s.items.find(x=>x.id===id);return '<div class="item '+(it?rarityClass(it):'')+'"><div><strong>'+labels[slot]+'</strong><p class="small">'+(it?itemName(it):"Empty slot")+'</p></div>'+(it?'<button data-unequip="'+slot+'">Unequip</button>':'<span class="small">Empty</span>')+'</div>'}).join("");
+const inventory=s.items.filter(it=>slots.includes(it.slot)).map(it=>'<div class="item '+rarityClass(it)+'"><div><strong>'+itemName(it)+'</strong><p class="small">'+(it.slot?labels[it.slot]||it.slot:"General gear")+'</p></div><button data-equip="'+it.id+'">Equip</button></div>').join("");
+$("equipment").innerHTML='<h3>Equipment Slots</h3>'+slotRows+'<h3>Available Gear</h3>'+(inventory||'<p class="small">No equipment collected yet.</p>');
+}
+function renderHeroWorkspace(){
+ const host=$("page-hero");if(!host||!s)return;
+ if(!s.equipmentSlots)s.equipmentSlots={};
+ if(typeof s.statPoints!=="number")s.statPoints=0;
+ const d=combatStats(),statPts=s.statPoints;
+ const eqIds=Object.values(s.equipmentSlots);
+ const slots=[["weapon","Weapon"],["offhand","Off-hand"],["head","Head"],["chest","Chest"],["hands","Hands"],["legs","Legs"],["feet","Feet"],["accessory","Accessory"]];
+ const equipHtml=slots.map(([slot,label])=>{
+  const id=s.equipmentSlots[slot]||(slot==="weapon"?s.equipped:null);
+  const it=s.items.find(x=>x.id===id);
+  const rc=it?rarityClass(it):"rarity-common";
+  const statVal=it?(it.defense?"Def "+it.defense:"Pwr "+(it.power||0)):"Open slot";
+  return '<div class="ab-slot-card '+rc+'"><small>'+escHtml(label)+'</small><strong>'+escHtml(it?it.name:"Empty Slot")+'</strong><div class="ab-slot-card-foot"><span>'+escHtml(statVal)+'</span><div class="row">'+(it?'<button type="button" data-hero-inspect="'+escHtml(it.id)+'">Inspect</button><button type="button" data-unequip="'+escHtml(slot)+'">Unequip</button>':'<button type="button" data-hero-slot-filter="'+escHtml(slot)+'">Filter</button>')+'</div></div></div>';
+ }).join("");
+ const statHints={strength:"Melee Attack Power",dexterity:"Crit & Dodge",constitution:"Max HP & Armor",intelligence:"Spell Power & MP",wisdom:"Spell & Magic Resist",vitality:"Max HP & Defense",spirit:"MP & Resist",luck:"Rare Loot & Crit",willpower:"Resolve & Focus",charisma:"Companion & Trade"};
+ const statHtml=Object.keys(statHints).map(k=>{
+  const label=k[0].toUpperCase()+k.slice(1);
+  return '<div class="ab-stat-row"><div class="ab-stat-row-info"><span>'+escHtml(label)+'</span><small>'+escHtml(statHints[k])+'</small></div><div class="ab-stat-row-ctrl"><strong>'+(s.stats[k]||10)+'</strong><button type="button" data-hero-stat="'+escHtml(k)+'" '+(statPts<1?'disabled':'')+' class="'+(statPts>0?'ab-btn-primary':'')+'">+1</button></div></div>';
+ }).join("");
+ const derivedChips=[["Attack Power",attackPower()],["Spell Power",d.spellPower],["Max HP",maxHp()],["Armor",d.armor],["Magic Resist",d.magicResist],["Crit Chance",(d.critChance*100).toFixed(1)+"%"],["Dodge",(d.dodgeChance*100).toFixed(1)+"%"]].map(x=>'<div class="ab-derived-chip"><span>'+x[0]+'</span><b>'+x[1]+'</b></div>').join("");
+ const equipSlots=["weapon","offhand","head","chest","hands","legs","feet","accessory"];
+ const q=heroSearchText.trim().toLowerCase();
+ const itemsFiltered=s.items.filter(it=>{
+  if(heroSlotFilter&&it.slot!==heroSlotFilter)return false;
+  if(heroInvFilter==="equipment"&&!equipSlots.includes(it.slot))return false;
+  if(heroInvFilter==="consumable"&&it.type!=="Consumable"&&it.slot!=="consumable")return false;
+  if(q&&!String(it.name||"").toLowerCase().includes(q)&&!String(it.rarity||"").toLowerCase().includes(q))return false;
+  return true;
+ });
+ if(!heroInspectId||!s.items.some(x=>x.id===heroInspectId))heroInspectId=s.items[0]?.id||null;
+ const insp=s.items.find(x=>x.id===heroInspectId);
+ let inspectHtml='<div class="ab-empty">Select any inventory item to inspect its rarity tier, stats, and equipment comparison.</div>';
+ if(insp){
+  const curId=insp.slot?s.equipmentSlots[insp.slot]:null;
+  const cur=curId?s.items.find(x=>x.id===curId):null;
+  const isEquipped=eqIds.includes(insp.id);
+  const delta=(Number(insp.power||0)+Number(insp.defense||0))-(cur?(Number(cur.power||0)+Number(cur.defense||0)):0);
+  const deltaTxt=insp.slot&&equipSlots.includes(insp.slot)?(isEquipped?'Currently equipped in '+insp.slot:(cur?((delta>=0?'+':'')+delta+' Power/Def vs '+cur.name):'+'+(Number(insp.power||0)+Number(insp.defense||0))+' vs Empty Slot')):(insp.description||'Utility item');
+  inspectHtml='<div class="ab-inspect-card '+rarityClass(insp)+'"><div class="ab-inv-card-top"><h4>'+escHtml(insp.name)+'</h4><span class="ab-rarity-tag">'+escHtml(insp.rarity||"Common")+'</span></div><div class="small">'+escHtml(insp.type||"Gear")+' · Item Level '+(insp.itemLevel||1)+(insp.slot?' · Slot: '+escHtml(insp.slot):'')+'</div><div class="ab-derived-bar"><div class="ab-derived-chip"><span>Power</span><b>+'+(insp.power||0)+'</b></div><div class="ab-derived-chip"><span>Defense</span><b>+'+(insp.defense||0)+'</b></div><div class="ab-derived-chip"><span>Sell Value</span><b>'+Math.max(1,(insp.power||insp.defense||1)*3)+'g</b></div></div><div class="'+(delta>=0?'ab-inspect-delta-pos':'ab-inspect-delta-neg')+'">'+escHtml(deltaTxt)+'</div><p class="small">'+escHtml(insp.description||"Looted from battle in the Shattered Realm.")+'</p><div class="ab-inv-card-actions">'+(equipSlots.includes(insp.slot)?(isEquipped?'<button type="button" data-unequip="'+escHtml(insp.slot)+'">Unequip</button>':'<button type="button" data-equip="'+escHtml(insp.id)+'" class="ab-btn-primary">Equip Gear</button>'):'')+(insp.type==="Consumable"||insp.slot==="consumable"?'<button type="button" data-hero-use="'+escHtml(insp.id)+'" class="ab-btn-primary">Use Item</button>':'')+'<button type="button" data-sell="'+escHtml(insp.id)+'">Sell Item</button></div></div>';
+ }
+ const matEntries=Object.entries(s.materials||{}).filter(([k])=>!heroSlotFilter&&(!q||k.toLowerCase().includes(q)||"material".includes(q)));
+ const matCardsHtml=(heroInvFilter==="material")?matEntries.map(([k,v])=>'<article class="ab-inv-card rarity-common"><div class="ab-inv-card-top"><strong>'+escHtml(k[0].toUpperCase()+k.slice(1))+'</strong><span class="ab-rarity-tag">Material</span></div><div class="ab-inv-card-meta">CRAFTING RESOURCE · QTY '+v+'</div><p class="small" style="margin:0">Used at the Crafting Workshop to forge upgraded gear.</p></article>').join(""):"";
+ const cardsHtml=heroInvFilter==="material"?(matCardsHtml||'<div class="ab-empty">No materials match this search.</div>'):(itemsFiltered.map(it=>{
+  const isEq=eqIds.includes(it.id),rar=it.rarity||"Common";
+  return '<article class="ab-inv-card '+rarityClass(it)+'" data-hero-inspect="'+escHtml(it.id)+'"><div class="ab-inv-card-top"><strong>'+escHtml(it.name)+'</strong><span class="ab-rarity-tag">'+escHtml(rar)+'</span></div><div class="ab-inv-card-meta">'+escHtml((it.slot||it.type||"Item").toUpperCase())+' · iLvl '+(it.itemLevel||1)+' · '+(it.defense?'Def +'+it.defense:'Pwr +'+(it.power||0))+(isEq?' · <b>EQUIPPED</b>':'')+'</div><div class="ab-inv-card-actions"><button type="button" data-hero-inspect="'+escHtml(it.id)+'">Inspect</button>'+(equipSlots.includes(it.slot)?(isEq?'<button type="button" data-unequip="'+escHtml(it.slot)+'">Unequip</button>':'<button type="button" data-equip="'+escHtml(it.id)+'" class="ab-btn-primary">Equip</button>'):'')+(it.type==="Consumable"||it.slot==="consumable"?'<button type="button" data-hero-use="'+escHtml(it.id)+'" class="ab-btn-primary">Use</button>':'')+'<button type="button" data-sell="'+escHtml(it.id)+'">Sell</button></div></article>';
+ }).join("")||'<div class="ab-empty">No items match this filter. Fight monsters or check the Elden Catalog to collect loot!</div>');
+ const matsHtml=(heroInvFilter==="all"&&!heroSlotFilter)?'<div class="ab-derived-bar" style="margin-top:6px">'+Object.entries(s.materials||{}).map(([k,v])=>'<div class="ab-derived-chip"><span>'+escHtml(k.toUpperCase())+' MATERIAL</span><b>'+v+'</b></div>').join("")+'</div>':"";
+ host.innerHTML='<div class="ab-hero-head"><div><h2 style="margin:0;border:0;padding:0">'+escHtml(s.name)+' · Hero Management</h2><span class="small">Level '+s.level+' '+escHtml(s.race)+' '+escHtml(s.klass)+' · '+escHtml(s.subclass)+'</span></div><div class="ab-hero-summary-pills"><div class="ab-hero-stat-pill">Attack <strong>'+attackPower()+'</strong></div><div class="ab-hero-stat-pill">Max HP <strong>'+maxHp()+'</strong></div><div class="ab-hero-stat-pill">Stat Points <strong>'+statPts+'</strong></div><button type="button" data-hero-equip-best class="ab-btn-primary">Equip Best Gear</button></div></div>'+
+ '<div class="ab-hero-grid"><section class="ab-hero-panel"><h3>Equipment Loadout &amp; Paper Doll</h3><div class="ab-hero-paperdoll"><div class="ab-avatar-stage"><div class="ab-avatar"><i class="head"></i><i class="torso"></i><i class="legs"></i><i class="weapon"></i></div><div class="ab-avatar-caption">'+escHtml(s.subclass)+' · Lv '+s.level+'</div></div><div class="ab-hero-slots">'+equipHtml+'</div></div></section>'+
+ '<section class="ab-hero-panel"><div class="row" style="justify-content:space-between"><h3 style="border:0;margin:0;padding:0">Stat Point Allocation</h3><span class="badge">Available Points: '+statPts+'</span></div><div class="ab-stat-allocator">'+statHtml+'</div><div class="ab-derived-bar">'+derivedChips+'</div></section></div>'+
+ '<section class="ab-hero-panel" style="margin-top:12px"><div class="ab-inv-toolbar"><div class="ab-tabs" role="tablist" aria-label="Inventory filter">'+[["all","All Items"],["equipment","Gear"],["consumable","Consumables"],["material","Materials"]].map(([k,lbl])=>'<button type="button" data-hero-filter="'+k+'" class="'+(heroInvFilter===k?'active':'')+'">'+lbl+'</button>').join("")+(heroSlotFilter?'<button type="button" data-hero-slot-filter="">Slot: '+escHtml(heroSlotFilter)+' ✕</button>':'')+'</div><input id="heroInvSearch" type="search" placeholder="Search loot by name or rarity..." value="'+escHtml(heroSearchText)+'" style="max-width:250px"></div>'+
+ '<div class="ab-inv-workspace"><div><div class="ab-inv-grid">'+cardsHtml+'</div>'+matsHtml+'</div><div id="heroInspectWrap">'+inspectHtml+'</div></div></section>';
+ $("heroInvSearch")?.addEventListener("input",e=>{const pos=e.target.selectionStart;heroSearchText=e.target.value;renderHeroWorkspace();const inp=$("heroInvSearch");if(inp){inp.focus();inp.setSelectionRange(pos,pos)}});
+}
+function renderSkills(){let defs=[["strike","Power Strike","Increase attack power by 2 per rank.",2],["guard","Iron Guard","Reduce incoming damage by 1 per rank.",1],["fortune","Fortune","Improve critical chance and material finds.",1]];$("skills").innerHTML=defs.map(d=>'<div class="item"><div><strong>'+d[1]+' · Rank '+s.skills[d[0]]+'</strong><p class="small">'+d[2]+'</p></div><button data-skill="'+d[0]+'" '+(s.talentPoints<1?'disabled':'')+'>Spend 1 point</button></div>').join("")+'<div class="hint">Available talent points: '+s.talentPoints+'</div>'}
+function renderWorld(){$("world").innerHTML=zones.map((z,i)=>{let unlocked=s.kills>=z.need;return '<div class="item"><div><strong>'+z.name+'</strong><p class="small">'+(unlocked?z.desc:"Unlock at "+z.need+" monster defeats")+'</p></div><button data-zone="'+i+'" '+(!unlocked?'disabled':'')+'>'+(s.zone===i?"Current zone":"Travel")+'</button></div>'}).join("")}
+function renderQuests(){
+const defs=[["first_steps","First Steps","Defeat 5 monsters",s.kills,5,25],["explorer","Explorer","Defeat 10 monsters",s.kills,10,50],["veteran","Veteran","Reach level 5",s.level,5,75],["collector","Treasure Hunter","Collect 5 pieces of equipment",s.items.length,5,40],["crafter","Master Crafter","Craft an item",s.completed.includes("craft")?1:0,1,60]];
+if(!s.questClaims)s.questClaims=[];
+$("quests").innerHTML=defs.map(q=>{const done=q[3]>=q[4],claimed=s.questClaims.includes(q[0]);return '<div class="item"><div><strong>'+q[1]+' '+(done?'✓':'')+'</strong><p class="small">'+q[2]+' · '+Math.min(q[3],q[4])+'/'+q[4]+'</p></div><div class="row"><strong class="gold">'+(claimed?'Claimed':done?'Ready':q[5]+' gold')+'</strong>'+(done&&!claimed?'<button data-quest="'+q[0]+'">Claim</button>':'')+'</div></div>'}).join("");
+}
+function renderCrafting(){$("crafting").innerHTML=recipes.map((r,i)=>{let ok=Object.entries(r.cost).every(([k,v])=>s.materials[k]>=v);return '<div class="item"><div><strong>'+r.name+' · Power '+r.power+'</strong><p class="small">Cost: '+Object.entries(r.cost).map(([k,v])=>v+' '+k).join(', ')+'</p></div><button data-craft="'+i+'" '+(!ok?'disabled':'')+'>Craft</button></div>'}).join("")}
+function renderActivities(){
+const ds=[["The Moss-Crypt","Dungeon · 3 encounters · Recommended level 2",2],["Sunken Archive","Traps and arcane guardians · Recommended level 5",5],["The Ember Vault","Elite boss · Recommended level 8",8]];
+$("dungeons").innerHTML=ds.map((d,i)=>'<div class="item"><div><strong>'+d[0]+'</strong><p class="small">'+d[1]+'</p></div><button data-activity="dungeon" data-index="'+i+'" '+(s.level<d[2]?'disabled':'')+'>Enter solo</button></div>').join("");
+const ts=[["Trial of Steel","Survive a fortified opponent",1],["Trial of Wits","Arcane challenge",3],["Trial of the Vanguard","Elite endurance test",6]];
+$("trials").innerHTML=ts.map((d,i)=>'<div class="item"><div><strong>'+d[0]+'</strong><p class="small">'+d[1]+'</p></div><button data-activity="trial" data-index="'+i+'" '+(s.level<d[2]?'disabled':'')+'>Attempt</button></div>').join("");
+const rs=[["The Shattered Gate","5-player raid concept · 3 bosses",8],["Citadel of Ash","10-player raid concept · 4 bosses",15],["Worldbreaker","Endgame raid concept · 6 bosses",25]];
+$("raids").innerHTML=rs.map(d=>'<div class="item"><div><strong>'+d[0]+'</strong><p class="small">'+d[1]+' · Suggested level '+d[2]+'</p></div><button disabled>Server required</button></div>').join("");
+}
+function renderStorySocial(){
+const chapters=[["I. The Broken Signal","Investigate a strange beacon in the Greenway."],["II. The Mossbound Pact","Earn the trust of the forest wardens."],["III. Echoes Below","Explore the forgotten ruins."],["IV. The Shattered Accord","Confront the force behind the fractured alliances."]];
+if(!s.story)s.story={chapter:0,objectives:[],choices:[]};
+$("story").innerHTML=chapters.map((x,i)=>{const unlocked=i===0||s.kills>=i*5||s.story.chapter>i;const done=s.story.chapter>i;return '<div class="item"><div><strong>'+x[0]+'</strong><p class="small">'+x[1]+'</p><p class="small">'+(done?'Completed':unlocked?'Available':'Unlock at '+(i*5)+' monster defeats')+'</p></div>'+(unlocked&&!done?'<button data-story="'+i+'">'+(i===s.story.chapter?'Complete chapter':'Replay chapter')+'</button>':'<span class="badge">'+(done?'Completed':'Locked')+'</span>')+'</div>'}).join("");
+$("social").innerHTML='<div class="item"><div><strong>Party finder</strong><p class="small">Live party sessions need the game server.</p></div><button disabled>Server required</button></div><div class="item"><div><strong>Guilds & alliances</strong><p class="small">Guild roster, ranks, bank, alliances and guild quests are backend-dependent.</p></div><button disabled>Server required</button></div><div class="item"><div><strong>Chat channels</strong><p class="small">Local chat cannot reach other players.</p></div><button disabled>Server required</button></div>';
+$("pvp").innerHTML='<div class="item"><div><strong>Practice opponent</strong><p class="small">Test combat against a local training dummy.</p></div><button data-activity="trial" data-index="0">Practice</button></div><div class="item"><div><strong>Ranked arena</strong><p class="small">Requires server matchmaking and anti-cheat validation.</p></div><button disabled>Server required</button></div>';
+}
+function renderAccountHelp(){
+$("accountPanel").innerHTML=[["Profile name",s.name],["Character",s.race+" "+s.klass+" · "+s.subclass],["Level",s.level],["World mode","Local single player"],["Save location","This browser's local storage"]].map(x=>'<div class="item"><span>'+x[0]+'</span><strong>'+x[1]+'</strong></div>').join("");
+$("collections").innerHTML=[["Monster hunter",s.kills+" defeats",s.kills>=10],["Adventurer","Level "+s.level,s.level>=5],["Collector",s.items.length+" items",s.items.length>=5],["Crafter",s.completed.includes("craft")?"Crafted an item":"Not yet completed",s.completed.includes("craft")]].map(x=>'<div class="item"><span><strong>'+x[0]+'</strong><p class="small">'+x[1]+'</p></span><span class="badge">'+(x[2]?"Unlocked":"Locked")+'</span></div>').join("");
+$("helpPanel").innerHTML=[["Project",BUILD.name],["Build ID",BUILD.id],["Version",BUILD.version],["Developer",BUILD.developer],["Deployment mode",BUILD.channel],["Multiplayer","Not connected; server API required"],["Framework","Browser RPG companion; Python CLI remains separate"]].map(x=>'<div class="item"><span>'+x[0]+'</span><strong>'+x[1]+'</strong></div>').join("");
+}
+function syncState(){if(!s.equipmentSlots)s.equipmentSlots={};if(s.equipped&&!Object.values(s.equipmentSlots).includes(s.equipped)){let it=s.items.find(x=>x.id===s.equipped);if(it)s.equipmentSlots[it.slot||"weapon"]=it.id}s.equipped=s.equipmentSlots.weapon||null}
+function save(silent=false){syncState();localStorage.setItem("pqcli-web-save",JSON.stringify(s));if(!silent)log("Game saved in this browser.")}
+function begin(load){if(load){try{s=JSON.parse(localStorage.getItem("pqcli-web-save"));if(!s)throw Error("missing");s={...clone(defaults),...s,statPoints:typeof s.statPoints==="number"?s.statPoints:0,stats:{...defaults.stats,...s.stats},materials:{...defaults.materials,...s.materials},skills:{...defaults.skills,...s.skills},settings:{...defaults.settings,...s.settings}}}catch{alert("No valid browser save was found.");return}}else{s=clone(defaults);s.name=$("hero").value.trim()||"Adventurer";s.race=$("race").value;s.klass=$("klass").value;let raceBonus=window.PQMMO&&PQMMO.RACES[s.race]?PQMMO.RACES[s.race]:{};Object.keys(raceBonus).forEach(k=>s.stats[k]=(s.stats[k]||10)+raceBonus[k]);s.hp=maxHp();log("Welcome, "+s.name+". The adventure begins.");}
+$("title-screen").hidden=true;$("game-mast").hidden=false;$("create").hidden=true;$("game").hidden=false;render();save(true);startTimer()}
+function levelCheck(){while(s.xp>=needXp()){s.xp-=needXp();s.level++;s.talentPoints++;s.statPoints=(s.statPoints||0)+3;let growth=window.PQMMO&&PQMMO.CLASSES[s.klass]?PQMMO.CLASSES[s.klass].growth:{strength:1};Object.entries(growth).forEach(([key,value])=>s.stats[key]=(s.stats[key]||10)+value);s.hp=maxHp();log("Level up! Level "+s.level+" reached. +3 stat points, +1 talent point, and class attributes improved.");}}
+function rollLootRarity(){const r=Math.random()+((s.stats.luck||10)-10)*0.008+s.zone*0.025;return r>.995?"Mythic":r>.95?"Legendary":r>.84?"Epic":r>.64?"Rare":r>.36?"Uncommon":"Common"}
+function fight(){if(!s)return;let z=selectedZone(),idx=Math.min(monsters.length-1,Math.floor((s.level-1)/2)+Math.floor(Math.random()*2)+Math.floor(s.zone/2));idx=Math.min(idx,monsters.length-1);let m=monsters[idx],enemyHp=m[1]+s.zone*8+Math.floor(Math.random()*8),enemyAttack=2+Math.floor(s.level*1.5)+s.zone*2+Math.floor(Math.random()*4),attack=attackPower();if(s.settings.priority==="power")enemyHp=Math.max(1,enemyHp-2);if(s.settings.priority==="survival")enemyAttack=Math.max(1,enemyAttack-2);if(s.hp<=enemyAttack){s.hp=Math.min(maxHp(),s.hp+Math.ceil(maxHp()*.45));$("encounter").textContent=m[0]+" drove you back. You recover before returning.";log(m[0]+" overwhelmed you; you retreated and recovered.");render();save(true);return;}let defense=combatStats();let mitigated=Math.max(1,enemyAttack-Math.floor(defense.armor/10)-s.skills.guard);s.hp=Math.min(maxHp(),Math.max(1,s.hp-mitigated));s.xp+=m[2]+s.zone*3;s.gold+=m[3]+s.zone*2+Math.floor(Math.random()*5);s.kills++;$("encounter").textContent="Defeated "+m[0]+". Your attack "+attack+" overcame "+enemyHp+" enemy HP.";log("Defeated "+m[0]+". Gained "+(m[2]+s.zone*3)+" XP and gold.");if(Math.random()<.45){const rar=rollLootRarity(),rarMul={Common:1,Uncommon:1.25,Rare:1.55,Epic:1.9,Legendary:2.35,Mythic:3}[rar]||1,slot=["weapon","head","chest","legs","hands","feet","accessory","offhand"][Math.floor(Math.random()*8)];let it={id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),name:gearNames[Math.floor(Math.random()*gearNames.length)],rarity:rar,itemLevel:Math.max(1,s.level+s.zone*2),power:Math.max(1,Math.round((1+Math.floor(Math.random()*(s.level+2))+s.zone)*rarMul)),defense:["head","chest","legs","hands","feet","offhand"].includes(slot)?Math.max(1,Math.round((s.level+s.zone)*rarMul)):0,type:"Equipment",slot};s.items.push(it);log("Loot found: "+itemName(it)+".")}if(Math.random()<.55)s.materials[["iron","herb","crystal"][Math.floor(Math.random()*3)]]++;if(Math.random()<.08+s.skills.fortune*.02+(s.stats.luck||10)/500)s.materials.crystal++;levelCheck();checkQuests();render();save(true)}
+function checkQuests(){if(!s.questClaims)s.questClaims=[];renderQuests()}
+function startTimer(){clearInterval(timer);timer=setInterval(()=>{if(s&&auto&& !$("game").hidden)fight()},Number(s.settings.speed)||3000)}
+function goPage(page){currentPage=page;const banner=document.querySelector(".ab-page-banner");if(banner)banner.hidden=false;document.querySelectorAll(".page").forEach(el=>el.hidden=el.id!=="page-"+page);document.querySelectorAll("#nav button").forEach(b=>{const active=b.dataset.page===page;b.classList.toggle("active",active);if(active)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current")});let titles={dungeons:["Dungeons","Solo delves and encounter progression."],trials:["Trials","Challenge encounters and solo tests."],raids:["Raids","Group raid designs; multiplayer server is pending."],story:["Story Campaign","The Shattered Accord original campaign."],social:["Party & Guilds","Social features and backend readiness."],pvp:["PvP Arena","Local practice prototype; live PvP requires a server."],collections:["Collections","Achievements and collected milestones."],account:["Account","Local character profile and save status."],help:["Help & Build Info","Build metadata and project status."],overview:["Overview","Your hero's current adventure."],hero:["Hero Management","Equip gear, allocate stat points, and inspect rarity-tiered items."],character:["Character","Attributes, derived stats, class and subclass."],inventory:["Inventory","Everything collected during the journey."],equipment:["Equipment","Choose the gear that defines your build."],skills:["Skills","Spend talent points to shape your combat style."],world:["World","Choose among unlocked adventure zones."],quests:["Quests","Track milestones and claim automatic rewards."],crafting:["Crafting","Turn materials into useful equipment."],settings:["Settings","Control the simulation and manage your browser save."],"elden-catalog":["Elden Ring Catalogue","Weapons, armor, talismans, spells and items reference."]};if(titles[page]){$("pageTitle").textContent=titles[page][0];$("pageDesc").textContent=titles[page][1]}window.dispatchEvent(new CustomEvent("autobattle:page",{detail:{page}}))}
+$("createBtn").onclick=()=>begin(false);
+$("accountBtn").onclick=()=>goPage("account");
+$("continueLocal").onclick=()=>{$("login").hidden=true;$("create").hidden=false};
+$("backLogin").onclick=()=>{$("login").hidden=true;$("create").hidden=false};
+$("logoutBtn").onclick=()=>{if(confirm("Log out this character and return to the title screen? Your local save remains available.")){clearInterval(timer);s=null;$("game").hidden=true;$("create").hidden=true;$("login").hidden=true;$("game-mast").hidden=true;$("title-screen").hidden=false;titleStatus.textContent="Local save preserved · Welcome back"}};
+$("loadBtn").onclick=()=>begin(true);$("saveBtn").onclick=()=>save();$("fightBtn").onclick=fight;$("toggleAuto").onclick=()=>{auto=!auto;render();if(auto)log("Autobattle resumed.");else log("Autobattle paused.");};$("restBtn").onclick=()=>{s.hp=maxHp();log("You rest and restore health.");render();save(true)};
+$("newBtn").onclick=()=>{if(confirm("Start a new hero? The current browser save remains until overwritten.")){clearInterval(timer);s=null;$("game").hidden=true;$("create").hidden=true;$("game-mast").hidden=true;$("title-screen").hidden=false;titleStatus.textContent="Local save preserved · Start a new character";$("state").textContent="Character not created";$("log").innerHTML=""}};
+$("nav").onclick=e=>{let b=e.target.closest("button[data-page]");if(b)goPage(b.dataset.page)};
+document.addEventListener("click",e=>{if(!s)return;
+const inspTarget=e.target.closest("[data-hero-inspect]");
+let b=e.target.closest("button");
+if(inspTarget&&(!b||b.dataset.heroInspect!==undefined)){heroInspectId=inspTarget.dataset.heroInspect;renderHeroWorkspace();return}
+if(!b)return;
+if(b.dataset.heroStat){const k=b.dataset.heroStat;if((s.statPoints||0)>0&&k in s.stats){s.statPoints--;s.stats[k]=(s.stats[k]||10)+1;if(k==="constitution"||k==="vitality")s.hp=Math.min(maxHp(),s.hp+5);log("Allocated +1 "+k+" ("+s.stats[k]+").");render();save(true)}return}
+if(b.dataset.heroSlotFilter!==undefined){const next=b.dataset.heroSlotFilter;heroSlotFilter=heroSlotFilter===next?"":next;renderHeroWorkspace();return}
+if(b.dataset.heroFilter){heroInvFilter=b.dataset.heroFilter;renderHeroWorkspace();return}
+if(b.dataset.heroUse){const ix=s.items.findIndex(x=>x.id===b.dataset.heroUse);if(ix>=0){const it=s.items.splice(ix,1)[0];const healAmt=it.power||25;s.hp=Math.min(maxHp(),s.hp+healAmt);log("Used "+it.name+" and restored "+healAmt+" HP.");render();save(true)}return}
+if(b.hasAttribute("data-hero-equip-best")){const eqSlots=["weapon","offhand","head","chest","hands","legs","feet","accessory"];if(!s.equipmentSlots)s.equipmentSlots={};eqSlots.forEach(slot=>{const best=s.items.filter(x=>x.slot===slot).sort((a,b)=>(Number(b.power||0)+Number(b.defense||0))-(Number(a.power||0)+Number(a.defense||0)))[0];if(best)s.equipmentSlots[slot]=best.id});s.equipped=s.equipmentSlots.weapon||null;log("Equipped highest-power gear in all available slots.");render();save(true);return}
+if(b.dataset.story!==undefined){const chapter=Number(b.dataset.story);if(!s.story)s.story={chapter:0,objectives:[],choices:[]};if(Number.isInteger(chapter)&&chapter>=0&&chapter<4&&chapter<=s.story.chapter){if(chapter===s.story.chapter){s.story.chapter++;s.story.objectives.push("chapter_"+chapter);const xp=30+chapter*20,gold=20+chapter*10;s.xp+=xp;s.gold+=gold;log("Completed story chapter "+(chapter+1)+": "+["The Broken Signal","The Mossbound Pact","Echoes Below","The Shattered Accord"][chapter]+". Rewards: "+xp+" XP and "+gold+" gold.");levelCheck();checkQuests();render();save(true)}}}if(b.dataset.quest){const defs={first_steps:[5,25,"kills"],explorer:[10,50,"kills"],veteran:[5,75,"level"],collector:[5,40,"items"],crafter:[1,60,"craft"]};const q=defs[b.dataset.quest];if(q){const value=q[2]==="kills"?s.kills:q[2]==="level"?s.level:q[2]==="items"?s.items.length:(s.completed.includes("craft")?1:0);if(value>=q[0]){if(!s.questClaims)s.questClaims=[];if(!s.questClaims.includes(b.dataset.quest)){s.questClaims.push(b.dataset.quest);s.gold+=q[1];log("Quest reward claimed: +"+q[1]+" gold.");render();save(true)}}}}if(b.dataset.activity){const type=b.dataset.activity,idx=Number(b.dataset.index);const reward=type==="dungeon"?[{xp:35,gold:20},{xp:75,gold:45},{xp:130,gold:90}][idx]:{xp:25+idx*25,gold:15+idx*15};s.xp+=reward.xp;s.gold+=reward.gold;s.kills+=type==="dungeon"?2:1;const material=type==="dungeon"?"iron":"crystal";s.materials[material]=(s.materials[material]||0)+1;log((type==="dungeon"?"Solo dungeon cleared":"Trial completed")+". Rewards: "+reward.xp+" XP, "+reward.gold+" gold and 1 "+material+".");levelCheck();checkQuests();render();save(true)}
+if(b.dataset.unequip){let slot=b.dataset.unequip;if(s.equipmentSlots)delete s.equipmentSlots[slot];s.equipped=s.equipmentSlots?.weapon||null;log("Unequipped "+slot+".");render();save(true)}if(b.dataset.equip){let it=s.items.find(x=>x.id===b.dataset.equip);if(it){let slot=it.slot||"weapon";if(!s.equipmentSlots)s.equipmentSlots={};s.equipmentSlots[slot]=it.id;s.equipped=s.equipmentSlots.weapon||null;log("Equipped "+it.name+" in "+slot+".");render();save(true)}}if(b.dataset.sell){let i=s.items.findIndex(x=>x.id===b.dataset.sell);if(i>=0){let it=s.items.splice(i,1)[0];s.gold+=Math.max(1,(it.power||it.defense||1)*3);if(s.equipped===it.id)s.equipped=null;if(s.equipmentSlots)Object.keys(s.equipmentSlots).forEach(slot=>{if(s.equipmentSlots[slot]===it.id)delete s.equipmentSlots[slot]});log("Sold "+it.name+".");render();save(true)}}if(b.dataset.skill){let k=b.dataset.skill;if(s.talentPoints>0){s.talentPoints--;s.skills[k]++;log(k+" improved to rank "+s.skills[k]+".");render();save(true)}}if(b.dataset.zone!==undefined){let i=Number(b.dataset.zone);if(s.kills>=zones[i].need){s.zone=i;log("Travelled to "+zones[i].name+".");render();save(true)}}if(b.dataset.craft!==undefined){let r=recipes[Number(b.dataset.craft)];if(r&&Object.entries(r.cost).every(([k,v])=>s.materials[k]>=v)){Object.entries(r.cost).forEach(([k,v])=>s.materials[k]-=v);s.items.push({id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),name:r.name,rarity:"Uncommon",itemLevel:s.level+1,power:r.power+s.level,type:"Crafted",slot:r.slot||"weapon"});s.completed.push("craft");log("Crafted "+r.name+".");checkQuests();render();save(true)}}});
+$("applySubclass").onclick=()=>{s.subclass=$("subclass").value;log("Subclass changed to "+s.subclass+".");render();save(true)};
+$("saveSettings").onclick=()=>{s.settings.speed=Number($("speed").value);s.settings.priority=$("priority").value;startTimer();log("Autobattle settings applied.");save(true)};
+$("exportBtn").onclick=()=>{let blob=new Blob([JSON.stringify(s,null,2)],{type:"application/json"}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="progress-quest-browser-save.json";a.click();URL.revokeObjectURL(url);log("Save exported as JSON.")};
+$("importBtn").onclick=()=>$("importFile").click();$("importFile").onchange=async e=>{let f=e.target.files[0];if(!f)return;try{let data=JSON.parse(await f.text());if(!data.name||!data.stats||!Array.isArray(data.items))throw Error();s={...clone(defaults),...data,stats:{...defaults.stats,...data.stats},materials:{...defaults.materials,...data.materials},skills:{...defaults.skills,...data.skills},settings:{...defaults.settings,...data.settings}};render();save(true);startTimer();log("Save imported successfully.")}catch{alert("That file does not look like a valid browser save.")}e.target.value=""};
+$("speed").onchange=()=>{}; 
+</script>
+<div class="gui-drawer-backdrop" id="guiDrawer" hidden><aside class="gui-drawer" role="dialog" aria-modal="true" aria-labelledby="guiDrawerTitle"><div class="gui-page-head"><h2 id="guiDrawerTitle">Panel</h2><button id="guiDrawerClose" type="button">Close</button></div><div id="guiDrawerBody"></div></aside></div><div id="guiToast" class="gui-notice" role="status" hidden style="position:fixed;bottom:16px;right:16px;z-index:1100;max-width:90vw"></div>
+<script>
+(()=> {
+  const nav=document.querySelector('#nav');
+  const page=document.createElement('section');
+  page.className='box page';
+  page.id='page-elden-catalog';
+  page.hidden=true;
+  page.innerHTML='<h2>Elden Ring Equipment & Item Catalogue</h2><p class="small">Browse named weapons, armor sets, talismans, spells, consumables and crafting materials. This is a fan-made reference catalogue, not an official exhaustive database.</p><div class="row"><input id="erSearch" type="search" placeholder="Search catalogue..." aria-label="Search catalogue"><select id="erCategory" aria-label="Catalogue category"><option value="all">All categories</option></select></div><p id="erCount" class="small"></p><div id="erResults" class="content-list"></div>';
+  const maincol=document.querySelector('.maincol');
+  const logDock=document.getElementById('adventureLogDock');
+  if(maincol)maincol.insertBefore(page,logDock||null);
+  const dataUrl=new URL('elden-ring-catalog.json',document.currentScript.src||location.href);
+  let catalog={categories:{}},itemDatabase={items:[],count:0};
+  const escapeHtml=value=>String(value??"").replace(/[&<>\"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;","\\\"":"&quot;"}[c]));
+  const search=document.getElementById('erSearch'), category=document.getElementById('erCategory');
+  const results=document.getElementById('erResults'), count=document.getElementById('erCount');
+  function render(){
+    const q=search.value.trim().toLowerCase(), selected=category.value;
+    const rows=(itemDatabase.items||[]).filter(x=>(selected==='all'||x.category===selected)&&(!q||x.name.toLowerCase().includes(q)));
+    count.textContent=rows.length+' playable item records · '+(itemDatabase.count||rows.length)+' total';
+    results.innerHTML=rows.map(x=>'<article class="item"><div><strong>'+escapeHtml(x.name)+'</strong><p class="small">'+escapeHtml(x.category)+' · '+escapeHtml(x.rarity)+' · iLvl '+x.itemLevel+' · '+(x.slot==='material'?'Material':x.slot==='consumable'?'Consumable':('Slot: '+x.slot))+'</p><p class="small">'+escapeHtml(x.description)+'</p></div><button data-er-add="'+escapeHtml(x.id)+'">Add to inventory</button></article>').join('')||'<p class="small">No matching entries.</p>';
+  }
+  const itemsUrl=new URL('elden-ring-items.json',document.currentScript.src||location.href);
+  Promise.all([
+    fetch(dataUrl).then(r=>{if(!r.ok)throw Error('Catalogue could not be loaded');return r.json()}),
+    fetch(itemsUrl).then(r=>{if(!r.ok)throw Error('Item database could not be loaded');return r.json()})
+  ]).then(([d,db])=>{
+    catalog=d;itemDatabase=db;
+    Object.keys(d.categories||{}).forEach(k=>{const o=document.createElement('option');o.value=k;o.textContent=k;category.append(o)});
+    render();
+  }).catch(()=>{count.textContent='Catalogue or item database failed to load. Refresh the page to retry.'});
+  results.addEventListener('click',e=>{
+    const button=e.target.closest('button[data-er-add]');if(!button)return;
+    if(typeof s==='undefined'||!s){alert('Create or load a character before adding items.');return}
+    const source=itemDatabase.items.find(x=>x.id===button.dataset.erAdd);if(!source)return;
+    const item={...source,id:source.id+'-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,6)};
+    s.items.push(item);
+    log('Added '+item.name+' to inventory.');
+    render();
+    save(true);
+    button.textContent='Added';button.disabled=true;
+  });
+  search.addEventListener('input',render);category.addEventListener('change',render);
+  nav.addEventListener('click',e=>{
+    const b=e.target.closest('button[data-page="elden-catalog"]');if(!b)return;
+    document.querySelectorAll('.page').forEach(el=>el.hidden=el!==page);
+    document.querySelectorAll('#nav button').forEach(el=>el.classList.toggle('active',el===b));
+    document.getElementById('pageTitle').textContent='Elden Ring Catalogue';
+    document.getElementById('pageDesc').textContent='Weapons, armor, talismans, spells and items reference.';
+  });
+})();
+</script><script src="api-client.js" defer></script><script src="assets/audio/sound-engine.js" defer></script><script src="story-mode.js" defer></script><script src="dnd5e-campaign.js" defer></script><script src="gui-system.js" defer></script><script src="gui-content.js" defer></script><script src="gui-interactive.js" defer></script><script src="gdd-bridge.js" defer></script>
+</body></html>

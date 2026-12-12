@@ -1,0 +1,376 @@
+{
+  "catalog_id": "progression",
+  "schemaVersion": "1.0.0",
+  "rulesProfile": "srd-5.2.1",
+  "source": "RANKS_AND_TITLES.md & FORTRESS_SYSTEMS_COMPLETE.md",
+  "levelCap": 720,
+  "bands": [
+    {
+      "band": 1,
+      "name": "The First Steps",
+      "minLevel": 1,
+      "maxLevel": 60,
+      "attributePointsPerLevel": 5,
+      "talentPointsPerLevel": 1,
+      "xpThreshold": 100
+    },
+    {
+      "band": 2,
+      "name": "The Awakening",
+      "minLevel": 61,
+      "maxLevel": 120,
+      "attributePointsPerLevel": 5,
+      "talentPointsPerLevel": 1,
+      "xpThreshold": 58514
+    },
+    {
+      "band": 3,
+      "name": "The Ascendant Path",
+      "minLevel": 121,
+      "maxLevel": 180,
+      "attributePointsPerLevel": 5,
+      "talentPointsPerLevel": 1,
+      "xpThreshold": 169167
+    },
+    {
+      "band": 4,
+      "name": "The Veteran March",
+      "minLevel": 181,
+      "maxLevel": 240,
+      "attributePointsPerLevel": 5,
+      "talentPointsPerLevel": 1,
+      "xpThreshold": 315792
+    },
+    {
+      "band": 5,
+      "name": "The Heroic Age",
+      "minLevel": 241,
+      "maxLevel": 300,
+      "attributePointsPerLevel": 5,
+      "talentPointsPerLevel": 1,
+      "xpThreshold": 492182
+    },
+    {
+      "band": 6,
+      "name": "The Mythic Crucible",
+      "minLevel": 301,
+      "maxLevel": 360,
+      "attributePointsPerLevel": 5,
+      "talentPointsPerLevel": 1,
+      "xpThreshold": 694669
+    },
+    {
+      "band": 7,
+      "name": "The Sovereign Era",
+      "minLevel": 361,
+      "maxLevel": 420,
+      "attributePointsPerLevel": 5,
+      "talentPointsPerLevel": 1,
+      "xpThreshold": 920738
+    },
+    {
+      "band": 8,
+      "name": "The Eternal War",
+      "minLevel": 421,
+      "maxLevel": 480,
+      "attributePointsPerLevel": 5,
+      "talentPointsPerLevel": 1,
+      "xpThreshold": 1168522
+    },
+    {
+      "band": 9,
+      "name": "The Celestial Reach",
+      "minLevel": 481,
+      "maxLevel": 540,
+      "attributePointsPerLevel": 5,
+      "talentPointsPerLevel": 1,
+      "xpThreshold": 1436563
+    },
+    {
+      "band": 10,
+      "name": "The Godforged Path",
+      "minLevel": 541,
+      "maxLevel": 600,
+      "attributePointsPerLevel": 5,
+      "talentPointsPerLevel": 1,
+      "xpThreshold": 1723676
+    },
+    {
+      "band": 11,
+      "name": "The Beyond",
+      "minLevel": 601,
+      "maxLevel": 660,
+      "attributePointsPerLevel": 5,
+      "talentPointsPerLevel": 1,
+      "xpThreshold": 2028875
+    },
+    {
+      "band": 12,
+      "name": "The Final Horizon",
+      "minLevel": 661,
+      "maxLevel": 720,
+      "attributePointsPerLevel": 5,
+      "talentPointsPerLevel": 1,
+      "xpThreshold": 2351322
+    }
+  ],
+  "rankTracks": {
+    "Adventurer": [
+      "Unranked",
+      "Initiate",
+      "Adventurer",
+      "Delver",
+      "Veteran",
+      "Champion",
+      "Hero",
+      "Warlord",
+      "Paragon",
+      "Mythic",
+      "Ascendant",
+      "Eternal",
+      "Aelorian"
+    ],
+    "Arena": [
+      "Unrated",
+      "Bronze",
+      "Silver",
+      "Gold",
+      "Platinum",
+      "Diamond",
+      "Master",
+      "Grandmaster",
+      "Legend",
+      "Immortal"
+    ],
+    "Guild": [
+      "Recruit",
+      "Initiate",
+      "Member",
+      "Veteran",
+      "Officer",
+      "Champion",
+      "Guildmaster"
+    ],
+    "Profession": [
+      "Novice",
+      "Apprentice",
+      "Journeyman",
+      "Expert",
+      "Artisan",
+      "Master",
+      "Grandmaster"
+    ]
+  },
+  "titles": [
+    {
+      "id": "title-01",
+      "name": "Wayfarer",
+      "category": "Progression",
+      "criteria": "Begin your journey",
+      "status": "Unlocked"
+    },
+    {
+      "id": "title-02",
+      "name": "Slayer of Slimes",
+      "category": "Combat",
+      "criteria": "Defeat 5 Greenway foes",
+      "status": "Locked"
+    },
+    {
+      "id": "title-03",
+      "name": "Barrow Delver",
+      "category": "Dungeons",
+      "criteria": "Clear 1 dungeon",
+      "status": "Locked"
+    },
+    {
+      "id": "title-04",
+      "name": "Accord Witness",
+      "category": "Story",
+      "criteria": "Complete Chapter 1",
+      "status": "Locked"
+    },
+    {
+      "id": "title-05",
+      "name": "Master Forger",
+      "category": "Professions",
+      "criteria": "Craft 5 items",
+      "status": "Locked"
+    },
+    {
+      "id": "title-06",
+      "name": "Tower Initiate",
+      "category": "Trials",
+      "criteria": "Clear Floor 10",
+      "status": "Locked"
+    },
+    {
+      "id": "title-07",
+      "name": "Arena Contender",
+      "category": "PvP",
+      "criteria": "Win 10 Arena matches",
+      "status": "Locked"
+    },
+    {
+      "id": "title-08",
+      "name": "Vault Breaker",
+      "category": "Dungeons",
+      "criteria": "Complete 10 dungeons",
+      "status": "Locked"
+    },
+    {
+      "id": "title-09",
+      "name": "Beastbane",
+      "category": "Combat",
+      "criteria": "Defeat 100 enemies",
+      "status": "Locked"
+    },
+    {
+      "id": "title-10",
+      "name": "Grand Herbalist",
+      "category": "Professions",
+      "criteria": "Reach 50 Herbalism",
+      "status": "Locked"
+    },
+    {
+      "id": "title-11",
+      "name": "Accord Restorer",
+      "category": "Story",
+      "criteria": "Complete Chapter 4",
+      "status": "Locked"
+    },
+    {
+      "id": "title-12",
+      "name": "Skyreach Climber",
+      "category": "Fortress",
+      "criteria": "Clear Floor 30",
+      "status": "Locked"
+    },
+    {
+      "id": "title-13",
+      "name": "Stormcaller",
+      "category": "Combat",
+      "criteria": "Defeat 10 elite beasts",
+      "status": "Locked"
+    },
+    {
+      "id": "title-14",
+      "name": "Guild Quartermaster",
+      "category": "Guild",
+      "criteria": "Reach Officer rank",
+      "status": "Locked"
+    },
+    {
+      "id": "title-15",
+      "name": "Crystal Collector",
+      "category": "Collections",
+      "criteria": "Harvest 50 crystals",
+      "status": "Locked"
+    },
+    {
+      "id": "title-16",
+      "name": "Relic Bearer",
+      "category": "Equipment",
+      "criteria": "Unlock Dawn Oath",
+      "status": "Locked"
+    },
+    {
+      "id": "title-17",
+      "name": "World Walker",
+      "category": "Exploration",
+      "criteria": "Discover 8 regions",
+      "status": "Locked"
+    },
+    {
+      "id": "title-18",
+      "name": "Trial Exemplar",
+      "category": "Trials",
+      "criteria": "Clear 5 Solo Trials",
+      "status": "Locked"
+    },
+    {
+      "id": "title-19",
+      "name": "Dragonbane",
+      "category": "Bosses",
+      "criteria": "Defeat Young Drake",
+      "status": "Locked"
+    },
+    {
+      "id": "title-20",
+      "name": "Mythic Artisan",
+      "category": "Professions",
+      "criteria": "Masterwork an item to +12",
+      "status": "Locked"
+    },
+    {
+      "id": "title-21",
+      "name": "Voidwalker",
+      "category": "Exploration",
+      "criteria": "Enter Voidreach Tier 9",
+      "status": "Locked"
+    },
+    {
+      "id": "title-22",
+      "name": "Radiant Templar",
+      "category": "PvP",
+      "criteria": "Reach Diamond in Arena",
+      "status": "Locked"
+    },
+    {
+      "id": "title-23",
+      "name": "Ironwall Sentinel",
+      "category": "Fortress",
+      "criteria": "Clear Floor 50 Guardian Raid",
+      "status": "Locked"
+    },
+    {
+      "id": "title-24",
+      "name": "Bounty Legend",
+      "category": "Quests",
+      "criteria": "Claim 20 bounties",
+      "status": "Locked"
+    },
+    {
+      "id": "title-25",
+      "name": "Archboss Vanquisher",
+      "category": "Bosses",
+      "criteria": "Contribute to an Archboss defeat",
+      "status": "Locked"
+    },
+    {
+      "id": "title-26",
+      "name": "Starfall Scholar",
+      "category": "Lore",
+      "criteria": "Collect 15 lore codex entries",
+      "status": "Locked"
+    },
+    {
+      "id": "title-27",
+      "name": "Sovereign",
+      "category": "Progression",
+      "criteria": "Reach Level 360",
+      "status": "Locked"
+    },
+    {
+      "id": "title-28",
+      "name": "Accord Eternal",
+      "category": "Story",
+      "criteria": "Complete all 12 Campaign Acts",
+      "status": "Locked"
+    },
+    {
+      "id": "title-29",
+      "name": "Skybound Conqueror",
+      "category": "Fortress",
+      "criteria": "Defeat Floor 100 Guardian",
+      "status": "Locked"
+    },
+    {
+      "id": "title-30",
+      "name": "Aelorian Ascendant",
+      "category": "Progression",
+      "criteria": "Reach Level 720",
+      "status": "Locked"
+    }
+  ]
+}

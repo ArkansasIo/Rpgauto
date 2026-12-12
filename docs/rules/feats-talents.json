@@ -1,0 +1,18 @@
+{
+  "catalog_id": "feats-talents",
+  "schemaVersion": "1.0.0",
+  "rulesProfile": "srd-5.2.1",
+  "source": "CHARACTER_DEVELOPMENT_SYSTEMS.md & rpg-framework.js",
+  "traits": [
+    { "id": "iron_vitality", "name": "Iron Vitality", "tree": "Survival", "tier": 1, "maxRank": 5, "prerequisite": null, "cost": 1, "effect": "+3 Vitality & +20 Max HP per rank" },
+    { "id": "unyielding", "name": "Unyielding Resolve", "tree": "Survival", "tier": 2, "maxRank": 3, "prerequisite": "iron_vitality", "cost": 1, "effect": "+5% Control Resistance & Armor per rank" },
+    { "id": "weapon_mastery", "name": "Weapon Training", "tree": "Assault", "tier": 1, "maxRank": 5, "prerequisite": null, "cost": 1, "effect": "+2 Strength & +4% Weapon Damage per rank" },
+    { "id": "critical_focus", "name": "Critical Focus", "tree": "Assault", "tier": 2, "maxRank": 5, "prerequisite": "weapon_mastery", "cost": 1, "effect": "+1.5% Crit Chance & +8% Crit Damage per rank" },
+    { "id": "executioner_edge", "name": "Executioner's Edge", "tree": "Assault", "tier": 3, "maxRank": 1, "prerequisite": "critical_focus", "cost": 2, "effect": "+25% Execute Damage against targets below 30% HP" },
+    { "id": "arcane_study", "name": "Arcane Study", "tree": "Mystic", "tier": 1, "maxRank": 5, "prerequisite": null, "cost": 1, "effect": "+2 Intelligence & +5 Spell Power per rank" },
+    { "id": "spirit_well", "name": "Spirit Well", "tree": "Mystic", "tier": 2, "maxRank": 5, "prerequisite": "arcane_study", "cost": 1, "effect": "+3 Spirit & +3% Mana Recovery per rank" },
+    { "id": "chronosurge", "name": "Chrono Surge", "tree": "Mystic", "tier": 3, "maxRank": 1, "prerequisite": "spirit_well", "cost": 2, "effect": "-12% Cooldown Duration across active techniques" },
+    { "id": "treasure_sense", "name": "Fortune Seeker", "tree": "Exploration", "tier": 1, "maxRank": 3, "prerequisite": null, "cost": 1, "effect": "+3 Luck & +8% Rare Drop Multiplier per rank" },
+    { "id": "command_presence", "name": "Commander's Presence", "tree": "Social", "tier": 2, "maxRank": 3, "prerequisite": "treasure_sense", "cost": 1, "effect": "+10% Companion & Army Power per rank" }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "catalog_id": "encounters",
+  "schemaVersion": "1.0.0",
+  "rulesProfile": "srd-5.2.1",
+  "source": "BESTIARY_BOSSES_ARCHBOSSES.md & ENDGAME_DUNGEONS_RAIDS.md",
+  "mechanics": [
+    { "id": "mech-1", "name": "Searing Arc", "telegraph": "Wide crimson floor cone (1.8s cast)", "counterplay": "Sidestep behind the boss flank before impact." },
+    { "id": "mech-2", "name": "Runic Detonation", "telegraph": "Expanding pulsing glyphs under 2 players", "counterplay": "Spread 6 yards apart to prevent overlapping blasts." },
+    { "id": "mech-3", "name": "Void Pillar", "telegraph": "Dark obsidian obelisk spawns with tether", "counterplay": "Focus-destroy the obelisk before the 8s cast finishes." },
+    { "id": "mech-4", "name": "Tidal Undertow", "telegraph": "Translucent wave sweeps arena edge-to-edge", "counterplay": "Stand behind anchored reef pillars to break knockback." },
+    { "id": "mech-5", "name": "Cinder Barrage", "telegraph": "Molten meteors target marked locations", "counterplay": "Use defensive barrier or Dodge when reticle locks." },
+    { "id": "mech-6", "name": "Frostbite Ring", "telegraph": "Freezing annulus expands from center", "counterplay": "Step inside melee hitbox or dash outside the ring." },
+    { "id": "mech-7", "name": "Shatter Roar", "telegraph": "Boss inhales deeply with yellow interrupt glow", "counterplay": "Interrupt or trigger Stun within 1.5s to prevent Raid-wide stun." },
+    { "id": "mech-8", "name": "Shadow Tether", "telegraph": "Purple beam links boss to add pack", "counterplay": "Move adds out of tether radius or cleanse link." },
+    { "id": "mech-9", "name": "Storm Conductor", "telegraph": "Lightning spire charges nearby metallic gear", "counterplay": "Discharge static near outer pylons before 5 stacks." },
+    { "id": "mech-10", "name": "Venom Mist", "telegraph": "Green spore cloud drifts clockwise", "counterplay": "Kite boss counter-clockwise toward clean floor tiles." },
+    { "id": "mech-11", "name": "Mirror Phantasm", "telegraph": "Boss splits into 3 prismatic decoys", "counterplay": "Identify the true target by its shadow direction and burn it." },
+    { "id": "mech-12", "name": "Axiom Collapse", "telegraph": "Quadrant tiles crack prior to void drop", "counterplay": "Rotate group to intact quadrant between phase transitions." }
+  ],
+  "archbossEvents": [
+    { "id": "boss-crownless", "name": "The Crownless Ascendant", "region": "Nullreach", "rank": "Archboss", "level": 100, "phases": 3, "enrageSec": 480, "mechanics": ["Shatter Roar", "Axiom Collapse", "Void Pillar"], "status": "Scheduled" },
+    { "id": "boss-ember-colossus", "name": "Ignis, Furnace Titan", "region": "The Redwaste", "rank": "Archboss", "level": 60, "phases": 3, "enrageSec": 420, "mechanics": ["Cinder Barrage", "Searing Arc", "Runic Detonation"], "status": "Available" },
+    { "id": "boss-abyssal-leviathan", "name": "Thalassor the Drowned", "region": "Stormcoast", "rank": "World Boss", "level": 45, "phases": 2, "enrageSec": 360, "mechanics": ["Tidal Undertow", "Storm Conductor"], "status": "Discovered" }
+  ],
+  "mythicAffixes": ["Fortified", "Tyrannical", "Bursting", "Bolstering", "Quaking", "Volcanic", "Storming", "Spiteful"]
+}

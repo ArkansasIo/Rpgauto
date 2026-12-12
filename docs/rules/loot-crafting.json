@@ -1,0 +1,41 @@
+{
+  "catalog_id": "loot-crafting",
+  "schemaVersion": "1.0.0",
+  "rulesProfile": "srd-5.2.1",
+  "source": "PROFESSIONS_TEMPERING_MASTERWORKING.md",
+  "primaryProfessionCap": 2,
+  "professions": [
+    { "id": "prof-alchemy", "name": "Alchemy", "category": "Crafting", "skillCap": 100, "specialization": "Elixirs & Transmutation", "description": "Potions, elixirs, flasks, and crystal transmutation." },
+    { "id": "prof-blacksmithing", "name": "Blacksmithing", "category": "Crafting", "skillCap": 100, "specialization": "Weapons & Heavy Plate", "description": "Weapons, plate armor, shields, and forge parts." },
+    { "id": "prof-enchanting", "name": "Enchanting", "category": "Crafting", "skillCap": 100, "specialization": "Arcane Imbuements", "description": "Disenchanting, weapon and armor enchantments." },
+    { "id": "prof-engineering", "name": "Engineering", "category": "Crafting", "skillCap": 100, "specialization": "Gadgets & Automatons", "description": "Gadgets, devices, repair tools, and mechanical companions." },
+    { "id": "prof-herbalism", "name": "Herbalism", "category": "Gathering", "skillCap": 100, "specialization": "Botanical Harvest", "description": "Herbs, flowers, roots, and alchemy reagents." },
+    { "id": "prof-inscription", "name": "Inscription", "category": "Crafting", "skillCap": 100, "specialization": "Glyphs & Codices", "description": "Glyphs, scrolls, runes, maps, and codices." },
+    { "id": "prof-jewelcrafting", "name": "Jewelcrafting", "category": "Crafting", "skillCap": 100, "specialization": "Gems & Signets", "description": "Gems, rings, amulets, and socket settings." },
+    { "id": "prof-leatherworking", "name": "Leatherworking", "category": "Crafting", "skillCap": 100, "specialization": "Reinforced Hides", "description": "Leather/mail armor and field armor kits." },
+    { "id": "prof-mining", "name": "Mining", "category": "Gathering", "skillCap": 100, "specialization": "Deep Ore & Crystal", "description": "Ore, stone, crystals, and smelting." },
+    { "id": "prof-skinning", "name": "Skinning", "category": "Gathering", "skillCap": 100, "specialization": "Hide & Scale Harvest", "description": "Hides, scales, bones, and creature trophies." },
+    { "id": "prof-tailoring", "name": "Tailoring", "category": "Crafting", "skillCap": 100, "specialization": "Spellthreads & Bags", "description": "Cloth armor, expedition bags, banners, and spellthreads." },
+    { "id": "prof-cooking", "name": "Cooking", "category": "Secondary", "skillCap": 100, "specialization": "Campaign Feasts", "description": "Meals, raid feasts, and field rations." },
+    { "id": "prof-fishing", "name": "Fishing", "category": "Secondary", "skillCap": 100, "specialization": "Deepwater Catch", "description": "Fish, aquatic reagents, and sunken treasure." },
+    { "id": "prof-archaeology", "name": "Archaeology", "category": "Secondary", "skillCap": 100, "specialization": "Accord Relics", "description": "Surveys, relic restoration, and lore fragments." }
+  ],
+  "tempering": {
+    "defaultSlots": 2,
+    "defaultAttempts": 5,
+    "recipes": [
+      { "id": "temp-keen-edge", "name": "Tempered Keen Edge", "eligibleSlots": ["weapon", "offhand"], "affix": "+4-8% Critical Chance", "skillRequired": 10, "cost": { "iron": 2 } },
+      { "id": "temp-storm-arc", "name": "Storm-Infused Strike", "eligibleSlots": ["weapon"], "affix": "+8-15% Lightning Damage", "skillRequired": 25, "cost": { "iron": 2, "crystal": 1 } },
+      { "id": "temp-iron-plating", "name": "Layered Steel Plating", "eligibleSlots": ["head", "chest", "legs"], "affix": "+120-260 Armor", "skillRequired": 15, "cost": { "iron": 3 } },
+      { "id": "temp-wardweave", "name": "Resonant Wardweave", "eligibleSlots": ["chest", "hands", "feet"], "affix": "+4-9% All Resistances", "skillRequired": 30, "cost": { "herb": 2, "crystal": 1 } },
+      { "id": "temp-swift-focus", "name": "Alacrity Setting", "eligibleSlots": ["accessory"], "affix": "+3-7% Cooldown Reduction", "skillRequired": 20, "cost": { "crystal": 2 } }
+    ]
+  },
+  "masterworking": {
+    "maxRank": 12,
+    "normalRankBonusPercent": 5,
+    "criticalRanks": [4, 8, 12],
+    "criticalBonusPercent": 25,
+    "materialName": "Masterwork Core"
+  }
+}

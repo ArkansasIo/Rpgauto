@@ -1,0 +1,29 @@
+{
+  "catalog_id": "character-options",
+  "schemaVersion": "1.0.0",
+  "rulesProfile": "srd-5.2.1",
+  "source": "CHARACTER_DEVELOPMENT_SYSTEMS.md & RPG_CONTENT.md",
+  "races": [
+    { "id": "human", "name": "Human", "bonuses": { "strength": 1, "dexterity": 1, "constitution": 1, "intelligence": 1, "wisdom": 1, "vitality": 1, "spirit": 1, "luck": 2, "willpower": 1, "charisma": 2 }, "trait": "Adaptable Wayfarer" },
+    { "id": "elf", "name": "Elf", "bonuses": { "dexterity": 3, "intelligence": 2, "wisdom": 2, "spirit": 2, "luck": 1, "willpower": 1, "charisma": 1 }, "trait": "Starlight Keenness" },
+    { "id": "dwarf", "name": "Dwarf", "bonuses": { "strength": 2, "constitution": 3, "wisdom": 1, "vitality": 3, "spirit": 1, "willpower": 2 }, "trait": "Deepforge Resilience" },
+    { "id": "halfling", "name": "Halfling", "bonuses": { "dexterity": 3, "constitution": 1, "intelligence": 1, "wisdom": 1, "vitality": 1, "luck": 4, "willpower": 1, "charisma": 2 }, "trait": "Fortune's Stride" },
+    { "id": "orc", "name": "Orc", "bonuses": { "strength": 4, "dexterity": 1, "constitution": 2, "vitality": 3, "luck": 1, "willpower": 2 }, "trait": "Bloodfury Charge" },
+    { "id": "aelorian", "name": "Aelorian", "bonuses": { "intelligence": 2, "spirit": 2, "willpower": 2, "charisma": 2 }, "trait": "Astral Concord" },
+    { "id": "draconic", "name": "Draconic", "bonuses": { "strength": 2, "charisma": 2, "wisdom": 1, "vitality": 2 }, "trait": "Scaled Bastion" }
+  ],
+  "classes": [
+    { "id": "warrior", "name": "Warrior", "archetype": "Martial", "primaryAttributes": ["strength", "constitution"], "resource": "Rage", "subclasses": ["Vanguard", "Berserker", "Sentinel"] },
+    { "id": "paladin", "name": "Paladin", "archetype": "Sacred Vanguard", "primaryAttributes": ["strength", "wisdom"], "resource": "Faith", "subclasses": ["Templar", "Oathkeeper", "Justiciar"] },
+    { "id": "rogue", "name": "Rogue", "archetype": "Skirmisher", "primaryAttributes": ["dexterity", "luck"], "resource": "Stamina", "subclasses": ["Assassin", "Shadow", "Trickster"] },
+    { "id": "ranger", "name": "Ranger", "archetype": "Precision Hunter", "primaryAttributes": ["dexterity", "wisdom"], "resource": "Focus", "subclasses": ["Beastmaster", "Pathfinder", "Sharpshooter"] },
+    { "id": "mage", "name": "Mage", "archetype": "Arcanist", "primaryAttributes": ["intelligence", "spirit"], "resource": "Mana", "subclasses": ["Arcanist", "Pyromancer", "Chronomancer"] },
+    { "id": "cleric", "name": "Cleric", "archetype": "Divine Support", "primaryAttributes": ["wisdom", "spirit"], "resource": "Mana", "subclasses": ["Oracle", "Warden", "Luminar"] },
+    { "id": "warlock", "name": "Warlock", "archetype": "Hexblade", "primaryAttributes": ["intelligence", "willpower"], "resource": "Soul", "subclasses": ["Affliction", "Demonologist", "Voidcaller"] },
+    { "id": "bard", "name": "Bard", "archetype": "Support & Control", "primaryAttributes": ["charisma", "dexterity"], "resource": "Inspiration", "subclasses": ["Lorekeeper", "Virtuoso", "Skald"] },
+    { "id": "monk", "name": "Monk", "archetype": "Martial Artist", "primaryAttributes": ["dexterity", "willpower"], "resource": "Chi", "subclasses": ["Windwalker", "Iron Palm", "Mistweaver"] },
+    { "id": "druid", "name": "Druid", "archetype": "Primal Shifter", "primaryAttributes": ["wisdom", "vitality"], "resource": "Nature", "subclasses": ["Balance", "Guardian", "Bloomkeeper"] },
+    { "id": "necromancer", "name": "Necromancer", "archetype": "Deathbinder", "primaryAttributes": ["intelligence", "vitality"], "resource": "Essence", "subclasses": ["Boneweaver", "Bloodmancer", "Dreadlord"] },
+    { "id": "warden", "name": "Rune Warden", "archetype": "Runic Knight", "primaryAttributes": ["constitution", "intelligence"], "resource": "Runeforce", "subclasses": ["Frostbound", "Stormforged", "Earthshaker"] }
+  ]
+}
